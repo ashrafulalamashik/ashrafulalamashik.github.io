@@ -326,12 +326,12 @@ export const siteConfig = {
 ]
     },
     {
-      "title": "CDS Membership Portal – Dynamic & Secure Application System",
+      "title": "CDS Membership Form & Management System",
       "caseStudySlug": "cds-membership-portal",
       "image": "/assets/screenshots/cds-membership/Homepage.png",
       "category": "Web Dev",
       "liveUrl": "https://membership.fuminds.com/",
-      "description": "Citizen Development Society (CDS)-এর জন্য একটি ডায়নামিক, রেসপনসিভ এবং দ্বিভাষিক (বাংলা/ইংরেজি) মেম্বারশিপ অ্যাপ্লিকেশন পোর্টাল। এতে রয়েছে ফায়ারবেস (Firestore) ব্যাকএন্ড সিকিউরিটি, ডাবল সাবমিশন প্রতিরোধে ব্যাচ রাইট এবং অন-দ্য-ফ্লাই ট্রান্সলেটেড পিডিএফ জেনারেশন সুবিধা।",
+      "description": "A comprehensive serverless web application for seamless digital membership applications with PDF generation and secure Firebase backend.",
       "tags": [
         "HTML5/CSS3",
         "Vanilla JS",
@@ -1251,15 +1251,14 @@ export const siteConfig = {
       "slug": "cds-membership-portal",
       "image": "/assets/screenshots/cds-membership/Homepage.png",
       "category": "CIVIC PORTAL & FIREBASE",
-      "title": "CDS Membership Portal: Dynamic & Secure Application System",
-      "subtitle": "দ্বিভাষিক ট্রান্সলেশন এবং ফায়ারবেস সিকিউরিটিসহ একটি ডায়নামিক মেম্বারশিপ ফর্ম",
-      "problem": "Citizen Development Society (CDS)-এর জন্য একটি মেম্বারশিপ ফর্ম প্রয়োজন ছিল যা সাধারণ নাগরিকরা সহজে ব্যবহার করতে পারেন। প্রধান সমস্যা ছিল বাংলা/ইংরেজি ভাষার সামঞ্জস্য রাখা, একই মোবাইল নম্বর দিয়ে ডুপ্লিকেট সাবমিশন রোধ করা এবং প্রিন্ট-যোগ্য অফিসিয়াল ফরম্যাটের পিডিএফ তৈরি করা।",
-      "solution": "একটি সার্ভারলেস ফ্রন্টএন্ড সলিউশন যা ফায়ারবেস ফায়ারস্টোর ডেটাবেস এবং একটি কাস্টম লাইটওয়েট জেএস ট্রান্সলেশন ইঞ্জিনের সাহায্যে তৈরি। এতে ডুপ্লিকেট সাবমিশন ঠেকাতে ফায়ারস্টোরে `phone_index` ইউনিক ব্যাচ রাইট ট্রানজেকশন এবং html2pdf.js দিয়ে অন-দ্য-ফ্লাই ডক জেনারেশন ব্যবহার করা হয়েছে।",
+      "title": "CDS Membership Form & Management System",
+      "subtitle": "A comprehensive serverless web application for seamless digital membership applications.",
+      "problem": "The Citizen Development Society (CDS) needed a modern, digital solution to replace their manual paper-based membership application process. The goal was to build a comprehensive, serverless web application that allows users to seamlessly apply for membership in both English and Bengali, while providing the administrative team with a secure dashboard to review applications, generate official PDF forms, and notify applicants automatically.",
+      "solution": "Adopted a Serverless Architecture using Firebase Firestore, Firebase Security Rules, jsPDF with dom-to-image for client-side rendering, and integrated WhatsApp Web API for direct notifications.",
       "results": [
-        "১০০% ডুপ্লিকেট সাবমিশন প্রতিরোধ (Firestore Rules + Batch Writes)",
-        "সম্পূর্ণ ক্লায়েন্ট-সাইড দ্বিভাষিক (BN/EN) ইঞ্জিন",
-        "ইউজার ল্যাঙ্গুয়েজ অনুযায়ী প্রিন্ট-যোগ্য ডাইনামিক পিডিএফ তৈরি",
-        "ইমেজ কম্প্রেশন ও অটোমেটিক প্রেজেন্ট-পার্মানেন্ট অ্যাড্রেস ক্লোনিং"
+        "80% Reduction in Admin Workload: Automated PDF generation and status tracking eliminated manual data entry.",
+        "Cost Efficiency: Utilizing Firebase and client-side rendering kept monthly server costs to near zero.",
+        "Enhanced User Experience: Applicants easily track their status and receive instant WhatsApp updates."
       ],
       "featured": true,
       "role": "Lead Full-Stack Developer",
@@ -1271,66 +1270,62 @@ export const siteConfig = {
       "techStack": {
         "frontend": [
           "HTML5",
-          "CSS3 (Bootstrap)",
-          "Vanilla JavaScript (ES6)",
-          "html2pdf.js"
+          "CSS3 (Bootstrap 5)",
+          "Vanilla JavaScript (ES6+)",
+          "jsPDF & dom-to-image"
         ],
         "backend": [
           "Firebase Firestore",
           "Firestore Security Rules",
-          "Batch Writes"
+          "Firebase Transactions"
         ],
         "infrastructure": [
           "GitHub Pages",
           "Firebase Hosting"
         ]
       },
-      "summary": "CDS Membership Portal হল Citizen Development Society (CDS)-এর জন্য নির্মিত একটি মেম্বারশিপ অ্যাপ্লিকেশন সিস্টেম। এতে কোনো থার্ড-পার্টি লাইব্রেরি ছাড়াই জিরো-ডিপেন্ডেন্সি ক্লায়েন্ট-সাইড ট্রান্সলেশন ইঞ্জিন ও ফায়ারবেস সিকিউরিটি দিয়ে নির্ভুল ও নিরাপদ মেম্বারশিপ তালিকা পরিচালনা করা যায়।",
+      "summary": "This project showcases the ability to architect cost-effective, serverless solutions, handle complex client-side logic (PDF rendering & localization), and design secure database structures using Firebase.",
       "challenge": {
-        "description": "ফর্ম সাবমিশনে নিরাপত্তা নিশ্চিত করা এবং ডুপ্লিকেট ফোন নম্বর দিয়ে মাল্টিপল সাবমিশন রোধ করা অত্যন্ত জরুরি ছিল। এছাড়া, ব্যবহারকারী যে ভাষায় (বাংলা অথবা ইংরেজি) ফর্মটি পূরণ করবে, রসিদ বা পিডিএফটি যেন হুবহু সেই ভাষাতেই জেনারেট হয় তা নিশ্চিত করা একটি বড় চ্যালেঞ্জ ছিল।",
+        "description": "There were several complex challenges including generating high-quality PDFs without a backend, preventing duplicate submissions, generating sequential IDs securely, and managing real-time bilingual language switching.",
         "objectives": [
-          "ফায়ারবেস সিকিউরিটি রুলস ও ডুয়াল-কালেকশন ব্যাচ রাইটসের সাহায্যে ফোন নম্বরের ইউনিকনেস চেক করা।",
-          "কাস্টম রিকার্সিভ ডম ট্রাভার্সালের মাধ্যমে কোনো লাইব্রেরি ছাড়া তাৎক্ষণিক পেজ ট্রান্সলেশন এনফোর্স করা।",
-          "html2pdf.js দিয়ে রিয়েল-টাইমে ইনপুট ভ্যালুর বদলে টেক্সট রিড করে সঠিক পিডিএফ তৈরি করা।"
+          "Dynamic Client-Side PDF Generation",
+          "Preventing Duplicate Submissions in a serverless environment",
+          "Concurrency-Safe Sequential IDs",
+          "Bilingual User Experience (Bangla to English)"
         ]
       },
       "architectureAndSecurity": {
-        "title": "Firestore Security Rules এবং ডুপ্লিকেট প্রতিরোধ",
+        "title": "Serverless Architecture & Security Implementation",
         "points": [
           {
-            "title": "Firestore Batch Transactions ও ডুপ্লিকেশন লক",
-            "description": "ফোন নম্বরের ডুপ্লিকেশন ঠেকাতে একটি সেকেন্ডারি কালেকশন phone_index ব্যবহার করা হয়েছে। সাবমিশনের সময় applications এবং phone_index-এ একটি পারমাণবিক (atomic) ব্যাচ রাইট করা হয়। ফোন নম্বরটি ইউনিক না হলে ফায়ারবেস ডাটাবেস রুলস ট্রানজেকশনটি সরাসরি রিজেক্ট করে দেয়।",
-            "codeSnippet": "// Firestore Batch Write and unique check\nconst batch = writeBatch(db);\nbatch.set(doc(db, \"applications\", appId), appData);\nbatch.set(doc(db, \"phone_index\", phone), { appId: appId });\nawait batch.commit();"
+            "title": "Advanced Client-Side PDF Rendering",
+            "description": "Leveraged dom-to-image combined with jsPDF. The system maps the applicant's Firestore data to a hidden HTML template. Upon admin approval, the DOM is captured and converted into a high-resolution PDF entirely within the user's browser, saving massive server bandwidth."
           },
           {
-            "title": "অন-দ্য-ফ্লাই পিডিএফ ডাটা ম্যাপিং",
-            "description": "সিলেক্টেড ড্রপডাউন ভ্যালুর বদলে ডাইনামিকালি ডম এলিমেন্ট থেকে সিলেক্টেড টেক্সট (.text) রিড করার লজিক ইমপ্লিমেন্ট করা হয়েছে, যার ফলে ট্রান্সলেটেড পিডিএফ-এ সঠিক ইংরেজি বা বাংলা জেলা ও উপজেলা নাম প্রিন্ট হয়।"
+            "title": "Robust Data Validation & Duplicate Prevention",
+            "description": "Implemented strict Firebase Security Rules alongside a unique phone_index collection. Before a form is submitted, the frontend checks this index. If the number exists, the submission is blocked. The security rules strictly enforce this logic on the backend."
           },
           {
-            "title": "ক্লায়েন্ট-সাইড ইমেজ ফিল্টারিং ও কম্প্রেশন",
-            "description": "নিরাপত্তা নিশ্চিতে ফর্মের সাথে সংযুক্ত প্রোফাইল ছবি ও সিগনেচার আপলোডে কঠোরভাবে শুধুমাত্র ইমেজ ফাইল ভ্যালিডেশন এবং আপলোডের আগে ক্লায়েন্ট-সাইডে জেএস দিয়ে ইমেজ সাইজ কম্প্রেশন করা হয়।"
+            "title": "Concurrency-Safe Sequential IDs",
+            "description": "Utilized Firebase Transactions to solve the race condition of generating member IDs. A transaction securely locks the counter document, increments it, and assigns the new sequential ID ensuring 100% accuracy even with concurrent admin actions."
           }
         ]
       },
       "keyFeatures": [
         {
-          "title": "দ্বিভাষিক বাংলা/ইংরেজি ইন্টারফেস",
-          "description": "তাৎক্ষণিকভাবে পুরো পেজের হেডার, লেবেল, ড্রপডাউন ও এরর মেসেজ বাংলা ও ইংরেজিতে কনভার্ট করার সুবিধা।"
+          "title": "Custom Localization Engine",
+          "description": "Built a lightweight, custom JavaScript dictionary (language.js) that crawls the DOM and translates placeholders, labels, and dynamic data between English and Bengali in real-time."
         },
         {
-          "title": "অটো-ফিল ও স্মার্ট ফর্ম আইডি",
-          "description": "প্রেজেন্ট এবং পার্মানেন্ট অ্যাড্রেস একই হলে এক ক্লিকে সম্পূর্ণ অ্যাড্রেস কপি করার স্মার্ট লজিক এবং ইউনিক আইডি জেনারেশন।"
-        },
-        {
-          "title": "ফায়ারস্টোর সিকিউরিটি রুলস",
-          "description": "পাবলিক ইউজারদের জন্য শুধুমাত্র ক্রিয়েট পারমিশন দেওয়া এবং কোনো ডাটা রিড, আপডেট বা ডিলিট করার অ্যাক্সেস ব্লক করে রাখা।"
+          "title": "Automated WhatsApp Notifications",
+          "description": "Integrated the WhatsApp API directly into the Admin Dashboard. With a single click, admins can notify users about their approval status, complete with auto-generated text containing their tracking link and member ID."
         }
       ],
       "outcomes": [
-        "১০০% নিরাপদ এবং সফল মেম্বারশিপ সাবমিশন সিস্টেম।",
-        "ম্যানুয়াল ডেটা এন্ট্রি ও পেপারওয়ার্কের সময় ৯০% হ্রাস।",
-        "ফায়ারবেস ডাবল-সাবমিশন প্রতিরোধের কারণে ডুপ্লিকেট মুক্ত ডাটাবেস।",
-        "সম্পূর্ণ বাংলা ও ইংরেজি ভাষায় নিখুঁত অফিশিয়াল পিডিএফ কপি জেনারেশন।"
+        "100% secure and successful membership submission system.",
+        "90% reduction in manual data entry and paperwork time.",
+        "Duplicate-free database using Firebase double-submission prevention.",
+        "Perfect official PDF copy generation in both Bengali and English languages."
       ],
       "liveUrl": "https://membership.fuminds.com/"
     }
