@@ -391,8 +391,17 @@ export const siteConfig = {
         "Security"
       ],
       "caseStudySlug": "cds-portfolio",
-      "image": "/assets/screenshots/cds-membership/Homepage.png",
-      "screenshots": []
+      "image": "/assets/screenshots/cds-portfolio/mockup.png",
+      "screenshots": [
+        "/assets/screenshots/cds-portfolio/mockup.png",
+        "/assets/screenshots/cds-portfolio/notice_board.png",
+        "/assets/screenshots/cds-portfolio/projects.png",
+        "/assets/screenshots/cds-portfolio/gov-links.png",
+        "/assets/screenshots/cds-portfolio/admin-dashboard.png",
+        "/assets/screenshots/cds-portfolio/notices-management.png",
+        "/assets/screenshots/cds-portfolio/gallery_admin.png",
+        "/assets/screenshots/cds-portfolio/login.png"
+      ]
     }
   ],
   "certifications": [
@@ -1347,7 +1356,7 @@ export const siteConfig = {
     },
     {
       "slug": "cds-portfolio",
-      "image": "/assets/screenshots/cds-membership/Homepage.png",
+      "image": "/assets/screenshots/cds-portfolio/mockup.png",
       "category": "WEB DEV & NON-PROFIT",
       "title": "Citizen Development Society (CDS) — Organizational Portfolio Website",
       "subtitle": "A complete digital presence for a non-profit organization, built with PHP, MySQL, and Tailwind CSS.",
