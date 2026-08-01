@@ -178,14 +178,18 @@ export const siteConfig = {
     ]
   },
   "projects": [
-
     {
       "title": "Image Saver Extension",
       "caseStudySlug": "image-saver",
       "category": "Chrome Extension",
       "liveUrl": "https://github.com/ashrafulalamashik/image-saver-extension",
       "description": "A seamless Chrome Extension that empowers users to save any web image in their preferred format (PNG, JPG, or WebP) directly from the right-click context menu using local on-the-fly conversion.",
-      "tags": ["Chrome Extension", "JavaScript", "HTML5 Canvas", "Manifest V3"],
+      "tags": [
+        "Chrome Extension",
+        "JavaScript",
+        "HTML5 Canvas",
+        "Manifest V3"
+      ],
       "image": "/assets/screenshots/image-saver/mockup.png",
       "screenshots": [
         "/assets/screenshots/image-saver/mockup.png"
@@ -223,7 +227,7 @@ export const siteConfig = {
         "/assets/screenshots/future-shop/Vendors.png",
         "/assets/screenshots/future-shop/brands page.png",
         "/assets/screenshots/future-shop/log in page.png"
-]
+      ]
     },
     {
       "title": "জনসংযোগ ২৪/৭ — MP Civic Engagement Portal",
@@ -279,7 +283,7 @@ export const siteConfig = {
         "/assets/screenshots/mp-tracker/প্রতিষ্ঠান তালিকা.png",
         "/assets/screenshots/mp-tracker/বরাদ্দ সমূহ.png",
         "/assets/screenshots/mp-tracker/বিতরণ তালিকা.png"
-]
+      ]
     },
     {
       "title": "Esports Tournament Platform",
@@ -323,7 +327,7 @@ export const siteConfig = {
         "/assets/screenshots/pesticide-erp/inventory.png",
         "/assets/screenshots/pesticide-erp/sales.png",
         "/assets/screenshots/pesticide-erp/suppliers.png"
-]
+      ]
     },
     {
       "title": "CDS Membership Form & Management System",
@@ -344,7 +348,7 @@ export const siteConfig = {
         "/assets/screenshots/cds-membership/Admin Dashboard.png",
         "/assets/screenshots/cds-membership/admin panel.png",
         "/assets/screenshots/cds-membership/tracking page.png"
-]
+      ]
     },
     {
       "title": "Design Inspector — Glass Edition",
@@ -352,7 +356,12 @@ export const siteConfig = {
       "category": "Chrome Extension",
       "liveUrl": "https://github.com/ashrafulalamashik/design-css-inspector",
       "description": "Chrome Extension to inspect CSS designs, colors, typography, and spacing on any web page. Easily copy CSS properties and analyze web designs.",
-      "tags": ["Chrome Extension", "JavaScript", "CSS", "HTML5"],
+      "tags": [
+        "Chrome Extension",
+        "JavaScript",
+        "CSS",
+        "HTML5"
+      ],
       "image": "/assets/screenshots/design-inspector/mockup.png",
       "screenshots": [
         "/assets/screenshots/design-inspector/mockup.png"
@@ -363,7 +372,12 @@ export const siteConfig = {
       "category": "Chrome Extension",
       "liveUrl": "https://github.com/ashrafulalamashik/qr-screen-scanner",
       "description": "Chrome extension to easily scan QR codes displayed on the screen and read their contents instantly without needing a mobile device.",
-      "tags": ["Chrome Extension", "JavaScript", "QR Code", "HTML5"],
+      "tags": [
+        "Chrome Extension",
+        "JavaScript",
+        "QR Code",
+        "HTML5"
+      ],
       "caseStudySlug": "qr-screen-scanner",
       "image": "/assets/screenshots/qr-screen-scanner/mockup.png",
       "screenshots": [
@@ -375,7 +389,15 @@ export const siteConfig = {
       "category": "Chrome Extension",
       "liveUrl": "",
       "description": "Browser extension (Chrome/Edge/Firefox — Manifest V3) that lets freelance web developers capture full-page screenshots of selected client website pages at project handoff. Features link auto-discovery from nav menus & CMS dashboards, manual page selection, scroll-and-stitch full-height capture with lazy-load handling, batch processing with live progress, and export as PNG/PDF/ZIP.",
-      "tags": ["Chrome Extension", "Manifest V3", "JavaScript", "Canvas API", "JSZip", "jsPDF", "Offscreen API"],
+      "tags": [
+        "Chrome Extension",
+        "Manifest V3",
+        "JavaScript",
+        "Canvas API",
+        "JSZip",
+        "jsPDF",
+        "Offscreen API"
+      ],
       "screenshots": []
     },
     {
@@ -507,7 +529,6 @@ export const siteConfig = {
     }
   ],
   "caseStudies": [
-
     {
       "slug": "image-saver",
       "image": "/assets/screenshots/image-saver/mockup.png",
@@ -515,9 +536,20 @@ export const siteConfig = {
       "title": "Image Saver Extension",
       "problem": "Web users frequently encounter next-gen image formats like .webp or .avif which aren't always supported by native desktop apps. Converting them requires downloading, opening a conversion tool, and exporting—a tedious and time-consuming process.",
       "solution": "Developed a Chrome extension integrating directly into the browser's context menu. It fetches the image and instantly converts it in the background to PNG, JPG, or WebP using local HTML5 Canvas APIs before triggering a seamless download.",
-      "results": ["On-the-fly Local Conversion", "Intelligent SVG Handling", "Smart Filenaming"],
+      "results": [
+        "On-the-fly Local Conversion",
+        "Intelligent SVG Handling",
+        "Smart Filenaming"
+      ],
       "summary": "Image Saver is a lightweight, seamless Chrome Extension that empowers users to save any web image in their preferred format directly from the right-click context menu, performing on-the-fly format conversion locally within the browser.",
-      "technologies": ["Google Chrome Extensions API (Manifest V3)", "Vanilla JavaScript (ES6+)", "Promises & Async/Await", "HTML5 <canvas>", "Blob & File APIs", "Service Workers & Offscreen Documents"],
+      "technologies": [
+        "Google Chrome Extensions API (Manifest V3)",
+        "Vanilla JavaScript (ES6+)",
+        "Promises & Async/Await",
+        "HTML5 <canvas>",
+        "Blob & File APIs",
+        "Service Workers & Offscreen Documents"
+      ],
       "overview": [
         "Image Saver is a lightweight, seamless Chrome Extension that empowers users to save any web image in their preferred format (PNG, JPG, or WebP) directly from the right-click context menu.",
         "It eliminates the need for third-party converter websites by performing on-the-fly image format conversion locally within the browser."
@@ -564,7 +596,6 @@ export const siteConfig = {
         ]
       }
     },
-
     {
       "slug": "qr-screen-scanner",
       "image": "/assets/screenshots/qr-screen-scanner/mockup.png",
@@ -572,9 +603,19 @@ export const siteConfig = {
       "title": "QR Screen Scanner — Portfolio Case Study",
       "problem": "Users often need to scan a QR code visible on their desktop monitor, but doing so typically requires pulling out a smartphone, which disrupts workflow and decreases productivity.",
       "solution": "Developed a sleek, highly efficient browser extension allowing users to instantly select and scan any QR code area on their screen using client-side decoding with jsQR.",
-      "results": ["Instant Drag-and-Select Scanning", "100% Client-Side Privacy", "Smart URL & Text Detection"],
+      "results": [
+        "Instant Drag-and-Select Scanning",
+        "100% Client-Side Privacy",
+        "Smart URL & Text Detection"
+      ],
       "summary": "QR Screen Scanner is a modern, glassmorphic Chrome extension that allows users to instantly scan any QR code visible on their screen. It operates entirely client-side using jsQR, ensuring maximum privacy and speed without requiring a mobile device.",
-      "technologies": ["HTML5", "CSS3", "Vanilla JavaScript (ES6+)", "Chrome Extension API (Manifest V3)", "jsQR"],
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "Vanilla JavaScript (ES6+)",
+        "Chrome Extension API (Manifest V3)",
+        "jsQR"
+      ],
       "overview": [
         "A sleek, highly efficient browser extension that allows users to instantly scan any QR code visible on their screen.",
         "Instead of pulling out a smartphone to scan a desktop monitor, users can simply click the extension, drag to select the QR code area, and instantly get the decoded result.",
@@ -634,93 +675,95 @@ export const siteConfig = {
       }
     },
     {
-        
-        "slug": "design-inspector",
-        "image": "/assets/screenshots/design-inspector/mockup.png",
-        "category": "Chrome Extension",
-        "title": "Design Inspector — Glass Edition",
-        "problem": "Designers and developers lack a unified, visually appealing tool to inspect web design properties directly on the page without dealing with raw DevTools data.",
-        "solution": "Built a Manifest V3 Chrome extension with a stunning glassmorphism Side Panel to instantly extract typography, colors, and audit accessibility.",
-        "results": ["2,200+ Lines of Vanilla JS/CSS", "50+ Token Design System", "Manifest V3 Compliant"],
-
-        "subtitle": "A premium Chrome extension that transforms any webpage into an inspectable design canvas with a glassmorphism UI.",
-        "role": "Solo Developer & Designer",
-        "status": "Completed & Production-Ready",
-        "completionProgress": {
-              "backend": 100,
-              "frontend": 100
-        },
-        "techStack": {
-              "frontend": [
-                    "JavaScript (Vanilla)",
-                    "HTML5",
-                    "CSS3 (Glassmorphism)"
-              ],
-              "backend": [
-                    "Chrome Extension APIs",
-                    "Service Workers"
-              ],
-              "infrastructure": [
-                    "Chrome Web Store",
-                    "Manifest V3"
-              ]
-        },
-        "summary": "Design Inspector — Glass Edition is a premium Chrome extension that reimagines web inspection as a design-first experience. It provides 6 integrated inspection modes (Element, Typography, Color, Assets, Accessibility, DOM) within a stunning glassmorphism Side Panel. Built with zero dependencies, it bridges the gap between design and development workflows by replacing raw DevTools data with curated design tokens.",
-        "challenge": {
-              "description": "Designers, frontend developers, and QA specialists frequently need to inspect visual properties of live websites. However, existing tools like Chrome DevTools treat this as a debugging task, presenting raw, complex data scattered across multiple panels, which creates friction when you just need to extract a color palette, check WCAG contrast, or audit typography.",
-              "objectives": [
-                    "Create a designer-first UI using a premium glassmorphism aesthetic.",
-                    "Extract and curate design tokens (fonts, colors, spacing) in one click.",
-                    "Automate WCAG 2.1 accessibility audits instead of manual testing.",
-                    "Ensure robust cross-origin injection using Manifest V3 and isolated content scripts."
-              ]
-        },
-        "architectureAndSecurity": {
-              "title": "Technical Architecture & Implementation",
-              "points": [
-                    {
-                          "title": "Three-Hop Messaging Architecture",
-                          "description": "Implemented robust communication between the Chrome Side Panel, background service worker, and isolated content scripts. Handled edge cases where content scripts fail to inject on restricted pages using a PING/PONG health check pattern."
-                    },
-                    {
-                          "title": "DOM-Walking Background Resolution",
-                          "description": "Naive background-color extraction often fails due to inherited transparent layers. Implemented a recursive DOM-walking algorithm to accurately resolve the effective background color for precise WCAG contrast ratio calculations."
-                    },
-                    {
-                          "title": "Performance-Conscious Extraction",
-                          "description": "To prevent UI jank on complex pages with thousands of elements, heavy DOM scans run off-panel in the content script thread. Asset and color scans limit output to top results, and the DOM tree visualizer caps at depth 6."
-                    },
-                    {
-                          "title": "Z-Index Overlay Conflict Resolution",
-                          "description": "Engineered the highlight overlay to appear above all page content (modals, sticky headers) using max z-index (2147483647) and pointer-events: none, ensuring it never intercepts actual user interactions with the page."
-                    }
-              ]
-        },
-        "keyFeatures": [
-              {
-                    "title": "Element Inspector & Token Extraction",
-                    "description": "Point-and-click extraction of 25+ computed CSS properties including typography tokens, color swatches, spacing (margin/padding), and advanced CSS like gradients and shadows."
-              },
-              {
-                    "title": "Full-Page Typography & Color Scanners",
-                    "description": "Automatically catalogs all font families, sizes, weights, text colors, background colors, and gradients used across the entire page, sorted by frequency."
-              },
-              {
-                    "title": "WCAG 2.1 Accessibility Audit",
-                    "description": "One-click compliance scan checking for 7 rule categories including missing alt text, unlabelled inputs, skipped heading levels, and contrast ratio failures."
-              },
-              {
-                    "title": "Interactive DOM Tree & CSS Variables",
-                    "description": "Visual, collapsible DOM tree and a bottom drawer that surfaces and previews CSS custom properties used by the inspected element."
-              }
+      "slug": "design-inspector",
+      "image": "/assets/screenshots/design-inspector/mockup.png",
+      "category": "Chrome Extension",
+      "title": "Design Inspector — Glass Edition",
+      "problem": "Designers and developers lack a unified, visually appealing tool to inspect web design properties directly on the page without dealing with raw DevTools data.",
+      "solution": "Built a Manifest V3 Chrome extension with a stunning glassmorphism Side Panel to instantly extract typography, colors, and audit accessibility.",
+      "results": [
+        "2,200+ Lines of Vanilla JS/CSS",
+        "50+ Token Design System",
+        "Manifest V3 Compliant"
+      ],
+      "subtitle": "A premium Chrome extension that transforms any webpage into an inspectable design canvas with a glassmorphism UI.",
+      "role": "Solo Developer & Designer",
+      "status": "Completed & Production-Ready",
+      "completionProgress": {
+        "backend": 100,
+        "frontend": 100
+      },
+      "techStack": {
+        "frontend": [
+          "JavaScript (Vanilla)",
+          "HTML5",
+          "CSS3 (Glassmorphism)"
         ],
-        "outcomes": [
-              "Developed 2,200+ lines of zero-dependency vanilla JS/CSS.",
-              "Authored a production-grade 50+ token glassmorphism CSS design system (938 lines).",
-              "Successfully architected a Manifest V3 compliant extension with proper service worker lifecycles.",
-              "Transformed a scattered debugging task into a cohesive, design-first token extraction workflow."
+        "backend": [
+          "Chrome Extension APIs",
+          "Service Workers"
+        ],
+        "infrastructure": [
+          "Chrome Web Store",
+          "Manifest V3"
         ]
-  },
+      },
+      "summary": "Design Inspector — Glass Edition is a premium Chrome extension that reimagines web inspection as a design-first experience. It provides 6 integrated inspection modes (Element, Typography, Color, Assets, Accessibility, DOM) within a stunning glassmorphism Side Panel. Built with zero dependencies, it bridges the gap between design and development workflows by replacing raw DevTools data with curated design tokens.",
+      "challenge": {
+        "description": "Designers, frontend developers, and QA specialists frequently need to inspect visual properties of live websites. However, existing tools like Chrome DevTools treat this as a debugging task, presenting raw, complex data scattered across multiple panels, which creates friction when you just need to extract a color palette, check WCAG contrast, or audit typography.",
+        "objectives": [
+          "Create a designer-first UI using a premium glassmorphism aesthetic.",
+          "Extract and curate design tokens (fonts, colors, spacing) in one click.",
+          "Automate WCAG 2.1 accessibility audits instead of manual testing.",
+          "Ensure robust cross-origin injection using Manifest V3 and isolated content scripts."
+        ]
+      },
+      "architectureAndSecurity": {
+        "title": "Technical Architecture & Implementation",
+        "points": [
+          {
+            "title": "Three-Hop Messaging Architecture",
+            "description": "Implemented robust communication between the Chrome Side Panel, background service worker, and isolated content scripts. Handled edge cases where content scripts fail to inject on restricted pages using a PING/PONG health check pattern."
+          },
+          {
+            "title": "DOM-Walking Background Resolution",
+            "description": "Naive background-color extraction often fails due to inherited transparent layers. Implemented a recursive DOM-walking algorithm to accurately resolve the effective background color for precise WCAG contrast ratio calculations."
+          },
+          {
+            "title": "Performance-Conscious Extraction",
+            "description": "To prevent UI jank on complex pages with thousands of elements, heavy DOM scans run off-panel in the content script thread. Asset and color scans limit output to top results, and the DOM tree visualizer caps at depth 6."
+          },
+          {
+            "title": "Z-Index Overlay Conflict Resolution",
+            "description": "Engineered the highlight overlay to appear above all page content (modals, sticky headers) using max z-index (2147483647) and pointer-events: none, ensuring it never intercepts actual user interactions with the page."
+          }
+        ]
+      },
+      "keyFeatures": [
+        {
+          "title": "Element Inspector & Token Extraction",
+          "description": "Point-and-click extraction of 25+ computed CSS properties including typography tokens, color swatches, spacing (margin/padding), and advanced CSS like gradients and shadows."
+        },
+        {
+          "title": "Full-Page Typography & Color Scanners",
+          "description": "Automatically catalogs all font families, sizes, weights, text colors, background colors, and gradients used across the entire page, sorted by frequency."
+        },
+        {
+          "title": "WCAG 2.1 Accessibility Audit",
+          "description": "One-click compliance scan checking for 7 rule categories including missing alt text, unlabelled inputs, skipped heading levels, and contrast ratio failures."
+        },
+        {
+          "title": "Interactive DOM Tree & CSS Variables",
+          "description": "Visual, collapsible DOM tree and a bottom drawer that surfaces and previews CSS custom properties used by the inspected element."
+        }
+      ],
+      "outcomes": [
+        "Developed 2,200+ lines of zero-dependency vanilla JS/CSS.",
+        "Authored a production-grade 50+ token glassmorphism CSS design system (938 lines).",
+        "Successfully architected a Manifest V3 compliant extension with proper service worker lifecycles.",
+        "Transformed a scattered debugging task into a cohesive, design-first token extraction workflow."
+      ]
+    },
     {
       "slug": "future-shop",
       "image": "/assets/screenshots/future-shop/Homepage.png",
@@ -1197,7 +1240,7 @@ export const siteConfig = {
         "আইপি-ভিত্তিক রেট লিমিটিং ও সিকিউর কুকি সেশন",
         "১০+ বছর মেইনটেইনেবল ফাইল-বেসড ডাটা স্ট্রাকচার"
       ],
-      "featured": true,
+      "featured": false,
       "role": "Lead System Architect & Full-Stack Developer",
       "status": "Active Build (Running)",
       "completionProgress": {
@@ -1368,7 +1411,7 @@ export const siteConfig = {
         "21 emergency government services linked in one place.",
         "Fully bilingual and mobile-first responsive design."
       ],
-      "featured": false,
+      "featured": true,
       "role": "Full-Stack Developer",
       "status": "Completed (Production)",
       "completionProgress": {
