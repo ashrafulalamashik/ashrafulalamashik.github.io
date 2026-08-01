@@ -377,6 +377,22 @@ export const siteConfig = {
       "description": "Browser extension (Chrome/Edge/Firefox — Manifest V3) that lets freelance web developers capture full-page screenshots of selected client website pages at project handoff. Features link auto-discovery from nav menus & CMS dashboards, manual page selection, scroll-and-stitch full-height capture with lazy-load handling, batch processing with live progress, and export as PNG/PDF/ZIP.",
       "tags": ["Chrome Extension", "Manifest V3", "JavaScript", "Canvas API", "JSZip", "jsPDF", "Offscreen API"],
       "screenshots": []
+    },
+    {
+      "title": "Citizen Development Society (CDS) — Organizational Portfolio Website",
+      "category": "Web Dev",
+      "liveUrl": "https://cds.fuminds.com",
+      "description": "Full-stack PHP and MySQL bilingual portfolio for a non-profit organization featuring dynamic notices, project tracking, donation info, and a robust admin panel.",
+      "tags": [
+        "PHP 8.x",
+        "MySQL",
+        "Tailwind CSS",
+        "PDO",
+        "Security"
+      ],
+      "caseStudySlug": "cds-portfolio",
+      "image": "/assets/screenshots/cds-membership/Homepage.png",
+      "screenshots": []
     }
   ],
   "certifications": [
@@ -1328,6 +1344,89 @@ export const siteConfig = {
         "Perfect official PDF copy generation in both Bengali and English languages."
       ],
       "liveUrl": "https://membership.fuminds.com/"
+    },
+    {
+      "slug": "cds-portfolio",
+      "image": "/assets/screenshots/cds-membership/Homepage.png",
+      "category": "WEB DEV & NON-PROFIT",
+      "title": "Citizen Development Society (CDS) — Organizational Portfolio Website",
+      "subtitle": "A complete digital presence for a non-profit organization, built with PHP, MySQL, and Tailwind CSS.",
+      "problem": "Citizen Development Society (CDS) had no digital presence. All organizational activities were offline, notices were hard to distribute, donation transparency was lacking, and there was no easy way for people to access emergency government services or organizational updates.",
+      "solution": "Built a full-stack PHP + MySQL website with a bilingual (Bengali/English) frontend and a secure admin panel. It includes dynamic notices, project lists, image galleries, blogs, publications, a curated directory of government links, and donation pages.",
+      "results": [
+        "Established a full digital identity for the organization.",
+        "Non-technical admins can easily update content.",
+        "21 emergency government services linked in one place.",
+        "Fully bilingual and mobile-first responsive design."
+      ],
+      "featured": false,
+      "role": "Full-Stack Developer",
+      "status": "Completed (Production)",
+      "completionProgress": {
+        "backend": 100,
+        "frontend": 100
+      },
+      "techStack": {
+        "frontend": [
+          "Tailwind CSS (Custom Compiled)",
+          "Noto Sans / Serif Bengali"
+        ],
+        "backend": [
+          "PHP 8.x (PDO Prepared Statements)",
+          "MySQL 8.x (InnoDB)"
+        ],
+        "infrastructure": [
+          "Hostinger (Shared Hosting)",
+          "Security (CSRF Token, Session Auth, XSS Prevention)"
+        ]
+      },
+      "summary": "Citizen Development Society (CDS) is a non-profit organization in Bangladesh. This project involved building a comprehensive, bilingual organizational portfolio website from scratch using PHP, MySQL, and Tailwind CSS to showcase their activities, notices, and projects, complete with a secure admin dashboard.",
+      "challenge": {
+        "description": "The main challenge was creating a system that is highly secure against SQL injection and XSS, yet simple enough for non-technical admins to manage content like notices, blogs, and gallery images without requiring advanced training.",
+        "objectives": [
+          "Ensure secure backend operations using PDO Prepared Statements and CSRF tokens.",
+          "Build a fully bilingual interface supporting both Bengali and English.",
+          "Provide a seamless admin experience for content management."
+        ]
+      },
+      "architectureAndSecurity": {
+        "title": "Security & Database Architecture",
+        "points": [
+          {
+            "title": "Robust Database Security",
+            "description": "All database queries use PDO Prepared Statements to completely eliminate SQL Injection risks. State-changing actions are protected with CSRF tokens."
+          },
+          {
+            "title": "XSS & Authentication Protection",
+            "description": "Outputs are strictly escaped using htmlspecialchars(). Admin routes are secured with Session-based authentication, and a custom .htaccess file ensures a safe fallback 404 page."
+          },
+          {
+            "title": "Structured Relational Database",
+            "description": "The MySQL database includes structured tables for users, settings, notices, projects, gallery, blogs, publications, and government links, ensuring efficient data retrieval and management."
+          }
+        ]
+      },
+      "keyFeatures": [
+        {
+          "title": "Bilingual & Responsive Interface",
+          "description": "The site supports English and Bengali languages and features a mobile-first responsive design using Tailwind CSS."
+        },
+        {
+          "title": "Dynamic Content Modules",
+          "description": "Includes fully dynamic Notice Board (with pagination), Projects list, Image Gallery (with lightbox), Blogs, and Publications."
+        },
+        {
+          "title": "Secure Admin Panel",
+          "description": "Admins can safely login to add, edit, or delete notices, projects, blogs, gallery images, government links, and update site settings."
+        }
+      ],
+      "outcomes": [
+        "Successfully launched a professional digital presence for the non-profit organization.",
+        "Streamlined communication with members via digital notices and blogs.",
+        "Empowered non-technical staff to independently manage the website's content.",
+        "Provided citizens with easy access to 21 essential government service links."
+      ],
+      "liveUrl": "https://cds.fuminds.com"
     }
   ],
   "skills": [
