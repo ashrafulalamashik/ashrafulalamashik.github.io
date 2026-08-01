@@ -872,7 +872,7 @@ function Home() {
           </div>
 
           <div className="grid sm:grid-cols-2 gap-6">
-            {siteConfig.projects && siteConfig.projects.slice(0, 4).map((project, index) => (
+            {siteConfig.projects && siteConfig.projects.filter((p: any) => p.featured).slice(0, 4).map((project, index) => (
               <div 
                 key={index} 
                 className="project-item-card group bg-gradient-to-br from-zinc-900 to-zinc-950 border border-zinc-800 rounded-2xl p-6 sm:p-8 hover:border-[#22C55E]/50 transition-all duration-300 hover:shadow-xl hover:shadow-[#22C55E]/5 relative overflow-hidden flex flex-col justify-between"
@@ -1072,7 +1072,7 @@ function Home() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
-            {caseStudies.slice(0, 4).map((study, index) => (
+            {caseStudies.filter((c: any) => c.featured).slice(0, 4).map((study, index) => (
               <Link 
                 key={index} 
                 to={`/case-study/${(study as any).slug}`}

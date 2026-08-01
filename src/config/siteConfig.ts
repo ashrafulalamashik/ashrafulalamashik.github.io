@@ -210,6 +210,7 @@ export const siteConfig = {
         "Redis"
       ],
       "caseStudySlug": "future-shop",
+      "featured": true,
       "image": "/assets/screenshots/future-shop/Homepage.png",
       "screenshots": [
         "/assets/screenshots/future-shop/mockup.png",
@@ -242,6 +243,7 @@ export const siteConfig = {
         "PostgreSQL"
       ],
       "caseStudySlug": "jonoshongog-portal",
+      "featured": true,
       "image": "/assets/screenshots/comilla10/Homepage.png",
       "screenshots": [
         "/assets/screenshots/comilla10/Homepage.png",
@@ -332,6 +334,7 @@ export const siteConfig = {
     {
       "title": "CDS Membership Form & Management System",
       "caseStudySlug": "cds-membership-portal",
+      "featured": true,
       "image": "/assets/screenshots/cds-membership/Homepage.png",
       "category": "Web Dev",
       "liveUrl": "https://membership.fuminds.com/",
@@ -413,6 +416,7 @@ export const siteConfig = {
         "Security"
       ],
       "caseStudySlug": "cds-portfolio",
+      "featured": true,
       "image": "/assets/screenshots/cds-portfolio/mockup.png",
       "screenshots": [
         "/assets/screenshots/cds-portfolio/mockup.png",
@@ -1142,7 +1146,7 @@ export const siteConfig = {
         "Supabase relational integrity preventing slot double-booking",
         "100% server-side wallet balance validation"
       ],
-      "featured": true,
+      "featured": false,
       "role": "Lead Full-Stack Web Developer",
       "status": "In Progress (Running)",
       "completionProgress": {
