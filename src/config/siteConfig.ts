@@ -64,7 +64,7 @@ export const siteConfig = {
         "label": "Happy Clients"
       },
       {
-        "value": "3+",
+        "value": "5+",
         "label": "Years Experience"
       },
       {
@@ -79,7 +79,7 @@ export const siteConfig = {
   },
   "about": {
     "paragraphs": [
-      "I'm Ashraful Alam Ashik — a Full-Stack Developer, Chrome Extension Builder, and Digital Operations specialist from Bogura, Bangladesh. Over the past 3+ years, I've gone from managing SEO for 200+ client accounts to independently architecting full-stack platforms — multi-vendor marketplaces, civic-tech portals, AI voice booking systems, custom ERPs, and browser extensions — for clients in e-commerce, healthcare, agriculture, and government sectors.",
+      "I'm Ashraful Alam Ashik — a Full-Stack Developer, Chrome Extension Builder, and Digital Operations specialist from Bogura, Bangladesh. Over the past 5+ years, I've gone from managing SEO for 200+ client accounts to independently architecting full-stack platforms — multi-vendor marketplaces, civic-tech portals, AI voice booking systems, custom ERPs, and browser extensions — for clients in e-commerce, healthcare, agriculture, and government sectors.",
       "I currently serve as Operation Manager at Future Minds Academy (fuminds.com), where I oversee digital operations, process automation, SEO strategy, and website funnels — while simultaneously leading the technical development of complex web platforms and tools. My development approach is Security-First and OWASP-compliant, covering areas like HMAC-signed authentication, broken access control fixes, Redis-backed rate limiting, and secure multi-tenant architecture.",
       "Whether it's a government-facing civic portal, a multi-vendor e-commerce marketplace, a Bengali AI voice assistant, or a productivity-focused Chrome Extension — I build solutions that are fast, secure, and designed to solve real problems."
     ],
@@ -101,7 +101,7 @@ export const siteConfig = {
         "label": "OWASP Compliant"
       },
       {
-        "value": "3+ Years",
+        "value": "5+ Years",
         "label": "Dev Experience"
       },
       {
@@ -173,6 +173,18 @@ export const siteConfig = {
           "Implemented advanced Technical SEO strategies that measurably improved search visibility and organic traffic for diverse client portfolios",
           "Designed and customized WordPress websites with PHP-based solutions, landing pages, and custom plugin configurations",
           "Conducted comprehensive website audits, resolved critical technical issues, and delivered projects exceeding client expectations"
+        ]
+      },
+      {
+        "title": "Computer Operator & Office Assistant",
+        "company": "Chanchal Computer & Photocopy",
+        "period": "2020 – 2022",
+        "location": "Birgram, Shajahanpur, Bogura",
+        "description": [
+          "Handled online service applications including government and job application submissions on behalf of clients.",
+          "Prepared and typed official documents, letters, and forms in both Bangla and English with accuracy.",
+          "Managed print, photocopy, and document scanning services for daily walk-in customers.",
+          "Maintained organized records of completed jobs and ensured timely service delivery."
         ]
       }
     ]
