@@ -1949,7 +1949,7 @@ export const siteConfig = {
   ],
   "siteIdentity": {
     "title": "Ashraful Alam Ashik | Digital Operations Manager & Full-Stack Web Developer",
-    "description": "Dynamic Digital Operations Manager and Full-Stack Web Developer with 3+ years of proven expertise in SEO optimization.",
+    "description": "Full-Stack Web Developer & Digital Operations Manager with 5+ years of experience building secure web platforms, civic-tech portals, e-commerce systems, and Chrome Extensions for real clients.",
     "faviconPath": "profile.png",
     "logoType": "image",
     "logoImgPath": "profile.png"

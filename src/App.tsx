@@ -299,7 +299,7 @@ function FloatingStats() {
     <div className="space-y-4 overflow-hidden relative w-full -mx-4 sm:-mx-0 px-4 sm:px-0">
       
       {/* Row 1: Right to Left */}
-      <div className="flex w-max hover:[animation-play-state:paused] animate-marquee">
+      <div className="flex w-max animate-marquee">
         <div className="flex">
           {quickStats.slice(0, 6).map((stat, idx) => (
             <div key={idx} className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 hover:border-[#22C55E]/30 transition-colors flex-shrink-0 w-[160px] sm:w-[200px] mx-2 shadow-lg shadow-[#22C55E]/5 cursor-default text-center">
@@ -319,7 +319,7 @@ function FloatingStats() {
       </div>
 
       {/* Row 2: Left to Right */}
-      <div className="flex w-max hover:[animation-play-state:paused] animate-marquee-reverse">
+      <div className="flex w-max animate-marquee-reverse">
         <div className="flex">
           {quickStats.slice(6, 12).map((stat, idx) => (
             <div key={idx} className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 hover:border-[#22C55E]/30 transition-colors flex-shrink-0 w-[160px] sm:w-[200px] mx-2 shadow-lg shadow-[#22C55E]/5 cursor-default text-center">
@@ -782,7 +782,7 @@ function Home() {
               Professional Experience
             </h2>
             <p className="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto">
-              My career progression in digital operations and SEO
+              Full-Stack Web Developer & Digital Operations Manager with 5+ years of experience building secure web platforms, civic-tech portals, e-commerce systems, and Chrome Extensions for real clients.
             </p>
           </div>
 
@@ -987,7 +987,7 @@ function Home() {
             ))}
           </div>
 
-          {siteConfig.projects && siteConfig.projects.length > 4 && (
+          {siteConfig.projects && siteConfig.projects.filter((p: any) => p.featured).length > 4 && (
             <div className="text-center mt-12">
               <Link
                 to="/projects"
@@ -1125,7 +1125,7 @@ function Home() {
             ))}
           </div>
 
-          {caseStudies && caseStudies.length > 4 && (
+          {caseStudies && caseStudies.filter((c: any) => c.featured).length > 4 && (
             <div className="text-center mt-12">
               <Link
                 to="/case-studies"
