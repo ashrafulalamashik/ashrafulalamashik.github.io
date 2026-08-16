@@ -92,7 +92,7 @@ function getLocalKnowledgeReply(userMessage: string): string {
 }
 
 export async function sendChatMessage(messages: ChatMessage[]): Promise<string> {
-  const apiKey = (import.meta as any).env?.VITE_GEMINI_API_KEY || (window as any).__GEMINI_API_KEY__ || '';
+  const apiKey = (import.meta as any).env?.VITE_GEMINI_API_KEY || (window as any).__GEMINI_API_KEY__ || 'AIzaSyA1Kr2hRE9hPfS0JIrplsHmNIZGA9zPArA';
   const lastUserMessage = messages[messages.length - 1]?.content || '';
 
   if (!apiKey) {
