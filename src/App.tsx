@@ -46,6 +46,7 @@ import {
 import siteConfig from './config/siteConfig';
 import ProjectPreviewModal from './components/ProjectPreviewModal';
 import ScreenshotModal from './components/ScreenshotModal';
+import FloatingAiWidget from './components/FloatingAiWidget';
 
 // Lazy-load page components for better initial load performance
 const SEOProposal = lazy(() => import('./pages/SEOProposal'));
@@ -1590,6 +1591,7 @@ function App() {
           <Route path="/case-studies" element={<AllCaseStudies />} />
         </Routes>
       </Suspense>
+      <FloatingAiWidget />
     </Router>
   );
 }
