@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Bot, MessageCircle, X, Minus, Send, Phone, Sparkles, RefreshCw, ChevronRight } from "lucide-react";
+import { Bot, Minus, Send, Phone, Sparkles, RefreshCw, ChevronRight } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { sendChatMessage, type ChatMessage } from "../lib/aiChat";

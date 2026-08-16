@@ -1,5 +1,3 @@
-import siteConfig from '../config/siteConfig';
-
 export interface ChatMessage {
   role: 'user' | 'model';
   content: string;
