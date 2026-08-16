@@ -1,9 +1,8 @@
 import { useState, useRef, useEffect } from "react";
-import { Bot, Minus, Send, Phone, Sparkles, RefreshCw, ChevronRight } from "lucide-react";
+import { Bot, Minus, Send, Sparkles, RefreshCw, ChevronRight } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { sendChatMessage, type ChatMessage } from "../lib/aiChat";
-import siteConfig from "../config/siteConfig";
 
 const SUGGESTED_PROMPTS = [
   { label: "🌟 About Ashik", prompt: "Tell me about Ashraful Alam Ashik and his background." },
@@ -193,35 +192,20 @@ export function FloatingAiWidget() {
         </div>
       )}
 
-      {/* Floating Launcher Buttons */}
-      <div className="flex items-center gap-2.5 sm:gap-3">
-        {/* WhatsApp Quick Action Button */}
-        <a
-          href={siteConfig.personal.whatsapp || "http://wa.me/+8801737940250"}
-          target="_blank"
-          rel="noreferrer"
-          className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg shadow-[#25D366]/25 hover:scale-110 hover:shadow-[#25D366]/40 transition-all cursor-pointer"
-          title="Chat on WhatsApp"
-          aria-label="Chat on WhatsApp"
-        >
-          <Phone size={19} />
-        </a>
-
-        {/* AI Chat Launcher Button */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="h-11 sm:h-12 px-3.5 sm:px-4.5 rounded-full bg-zinc-900 border border-zinc-700/80 hover:border-[#22C55E]/60 text-white flex items-center gap-2.5 shadow-xl shadow-black/60 hover:scale-105 transition-all cursor-pointer group"
-          aria-label="Toggle AI Assistant"
-        >
-          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#22C55E]/20 text-[#22C55E] flex items-center justify-center group-hover:bg-[#22C55E] group-hover:text-white transition-all">
-            <Bot size={17} />
-          </div>
-          <span className="text-xs sm:text-sm font-semibold tracking-tight text-zinc-100 group-hover:text-[#22C55E] transition-colors">
-            {isOpen ? "Close Assistant" : "Ask AI Assistant"}
-          </span>
-          <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
-        </button>
-      </div>
+      {/* Floating AI Chat Launcher Button */}
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="h-11 sm:h-12 px-3.5 sm:px-4.5 rounded-full bg-zinc-900 border border-zinc-700/80 hover:border-[#22C55E]/60 text-white flex items-center gap-2.5 shadow-xl shadow-black/60 hover:scale-105 transition-all cursor-pointer group"
+        aria-label="Toggle AI Assistant"
+      >
+        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#22C55E]/20 text-[#22C55E] flex items-center justify-center group-hover:bg-[#22C55E] group-hover:text-white transition-all">
+          <Bot size={17} />
+        </div>
+        <span className="text-xs sm:text-sm font-semibold tracking-tight text-zinc-100 group-hover:text-[#22C55E] transition-colors">
+          {isOpen ? "Close Assistant" : "Ask AI Assistant"}
+        </span>
+        <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
+      </button>
     </div>
   );
 }
