@@ -14,7 +14,7 @@ export const siteConfig = {
     "siteUrl": "https://ashrafulalamashik.github.io",
     "whatsapp": "http://wa.me/+8801737940250",
     "linkedin": "https://www.linkedin.com/in/ashraful-alam-ashik/",
-    "experience": "3+",
+    "experience": "5+",
     "cvPath": "Professional CV - Ashraful Alam Ashik.pdf",
     "profileImgPath": "profile.png",
     "socials": [
@@ -1948,8 +1948,8 @@ export const siteConfig = {
     }
   ],
   "siteIdentity": {
-    "title": "Ashraful Alam Ashik | Digital Operations Manager & Full-Stack Web Developer",
-    "description": "Full-Stack Web Developer & Digital Operations Manager with 5+ years of experience building secure web platforms, civic-tech portals, e-commerce systems, and Chrome Extensions for real clients.",
+    "title": "Ashraful Alam Ashik — Full-Stack Web Developer & Operations Manager | Bangladesh",
+    "description": "Hire Ashraful Alam Ashik — Full-Stack Developer (Laravel, Next.js, React) with 5+ years building secure e-commerce, civic-tech, and enterprise platforms in Bangladesh. View case studies →",
     "faviconPath": "profile.png",
     "logoType": "image",
     "logoImgPath": "profile.png"
