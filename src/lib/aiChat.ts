@@ -19,6 +19,7 @@ About Ashraful Alam Ashik:
 - Current Position: Operation Manager & Lead Developer at Future Minds Academy (fuminds.com)
 
 Core Technical Expertise:
+- AI & Prompt Engineering: LLM Data Training, RLHF, Multi-turn Prompt Engineering, Bengali & English NLP & Voice Dataset Curation, Model Evaluation & Factuality Benchmarking
 - Backend: Laravel (PHP), Node.js, RESTful APIs, Secure Auth & RBAC (Sanctum/JWT), Session security, OWASP Compliance
 - Frontend: Next.js, React, TypeScript, Tailwind CSS, Bootstrap, Responsive Mobile-First Design
 - Databases: PostgreSQL, MySQL, Redis (caching, rate limiting, locking), Firebase Firestore
@@ -49,6 +50,13 @@ function getLocalKnowledgeReply(userMessage: string): string {
 
   const isBengali = /[\u0980-\u09FF]/.test(userMessage);
 
+  if (q.includes('ai') || q.includes('prompt') || q.includes('trainer') || q.includes('training') || q.includes('outlier') || q.includes('micro1') || q.includes('llm') || q.includes('rlhf') || q.includes('nlp')) {
+    if (isBengali) {
+      return `আশরাফুল আলম আশিক **AI Model Training & Prompt Evaluation**-এ অত্যন্ত দক্ষ:\n\n- 🤖 **LLM Training & RLHF:** Reinforcement Learning from Human Feedback (RLHF) ও ফ্যাকচুয়ালিটি ভেরিফিকেশন।\n- ✍️ **Prompt Engineering:** জটিল ও মাল্টি-টার্ন প্রম্পট অপটিমাইজেশন।\n- 🗣️ **Bengali NLP & Voice:** বাংলা ও ইংরেজি ভয়েস ডেটাসেট তৈরি ও কিউরেশন (যেমন: VAPI.ai ইন্টিগ্রেশন)।\n- 🌐 **Global AI Platforms:** Outlier AI, Micro1 সহ আন্তর্জাতিক এআই ল্যাব এবং এন্টারপ্রাইজের ডেটাসেট ইভ্যালুয়েশনে পারদর্শী।\n\nবিস্তারিত জানতে বা হায়ার করতে [WhatsApp-এ যোগাযোগ করুন](http://wa.me/+8801737940250)!`;
+    }
+    return `Ashraful Alam Ashik specializes in **AI Model Training, Prompt Engineering & LLM Evaluation**:\n\n- 🤖 **LLM Evaluation & RLHF:** Reinforcement Learning from Human Feedback, fact-checking, and benchmark evaluation.\n- ✍️ **Prompt Engineering:** Complex multi-turn prompt design and edge-case testing.\n- 🗣️ **Bengali NLP & Voice Curation:** Curating bilingual Bengali/English voice and text datasets (e.g. VAPI.ai voice agent integration).\n- 🌐 **AI Platforms Standard:** Experienced with global AI trainer/evaluator workflows (Outlier AI, Micro1 standards).\n\nFeel free to [reach out on WhatsApp](http://wa.me/+8801737940250) for collaboration or hiring!`;
+  }
+
   if (q.includes('contact') || q.includes('hire') || q.includes('email') || q.includes('phone') || q.includes('whatsapp') || q.includes('যোগাযোগ') || q.includes('হায়ার') || q.includes('হায়ার') || q.includes('নাম্বার') || q.includes('ঠিকানা')) {
     if (isBengali) {
       return `আশিকের সাথে সরাসরি যোগাযোগ করার মাধ্যমসমূহ:\n\n- 📱 **WhatsApp:** [+8801737940250](http://wa.me/+8801737940250)\n- ✉️ **ইমেইল:** [aa.ashik777@gmail.com](mailto:aa.ashik777@gmail.com)\n- 💼 **LinkedIn:** [linkedin.com/in/ashraful-alam-ashik](https://www.linkedin.com/in/ashraful-alam-ashik/)\n- 🐙 **GitHub:** [github.com/ashrafulalamashik](https://github.com/ashrafulalamashik/)\n- 📍 **ঠিকানা:** বগুড়া, বাংলাদেশ\n\nযেকোনো প্রজেক্ট আলোচনা বা ফুল-টাইম/রিমোট কাজের জন্য হোয়াটসঅ্যাপে সরাসরি মেসেজ দিতে পারেন!`;
@@ -58,9 +66,9 @@ function getLocalKnowledgeReply(userMessage: string): string {
 
   if (q.includes('skill') || q.includes('stack') || q.includes('tech') || q.includes('technology') || q.includes('দক্ষতা') || q.includes('টেকনোলজি') || q.includes('কি কি পারেন') || q.includes('কি পারেন')) {
     if (isBengali) {
-      return `আশরাফুল আলম আশিকের প্রধান টেকনিক্যাল দক্ষতাসমূহ:\n\n- 💻 **Full-Stack Web:** Laravel (PHP), Next.js, React, TypeScript, Tailwind CSS\n- 🗄️ **Databases & Cache:** PostgreSQL, MySQL, Redis, Firebase Firestore\n- 🧩 **Chrome Extensions:** Manifest V3, Canvas API, Offscreen Capture, Productivity Tools\n- ⚙️ **Automation & AI:** n8n Workflow Automation, VAPI.ai Voice Agent integration\n- 🔒 **Security:** OWASP Best Practices, RBAC, HMAC-SHA256, Session Security\n- 📈 **SEO & Growth:** Technical SEO Audits, Schema Markup, Speed Optimization`;
+      return `আশরাফুল আলম আশিকের প্রধান টেকনিক্যাল দক্ষতাসমূহ:\n\n- 🤖 **AI & Prompt Eng:** LLM Training & RLHF, Prompt Engineering, Bengali NLP\n- 💻 **Full-Stack Web:** Laravel (PHP), Next.js, React, TypeScript, Tailwind CSS\n- 🗄️ **Databases & Cache:** PostgreSQL, MySQL, Redis, Firebase Firestore\n- 🧩 **Chrome Extensions:** Manifest V3, Canvas API, Offscreen Capture\n- ⚙️ **Automation & AI:** n8n Workflow Automation, VAPI.ai Voice Agent integration\n- 🔒 **Security:** OWASP Best Practices, RBAC, HMAC-SHA256, Session Security\n- 📈 **SEO & Growth:** Technical SEO Audits, Schema Markup, Speed Optimization`;
     }
-    return `Here are **Ashik's** primary core technical skills:\n\n- 💻 **Full-Stack Web:** Laravel (PHP), Next.js, React, TypeScript, Tailwind CSS\n- 🗄️ **Databases & Cache:** PostgreSQL, MySQL, Redis, Firebase Firestore\n- 🧩 **Chrome Extensions:** Manifest V3, Offscreen APIs, Canvas API, Automation\n- ⚙️ **Automation & AI:** n8n Workflow Automation, VAPI.ai Voice Integration\n- 🔒 **Security:** OWASP Top 10 hardening, Role-based Access Control (RBAC), Session Security\n- 📈 **SEO:** Technical SEO Audits, Schema Markup, Performance Tuning`;
+    return `Here are **Ashik's** primary core technical skills:\n\n- 🤖 **AI & Prompt Eng:** LLM Evaluation, RLHF, Prompt Engineering, Bengali NLP\n- 💻 **Full-Stack Web:** Laravel (PHP), Next.js, React, TypeScript, Tailwind CSS\n- 🗄️ **Databases & Cache:** PostgreSQL, MySQL, Redis, Firebase Firestore\n- 🧩 **Chrome Extensions:** Manifest V3, Offscreen APIs, Canvas API, Automation\n- ⚙️ **Automation & AI:** n8n Workflow Automation, VAPI.ai Voice Integration\n- 🔒 **Security:** OWASP Top 10 hardening, Role-based Access Control (RBAC), Session Security\n- 📈 **SEO:** Technical SEO Audits, Schema Markup, Performance Tuning`;
   }
 
   if (q.includes('project') || q.includes('case study') || q.includes('work') || q.includes('portfolio') || q.includes('প্রজেক্ট') || q.includes('কাজ') || q.includes('কেস স্টাডি')) {
@@ -72,16 +80,16 @@ function getLocalKnowledgeReply(userMessage: string): string {
 
   if (q.includes('who') || q.includes('about') || q.includes('ashik') || q.includes('ashraful') || q.includes('কে') || q.includes('সম্পর্কে') || q.includes('পরিচয়')) {
     if (isBengali) {
-      return `**আশরাফুল আলম আশিক** একজন ফুল-স্ট্যাক ওয়েব ডেভেলপার এবং ডিজিটাল অপারেশন্স ম্যানেজার (৫+ বছরের অভিজ্ঞতা)।\n\nবর্তমানে তিনি **Future Minds Academy**-তে অপারেশন্স ম্যানেজার ও লিড ডেভেলপার হিসেবে দায়িত্ব পালন করছেন। তিনি সিকিউরিটি-ফার্স্ট আর্কিটেকচারে মাল্টি-ভেন্ডর মার্কেটপ্লেস, সিভিক-টেক পোর্টাল, ইআরপি এবং ক্রোম এক্সটেনশন তৈরিতে বিশেষজ্ঞ।`;
+      return `**আশরাফুল আলম আশিক** একজন ফুল-স্ট্যাক ওয়েব ডেভেলপার, AI ট্রেইনার/প্রম্পট ইঞ্জিনিয়ার এবং ডিজিটাল অপারেশন্স ম্যানেজার (৫+ বছরের অভিজ্ঞতা)।\n\nবর্তমানে তিনি **Future Minds Academy**-তে অপারেশন্স ম্যানেজার ও লিড ডেভেলপার হিসেবে দায়িত্ব পালন করছেন। তিনি সিকিউরিটি-ফার্স্ট আর্কিটেকচারে মাল্টি-ভেন্ডর মার্কেটপ্লেস, সিভিক-টেক পোর্টাল, এআই ইভ্যালুয়েশন এবং ক্রোম এক্সটেনশন তৈরিতে বিশেষজ্ঞ।`;
     }
-    return `**Ashraful Alam Ashik** is a Full-Stack Web Developer & Digital Operations Manager based in Bogura, Bangladesh with **5+ years** of hands-on experience.\n\nHe specializes in building high-performance, security-first web platforms (Laravel, Next.js, React), custom ERPs, civic-tech portals, and Chrome Extensions. He currently serves as Operation Manager & Lead Developer at **Future Minds Academy** (fuminds.com).`;
+    return `**Ashraful Alam Ashik** is a Full-Stack Web Developer, AI Prompt Specialist & Digital Operations Manager based in Bogura, Bangladesh with **5+ years** of hands-on experience.\n\nHe specializes in building high-performance web platforms (Laravel, Next.js, React), AI model training & prompt evaluation, custom ERPs, and Chrome Extensions. He currently serves as Operation Manager & Lead Developer at **Future Minds Academy** (fuminds.com).`;
   }
 
   if (q.includes('service') || q.includes('offer') || q.includes('price') || q.includes('cost') || q.includes('সার্ভিস') || q.includes('সেবা') || q.includes('খরচ') || q.includes('রেট')) {
     if (isBengali) {
-      return `আশিক যেসব সেবা প্রদান করেন:\n\n- 🚀 **কাস্টম ওয়েব অ্যাপ্লিকেশন ডেভেলপমেন্ট** (Laravel, Next.js, React)\n- 🛒 **মাল্টি-ভেন্ডর ও ই-কমার্স প্ল্যাটফর্ম** তৈরি\n- 🏛️ **সিভিক-টেক ও অর্গানাইজেশনাল পোর্টাল**\n- 🧩 **কাস্টম ক্রোম এক্সটেনশন ডেভেলপমেন্ট** (Manifest V3)\n- ⚙️ **বিজনেস প্রসেস অটোমেশন** (n8n ও AI Voice integration)\n- 🔍 **টেকনিক্যাল এসইও অডিট ও স্পিড অপটিমাইজেশন**\n\nকাস্টম প্রজেক্টের বাজেট ও টাইমলাইনের জন্য সরাসরি [WhatsApp-এ মেসেজ দিন](http://wa.me/+8801737940250)!`;
+      return `আশিক যেসব সেবা প্রদান করেন:\n\n- 🤖 **AI Model Training & Prompt Evaluation** (RLHF, Bengali NLP, Multi-turn prompts)\n- 🚀 **কাস্টম ওয়েব অ্যাপ্লিকেশন ডেভেলপমেন্ট** (Laravel, Next.js, React)\n- 🛒 **মাল্টি-ভেন্ডর ও ই-কমার্স প্ল্যাটফর্ম** তৈরি\n- 🏛️ **সিভিক-টেক ও অর্গানাইজেশনাল পোর্টাল**\n- 🧩 **কাস্টম ক্রোম এক্সটেনশন ডেভেলপমেন্ট** (Manifest V3)\n- ⚙️ **বিজনেস প্রসেস অটোমেশন** (n8n ও AI Voice integration)\n- 🔍 **টেকনিক্যাল এসইও অডিট ও স্পিড অপটিমাইজেশন**\n\nকাস্টম প্রজেক্টের বাজেট ও টাইমলাইনের জন্য সরাসরি [WhatsApp-এ মেসেজ দিন](http://wa.me/+8801737940250)!`;
     }
-    return `Services offered by **Ashik**:\n\n- 🚀 **Custom Full-Stack Web Applications** (Laravel, Next.js, React, TypeScript)\n- 🛒 **Multi-Vendor & E-Commerce Platforms** with secure payment & order workflows\n- 🏛️ **Civic-Tech, NGO & Enterprise Portals**\n- 🧩 **Chrome Extension Development** (Manifest V3)\n- ⚙️ **Process Automation & AI Integration** (n8n, VAPI.ai)\n- 🔍 **Technical SEO Audits & Speed Optimization**\n\nFor pricing, project quotes, or hiring inquiries, feel free to [connect directly on WhatsApp](http://wa.me/+8801737940250)!`;
+    return `Services offered by **Ashik**:\n\n- 🤖 **AI Model Training & Prompt Evaluation** (RLHF, Bengali NLP datasets, multi-turn testing)\n- 🚀 **Custom Full-Stack Web Applications** (Laravel, Next.js, React, TypeScript)\n- 🛒 **Multi-Vendor & E-Commerce Platforms** with secure payment & order workflows\n- 🏛️ **Civic-Tech, NGO & Enterprise Portals**\n- 🧩 **Chrome Extension Development** (Manifest V3)\n- ⚙️ **Process Automation & AI Integration** (n8n, VAPI.ai)\n- 🔍 **Technical SEO Audits & Speed Optimization**\n\nFor pricing, project quotes, or hiring inquiries, feel free to [connect directly on WhatsApp](http://wa.me/+8801737940250)!`;
   }
 
   if (isBengali) {

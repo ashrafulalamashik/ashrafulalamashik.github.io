@@ -1028,6 +1028,7 @@ function Home() {
                     {service.icon === 'Zap' && <Zap className="text-[#22C55E]" size={28} />}
                     {service.icon === 'RefreshCw' && <RefreshCw className="text-[#22C55E]" size={28} />}
                     {service.icon === 'Settings' && <Settings className="text-[#22C55E]" size={28} />}
+                    {service.icon === 'Cpu' && <Cpu className="text-[#22C55E]" size={28} />}
                   </div>
                   <h3 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3 group-hover:text-[#22C55E] transition-colors">{service.title}</h3>
                   <p className="text-zinc-400 text-sm sm:text-base leading-relaxed mb-4">

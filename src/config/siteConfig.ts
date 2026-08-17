@@ -49,6 +49,8 @@ export const siteConfig = {
   "hero": {
     "typewriterTexts": [
       "Full-Stack Developer",
+      "AI Model Trainer & Evaluator",
+      "Prompt Engineer & NLP Specialist",
       "Digital Operations Manager",
       "Web Platform Architect",
       "Chrome Extension Builder",
@@ -74,6 +76,7 @@ export const siteConfig = {
     ],
     "metadata": [
       "Security-First Developer",
+      "AI & Prompt Specialist",
       "Tech & Ops Strategist"
     ]
   },
@@ -81,7 +84,7 @@ export const siteConfig = {
     "paragraphs": [
       "I'm Ashraful Alam Ashik — a Full-Stack Developer, Chrome Extension Builder, and Digital Operations specialist from Bogura, Bangladesh. Over the past 5+ years, I've gone from managing SEO for 200+ client accounts to independently architecting full-stack platforms — multi-vendor marketplaces, civic-tech portals, AI voice booking systems, custom ERPs, and browser extensions — for clients in e-commerce, healthcare, agriculture, and government sectors.",
       "I currently serve as Operation Manager at Future Minds Academy (fuminds.com), where I oversee digital operations, process automation, SEO strategy, and website funnels — while simultaneously leading the technical development of complex web platforms and tools. My development approach is Security-First and OWASP-compliant, covering areas like HMAC-signed authentication, broken access control fixes, Redis-backed rate limiting, and secure multi-tenant architecture.",
-      "Whether it's a government-facing civic portal, a multi-vendor e-commerce marketplace, a Bengali AI voice assistant, or a productivity-focused Chrome Extension — I build solutions that are fast, secure, and designed to solve real problems."
+      "Whether it's a government-facing civic portal, a multi-vendor e-commerce marketplace, a Bengali AI voice assistant, or prompt engineering and model evaluation for global AI platforms — I build and fine-tune solutions that are fast, secure, and accurate."
     ],
     "quickStats": [
       {
@@ -542,6 +545,22 @@ export const siteConfig = {
       "pricingDetails": "",
       "showPricing": true,
       "proposalId": "seo-proposal"
+    },
+    {
+      "title": "AI Model Training & Prompt Evaluation",
+      "description": "High-precision multi-turn prompt engineering, Bengali & English LLM dataset curation, RLHF benchmarking, and conversational AI voice agent workflows for global AI enterprises.",
+      "icon": "Cpu",
+      "tags": [
+        "LLM Training",
+        "Prompt Engineering",
+        "Bengali NLP",
+        "RLHF Evaluation",
+        "AI Voice Datasets"
+      ],
+      "price": "",
+      "pricingDetails": "",
+      "showPricing": false,
+      "proposalId": "none"
     }
   ],
   "caseStudies": [
@@ -1502,6 +1521,10 @@ export const siteConfig = {
     "Next.js",
     "React",
     "TypeScript",
+    "Prompt Engineering",
+    "LLM Evaluation & RLHF",
+    "Bengali NLP & Voice Datasets",
+    "AI Model Benchmarking",
     "PostgreSQL",
     "MySQL",
     "n8n Automation",
@@ -1897,14 +1920,15 @@ export const siteConfig = {
   ],
   "skillCategories": [
     {
-      "title": "SEO",
-      "icon": "Target",
+      "title": "AI & Prompt Engineering",
+      "icon": "Cpu",
       "items": [
-        "Technical SEO",
-        "On-page SEO",
-        "Off-page SEO",
-        "Keyword Research",
-        "Schema Markup"
+        "LLM Data Training & RLHF",
+        "Multi-Turn Prompt Engineering",
+        "Bengali NLP & Voice Datasets",
+        "Factuality & Model Benchmarking",
+        "AI Voice Agent (VAPI.ai)",
+        "n8n AI Automated Workflows"
       ]
     },
     {
@@ -1923,6 +1947,17 @@ export const siteConfig = {
         "JavaScript",
         "WordPress",
         "Landing Page Design"
+      ]
+    },
+    {
+      "title": "SEO",
+      "icon": "Target",
+      "items": [
+        "Technical SEO",
+        "On-page SEO",
+        "Off-page SEO",
+        "Keyword Research",
+        "Schema Markup"
       ]
     },
     {
