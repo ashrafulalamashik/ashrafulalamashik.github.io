@@ -44,12 +44,8 @@ export default function ForYou() {
   // Active section for mobile navigation
   const [activeTab, setActiveTab] = useState<'all' | 'letter' | 'counter' | 'memories' | 'reasons' | 'game'>('all');
 
-  // Relationship Counter Start Date
-  const [startDate] = useState<Date>(() => {
-    const d = new Date();
-    d.setFullYear(d.getFullYear() - 2);
-    return d;
-  });
+  // Relationship Counter Start Date (Anniversary: 18 April 2024)
+  const [startDate] = useState<Date>(() => new Date('2024-04-18T00:00:00'));
 
   const [timeTogether, setTimeTogether] = useState({
     days: 0,
@@ -148,39 +144,39 @@ export default function ForYou() {
     }
   ];
 
-  // Beautiful Memories
+  // Beautiful Memories with Personalized Dates
   const memories: MemoryItem[] = [
     {
       id: 1,
-      title: 'আমাদের প্রথম স্পেশাল মুহূর্ত ✨',
-      date: 'The Beginning',
-      image: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=800&auto=format&fit=crop',
-      caption: 'যেদিন প্রথম তোমার চোখের দিকে তাকিয়েছিলাম, মনে হয়েছিল পৃথিবীটা সেখানেই থমকে গেছে।',
-      tag: 'First Spark'
+      title: 'আমাদের শুভ বিবাহ / Anniversary 💍',
+      date: '18 April 2024',
+      image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop',
+      caption: 'যেদিন সারাজীবনের জন্য তুমি আমার হলে। আমার জীবনের সবচেয়ে স্মরণীয় ও আনন্দের দিন!',
+      tag: 'Anniversary 💍'
     },
     {
       id: 2,
+      title: 'সোনা মুনার জন্মদিন 🎂✨',
+      date: '24 December 2000',
+      image: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=800&auto=format&fit=crop',
+      caption: 'যেদিন এই পৃথিবীতে আমার রাজকন্যার জন্ম হয়েছিল আমার পুরো দুনিয়া রঙিন করে দিতে।',
+      tag: 'Birthday 🎂'
+    },
+    {
+      id: 3,
       title: 'হাত ধরে হাঁটা পথ 🌹',
-      date: 'Sweet Walk',
+      date: 'Together Forever',
       image: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=800&auto=format&fit=crop',
       caption: 'তোমার হাত ধরে হাঁটার চেয়ে সুন্দর অনুভূতি এই দুনিয়ায় আর কিছু হতে পারে না।',
       tag: 'Together'
     },
     {
-      id: 3,
-      title: 'মিষ্টি হাসির সেই বিকেল ☕',
-      date: 'Cozy Evening',
-      image: 'https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=800&auto=format&fit=crop',
-      caption: 'এক কাপ চা আর তোমার মুখের মিষ্টি হাসি—আমার জীবনের সবচেয়ে শান্তির মুহূর্ত।',
-      tag: 'Peace & Love'
-    },
-    {
       id: 4,
       title: 'সব আনন্দ শুধুই তোমায় নিয়ে 🌙',
-      date: 'Forever & Always',
+      date: 'My Queen',
       image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop',
       caption: 'তুমি আছো বলেই আমার প্রতিটি দিন এত রঙিন, সুন্দর আর ভালোবাসায় ভরা!',
-      tag: 'My Queen'
+      tag: 'Endless Love'
     }
   ];
 
@@ -575,16 +571,34 @@ export default function ForYou() {
                   <Clock size={100} className="text-rose-400" />
                 </div>
 
+                {/* Special Milestone Badges */}
+                <div className="grid grid-cols-2 gap-2 mb-4">
+                  <div className="p-2.5 rounded-2xl bg-white/5 border border-pink-500/20 flex items-center gap-2">
+                    <span className="text-xl">🎂</span>
+                    <div className="text-left">
+                      <span className="block text-[10px] text-rose-300 uppercase font-semibold">Birthday (DOB)</span>
+                      <span className="text-xs sm:text-sm font-bold text-rose-100">24 Dec 2000</span>
+                    </div>
+                  </div>
+                  <div className="p-2.5 rounded-2xl bg-white/5 border border-rose-500/20 flex items-center gap-2">
+                    <span className="text-xl">💍</span>
+                    <div className="text-left">
+                      <span className="block text-[10px] text-rose-300 uppercase font-semibold">Anniversary</span>
+                      <span className="text-xs sm:text-sm font-bold text-rose-100">18 Apr 2024</span>
+                    </div>
+                  </div>
+                </div>
+
                 <div className="flex items-center gap-2 text-rose-300 text-xs font-bold uppercase tracking-wider mb-2">
                   <Clock size={14} className="text-rose-400" />
-                  <span>Days of Loving You</span>
+                  <span>Days of Loving You (Since 18 Apr 2024)</span>
                 </div>
 
                 <h2 className="text-xl sm:text-2xl font-bold text-rose-100 mb-1">
-                  আমরা একসাথে আছি 💖
+                  আমাদের ভালোবাসার দিনগুলো 💖
                 </h2>
                 <p className="text-xs text-rose-300/70 mb-5">
-                  প্রতিটা সেকেন্ড, প্রতিটি মুহূর্ত শুধুই তোমার ভালোবাসায় ঘেরা:
+                  ১৮ এপ্রিল ২০২৪ থেকে আজ পর্যন্ত প্রতিটা সেকেন্ড শুধুই তোমার ভালোবাসায় ঘেরা:
                 </p>
 
                 {/* Counter Grid */}
@@ -620,7 +634,7 @@ export default function ForYou() {
 
                 <div className="mt-4 text-center">
                   <span className="inline-block px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-[11px] text-rose-300 font-medium">
-                    ✨ And counting forever with you, Suna Muna! 💍
+                    ✨ 18 April 2024 – Forever & Beyond with Suna Muna! 💍
                   </span>
                 </div>
               </div>
