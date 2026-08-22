@@ -7,24 +7,11 @@ import {
   VolumeX, 
   Clock, 
   Gift, 
-  ChevronRight, 
-  ChevronLeft, 
-  X, 
-  RotateCcw,
-  Camera
+  RotateCcw
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 // Type definitions
-interface MemoryItem {
-  id: number;
-  title: string;
-  date: string;
-  image: string;
-  caption: string;
-  tag: string;
-}
-
 interface ReasonCard {
   id: number;
   emoji: string;
@@ -42,7 +29,7 @@ export default function ForYou() {
   const [isPlayingMusic, setIsPlayingMusic] = useState(false);
 
   // Active section for mobile navigation
-  const [activeTab, setActiveTab] = useState<'all' | 'letter' | 'counter' | 'memories' | 'reasons' | 'game'>('all');
+  const [activeTab, setActiveTab] = useState<'all' | 'letter' | 'counter' | 'reasons' | 'game'>('all');
 
   // Relationship Counter Start Date (Anniversary: 18 April 2024)
   const [startDate] = useState<Date>(() => new Date('2024-04-18T00:00:00'));
@@ -62,12 +49,6 @@ export default function ForYou() {
   const [noAttempts, setNoAttempts] = useState(0);
   const [hasSaidYes, setHasSaidYes] = useState(false);
   const [funnyQuoteIndex, setFunnyQuoteIndex] = useState(0);
-
-  // Photo Lightbox modal
-  const [selectedPhoto, setSelectedPhoto] = useState<MemoryItem | null>(null);
-
-  // Active memory index for carousel
-  const [activeMemoryIndex, setActiveMemoryIndex] = useState(0);
 
   // Touch Heart Canvas Ref
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -141,42 +122,6 @@ export default function ForYou() {
       title: 'সারাজীবন একসাথে',
       description: 'পৃথিবীর শেষ দিন পর্যন্ত তোমার হাত ধরে পাশে চলার প্রতিটি স্বপ্ন শুধুই তোমাকে ঘিরে।',
       color: 'from-rose-500/20 to-pink-600/30'
-    }
-  ];
-
-  // Beautiful Memories with Personalized Dates
-  const memories: MemoryItem[] = [
-    {
-      id: 1,
-      title: 'আমাদের শুভ বিবাহ / Anniversary 💍',
-      date: '18 April 2024',
-      image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop',
-      caption: 'যেদিন সারাজীবনের জন্য তুমি আমার হলে। আমার জীবনের সবচেয়ে স্মরণীয় ও আনন্দের দিন!',
-      tag: 'Anniversary 💍'
-    },
-    {
-      id: 2,
-      title: 'সোনা মুনার জন্মদিন 🎂✨',
-      date: '24 December 2000',
-      image: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=800&auto=format&fit=crop',
-      caption: 'যেদিন এই পৃথিবীতে আমার রাজকন্যার জন্ম হয়েছিল আমার পুরো দুনিয়া রঙিন করে দিতে।',
-      tag: 'Birthday 🎂'
-    },
-    {
-      id: 3,
-      title: 'হাত ধরে হাঁটা পথ 🌹',
-      date: 'Together Forever',
-      image: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=800&auto=format&fit=crop',
-      caption: 'তোমার হাত ধরে হাঁটার চেয়ে সুন্দর অনুভূতি এই দুনিয়ায় আর কিছু হতে পারে না।',
-      tag: 'Together'
-    },
-    {
-      id: 4,
-      title: 'সব আনন্দ শুধুই তোমায় নিয়ে 🌙',
-      date: 'My Queen',
-      image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop',
-      caption: 'তুমি আছো বলেই আমার প্রতিটি দিন এত রঙিন, সুন্দর আর ভালোবাসায় ভরা!',
-      tag: 'Endless Love'
     }
   ];
 
@@ -544,7 +489,6 @@ export default function ForYou() {
               { id: 'letter', label: 'প্রেমের চিঠি 💌' },
               { id: 'counter', label: 'ভালোবাসার দিন ⏳' },
               { id: 'reasons', label: '৮টি কারণ 🃏' },
-              { id: 'memories', label: 'স্মৃতিগুলো 📸' },
               { id: 'game', label: 'মজার গেম 🎮' },
             ].map((tab) => (
               <button
@@ -756,90 +700,6 @@ export default function ForYou() {
           )}
 
           {/* ========================================================= */}
-          {/* 📸 SECTION: POLAROID MEMORIES (SWIPEABLE / TOUCH)          */}
-          {/* ========================================================= */}
-          {(activeTab === 'all' || activeTab === 'memories') && (
-            <section className="mb-10">
-              <div className="text-center mb-6">
-                <div className="inline-flex items-center gap-1.5 text-rose-400 text-xs font-bold uppercase tracking-wider mb-1">
-                  <Camera size={14} />
-                  <span>Our Beautiful Moments</span>
-                </div>
-                <h2 className="text-2xl font-bold text-rose-100">
-                  আমাদের সুন্দর কিছু স্মৃতি 📸
-                </h2>
-                <p className="text-xs text-rose-300/70">
-                  প্রতিটা ছবিতেই জড়িয়ে আছে এক একটা সুন্দর গল্প
-                </p>
-              </div>
-
-              {/* Memory Carousel Card */}
-              <div className="relative">
-                <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-b from-[#1c0c19] to-[#0e040c] border border-rose-500/30 shadow-xl">
-                  {/* Polaroid Frame */}
-                  <div 
-                    onClick={() => setSelectedPhoto(memories[activeMemoryIndex])}
-                    className="cursor-pointer group relative bg-white/5 p-3 rounded-2xl border border-white/10 overflow-hidden"
-                  >
-                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden mb-3">
-                      <img 
-                        src={memories[activeMemoryIndex].image} 
-                        alt={memories[activeMemoryIndex].title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <div className="absolute top-2 right-2 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] text-rose-300 font-semibold border border-white/10">
-                        {memories[activeMemoryIndex].tag}
-                      </div>
-                    </div>
-
-                    <h3 className="font-bold text-rose-100 text-base mb-1">
-                      {memories[activeMemoryIndex].title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-rose-200/80 leading-relaxed mb-2">
-                      {memories[activeMemoryIndex].caption}
-                    </p>
-                    <div className="flex items-center justify-between text-[11px] text-rose-400">
-                      <span>{memories[activeMemoryIndex].date}</span>
-                      <span className="flex items-center gap-1 underline">
-                        Tap to zoom 🔍
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Navigation Controls */}
-                  <div className="flex items-center justify-between mt-4">
-                    <button
-                      onClick={() => setActiveMemoryIndex((prev) => (prev > 0 ? prev - 1 : memories.length - 1))}
-                      className="p-2.5 rounded-full bg-white/10 hover:bg-rose-500/30 text-rose-200 border border-white/10 transition-all active:scale-95"
-                    >
-                      <ChevronLeft size={18} />
-                    </button>
-
-                    <div className="flex items-center gap-1.5">
-                      {memories.map((_, idx) => (
-                        <button
-                          key={idx}
-                          onClick={() => setActiveMemoryIndex(idx)}
-                          className={`w-2.5 h-2.5 rounded-full transition-all ${
-                            activeMemoryIndex === idx ? 'w-6 bg-rose-500' : 'bg-white/20'
-                          }`}
-                        />
-                      ))}
-                    </div>
-
-                    <button
-                      onClick={() => setActiveMemoryIndex((prev) => (prev < memories.length - 1 ? prev + 1 : 0))}
-                      className="p-2.5 rounded-full bg-white/10 hover:bg-rose-500/30 text-rose-200 border border-white/10 transition-all active:scale-95"
-                    >
-                      <ChevronRight size={18} />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </section>
-          )}
-
-          {/* ========================================================= */}
           {/* 🎮 SECTION: "WILL YOU BE MY VALENTINE?" PLAYFUL GAME        */}
           {/* ========================================================= */}
           {(activeTab === 'all' || activeTab === 'game') && (
@@ -934,41 +794,6 @@ export default function ForYou() {
             </Link>
           </div>
 
-        </div>
-      )}
-
-      {/* Photo Zoom Lightbox Modal */}
-      {selectedPhoto && (
-        <div 
-          onClick={() => setSelectedPhoto(null)}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
-        >
-          <div 
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-w-lg w-full bg-[#160814] border border-rose-500/40 rounded-3xl p-4 sm:p-5 shadow-2xl"
-          >
-            <button
-              onClick={() => setSelectedPhoto(null)}
-              className="absolute top-3 right-3 p-2 rounded-full bg-white/10 text-rose-200 hover:bg-white/20 transition-all z-10"
-            >
-              <X size={18} />
-            </button>
-
-            <div className="aspect-[4/3] rounded-2xl overflow-hidden mb-4 border border-white/10">
-              <img 
-                src={selectedPhoto.image} 
-                alt={selectedPhoto.title}
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            <h3 className="text-lg font-bold text-rose-100 mb-1">{selectedPhoto.title}</h3>
-            <p className="text-xs sm:text-sm text-rose-200/80 leading-relaxed mb-3">{selectedPhoto.caption}</p>
-            <div className="flex items-center justify-between text-xs text-rose-400">
-              <span>{selectedPhoto.date}</span>
-              <span>{selectedPhoto.tag}</span>
-            </div>
-          </div>
         </div>
       )}
 
