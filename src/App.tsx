@@ -31,9 +31,10 @@ import {
   Twitter,
   Youtube,
   Instagram,
-  Send
+  Send,
+  FileText
 } from 'lucide-react';
-import { HashRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import './App.css';
 import { 
   Carousel, 
@@ -56,6 +57,8 @@ const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const AllProjects = lazy(() => import('./pages/AllProjects'));
 const AllCaseStudies = lazy(() => import('./pages/AllCaseStudies'));
+const CVPage = lazy(() => import('./pages/CVPage'));
+const ForYou = lazy(() => import('./pages/ForYou'));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -626,6 +629,13 @@ function Home() {
             {/* Desktop Nav */}
             <div className="hidden lg:flex items-center gap-5 text-sm">
               {(siteConfig.navigation || []).map(item => renderNavLink(item, false))}
+              <Link 
+                to="/cv"
+                className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900/80 hover:bg-zinc-800 text-zinc-200 border border-zinc-700/80 hover:border-[#22C55E]/60 hover:text-white transition-all flex items-center gap-1.5 shadow-sm"
+              >
+                <FileText size={13} className="text-[#22C55E]" />
+                <span>CV / Resume</span>
+              </Link>
               <a 
                 href={personal.whatsapp}
                 target="_blank"
@@ -650,6 +660,14 @@ function Home() {
         <div className={`lg:hidden bg-[#0A0A0A]/95 backdrop-blur-xl border-b border-white/5 transition-all duration-300 ${mobileMenuOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}`}>
           <div className="px-4 py-4 space-y-2">
             {(siteConfig.navigation || []).map(item => renderNavLink(item, true))}
+            <Link 
+              to="/cv"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2 text-zinc-300 hover:text-[#22C55E] py-2 border-t border-zinc-800/60 mt-1"
+            >
+              <FileText size={16} className="text-[#22C55E]" />
+              <span>View & Download CV</span>
+            </Link>
             <a 
               href={personal.whatsapp}
               target="_blank"
@@ -691,6 +709,13 @@ function Home() {
                   <MessageCircle size={18} />
                   Contact on WhatsApp
                 </a>
+                <Link 
+                  to="/cv"
+                  className="cv-btn px-6 sm:px-8 py-3 sm:py-4 rounded-full font-medium flex items-center gap-2 text-sm sm:text-base bg-zinc-900/90 text-zinc-200 border border-zinc-700/80 hover:bg-zinc-800 hover:text-white hover:border-[#22C55E]/60 transition-all hover:scale-105 shadow-lg"
+                >
+                  <FileText size={18} className="text-[#22C55E]" />
+                  View & Download CV
+                </Link>
               </div>
               <div className="hero-meta mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 sm:gap-8 text-xs sm:text-sm text-zinc-500">
                 {((hero && hero.metadata) || []).map((meta: string) => (
@@ -1431,8 +1456,11 @@ function Home() {
               ))}
             </div>
           </div>
-          <div className="mt-8 pt-8 border-t border-zinc-800/50 text-center text-zinc-600 text-xs sm:text-sm">
-            © {new Date().getFullYear()} {personal.name}. All rights reserved.
+          <div className="mt-8 pt-8 border-t border-zinc-800/50 text-center text-zinc-600 text-xs sm:text-sm flex items-center justify-center gap-1.5">
+            <span>© {new Date().getFullYear()} {personal.name}. All rights reserved.</span>
+            <Link to="/for-you" className="opacity-25 hover:opacity-100 transition-opacity text-rose-500 inline-block p-0.5" title="For Suna Muna ❤️">
+              ❤️
+            </Link>
           </div>
         </div>
       </footer>
@@ -1577,22 +1605,43 @@ function App() {
     </div>
   );
 
+  function AppContent() {
+    const location = useLocation();
+    const isSpecialPage = 
+      location.pathname === '/cv' || 
+      location.pathname === '/resume' ||
+      location.pathname === '/for-you' ||
+      location.pathname === '/suna-muna' ||
+      location.pathname === '/love';
+
+    return (
+      <>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/seo-proposal" element={<SEOProposal />} />
+            <Route path="/proposal/:id" element={<SEOProposal />} />
+            <Route path="/case-study/:slug" element={<CaseStudyDetail />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/projects" element={<AllProjects />} />
+            <Route path="/case-studies" element={<AllCaseStudies />} />
+            <Route path="/cv" element={<CVPage />} />
+            <Route path="/resume" element={<CVPage />} />
+            <Route path="/for-you" element={<ForYou />} />
+            <Route path="/suna-muna" element={<ForYou />} />
+            <Route path="/love" element={<ForYou />} />
+          </Routes>
+        </Suspense>
+        {!isSpecialPage && <FloatingAiWidget />}
+      </>
+    );
+  }
+
   return (
     <Router>
-      <Suspense fallback={<PageLoader />}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/seo-proposal" element={<SEOProposal />} />
-          <Route path="/proposal/:id" element={<SEOProposal />} />
-          <Route path="/case-study/:slug" element={<CaseStudyDetail />} />
-          <Route path="/admin" element={<Admin />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path="/projects" element={<AllProjects />} />
-          <Route path="/case-studies" element={<AllCaseStudies />} />
-        </Routes>
-      </Suspense>
-      <FloatingAiWidget />
+      <AppContent />
     </Router>
   );
 }

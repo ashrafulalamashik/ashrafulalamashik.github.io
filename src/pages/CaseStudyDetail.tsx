@@ -453,9 +453,12 @@ export default function CaseStudyDetail() {
         {/* Call to Action Navigation */}
         <section className="text-center pt-8 border-t border-zinc-800/60">
           <h3 className="text-lg font-bold mb-4">Want to review my detailed CV or other operations?</h3>
-          <div className="flex justify-center gap-4">
+          <div className="flex flex-wrap justify-center gap-4">
             <Link to="/" className="px-6 py-3 bg-zinc-850 hover:bg-zinc-800 text-white rounded-full font-medium text-sm transition-all border border-zinc-750">
               Return to Homepage
+            </Link>
+            <Link to="/cv" className="px-6 py-3 bg-[#22C55E]/10 hover:bg-[#22C55E]/20 text-[#22C55E] border border-[#22C55E]/30 rounded-full font-medium text-sm transition-all">
+              View & Download CV
             </Link>
             <a 
               href="http://wa.me/+8801737940250"

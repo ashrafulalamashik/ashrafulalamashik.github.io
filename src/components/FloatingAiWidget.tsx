@@ -69,7 +69,7 @@ export function FloatingAiWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3 font-sans">
+    <div className="no-print print:hidden fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3 font-sans">
       {/* Chat Window */}
       {isOpen && (
         <div className="w-[calc(100vw-2rem)] sm:w-[400px] h-[520px] max-h-[80vh] bg-zinc-950/95 backdrop-blur-xl border border-zinc-800/90 rounded-2xl sm:rounded-3xl shadow-2xl shadow-black/80 flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 duration-300">
