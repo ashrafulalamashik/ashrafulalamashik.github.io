@@ -25,9 +25,6 @@ export default function ForYou() {
   const [isEnvelopeOpened, setIsEnvelopeOpened] = useState(false);
   const [isOpening, setIsOpening] = useState(false);
   
-  // Audio state
-  const [isPlayingMusic, setIsPlayingMusic] = useState(false);
-
   // Active section for mobile navigation
   const [activeTab, setActiveTab] = useState<'all' | 'letter' | 'counter' | 'reasons' | 'game'>('all');
 
@@ -146,52 +143,30 @@ export default function ForYou() {
     return () => clearInterval(interval);
   }, [startDate]);
 
-  // Audio Player setup (Web Audio Synth for smooth, reliable romantic music)
-  useEffect(() => {
-    let audioCtx: AudioContext | null = null;
-    let oscInterval: any = null;
+  // Audio state with HTML5 Audio element
+  const [isPlayingMusic, setIsPlayingMusic] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [audioSrc, setAudioSrc] = useState<string>('/tomake-chai.mp3');
 
+  // Fallback to beautiful romantic instrumental if local file not yet loaded
+  const handleAudioError = () => {
+    // High quality romantic piano instrumental love theme
+    setAudioSrc('https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-112199.mp3');
+  };
+
+  const togglePlayMusic = () => {
+    if (!audioRef.current) return;
     if (isPlayingMusic) {
-      try {
-        const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
-        audioCtx = new AudioContextClass();
-
-        // Romantic melody notes (Pentatonic gentle lullaby)
-        const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
-        let noteIdx = 0;
-
-        oscInterval = setInterval(() => {
-          if (!audioCtx || audioCtx.state === 'suspended') return;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-
-          osc.type = 'sine';
-          const freq = notes[noteIdx % notes.length];
-          noteIdx = (noteIdx + Math.floor(Math.random() * 3) + 1) % notes.length;
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.3);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
-
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-
-          osc.start();
-          osc.stop(audioCtx.currentTime + 2.0);
-        }, 600);
-      } catch (e) {
-        console.log("Audio not supported or permitted yet", e);
-      }
+      audioRef.current.pause();
+      setIsPlayingMusic(false);
+    } else {
+      audioRef.current.play().then(() => {
+        setIsPlayingMusic(true);
+      }).catch((e) => {
+        console.log("Audio play allowed on touch/click", e);
+      });
     }
-
-    return () => {
-      if (oscInterval) clearInterval(oscInterval);
-      if (audioCtx) {
-        audioCtx.close().catch(() => {});
-      }
-    };
-  }, [isPlayingMusic]);
+  };
 
   // Interactive Touch Canvas Heart Particle System
   useEffect(() => {
@@ -314,7 +289,13 @@ export default function ForYou() {
   // Handle Envelope Open Action
   const handleOpenEnvelope = () => {
     setIsOpening(true);
-    setIsPlayingMusic(true);
+
+    // Play Romantic Melody upon opening envelope (User gesture interaction compliant)
+    if (audioRef.current) {
+      audioRef.current.play().then(() => {
+        setIsPlayingMusic(true);
+      }).catch(() => {});
+    }
 
     setTimeout(() => {
       setIsEnvelopeOpened(true);
@@ -349,6 +330,15 @@ export default function ForYou() {
 
   return (
     <div className="min-h-screen bg-[#0a050d] text-white selection:bg-rose-500 selection:text-white relative overflow-x-hidden font-sans pb-24">
+      {/* HTML5 Audio Element for Tomake Chai */}
+      <audio 
+        ref={audioRef}
+        src={audioSrc}
+        onError={handleAudioError}
+        loop
+        preload="auto"
+      />
+
       {/* Floating Canvas for Touch Heart Particles */}
       <canvas 
         ref={canvasRef} 
@@ -365,19 +355,19 @@ export default function ForYou() {
       {/* Floating Music Control Widget */}
       <div className="fixed top-4 right-4 z-40">
         <button
-          onClick={() => setIsPlayingMusic(!isPlayingMusic)}
-          className={`flex items-center gap-2 px-3 py-2 rounded-full backdrop-blur-md border text-xs font-medium transition-all shadow-lg active:scale-95 ${
+          onClick={togglePlayMusic}
+          className={`flex items-center gap-2 px-3.5 py-2 rounded-full backdrop-blur-md border text-xs font-medium transition-all shadow-lg active:scale-95 ${
             isPlayingMusic 
-              ? 'bg-rose-500/80 border-rose-300 text-white shadow-rose-500/30' 
+              ? 'bg-gradient-to-r from-rose-600 via-pink-600 to-rose-500 border-rose-300 text-white shadow-[0_0_20px_rgba(244,63,94,0.5)]' 
               : 'bg-white/10 border-white/20 text-rose-200 hover:bg-white/20'
           }`}
-          title="Play/Pause Romantic Melody"
+          title="Play/Pause তোমাকে চাই"
         >
           <div className={`p-1 rounded-full bg-white/20 ${isPlayingMusic ? 'animate-spin' : ''}`}>
             <Music size={14} className="text-white" />
           </div>
-          <span className="hidden sm:inline">
-            {isPlayingMusic ? 'Playing Melody 🎵' : 'Play Melody 🎵'}
+          <span className="font-medium">
+            {isPlayingMusic ? 'তোমাকে চাই 🎵' : 'Play গান 🎵'}
           </span>
           {isPlayingMusic ? <Volume2 size={14} /> : <VolumeX size={14} />}
         </button>
