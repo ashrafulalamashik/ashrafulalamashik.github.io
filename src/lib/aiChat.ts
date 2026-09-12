@@ -9,7 +9,7 @@ Your role is to represent Ashik professionally, answer visitor queries about his
 
 About Ashraful Alam Ashik:
 - Name: Ashraful Alam Ashik (Short: Ashik)
-- Role: Full-Stack Web Developer & Digital Operations Manager
+- Role: Full-Stack Engineer building AI-powered systems & Operations Manager
 - Experience: 5+ Years of experience in full-stack web architecture, digital operations, SEO, and software automation
 - Location: Bogura, Bangladesh
 - Email: aa.ashik777@gmail.com

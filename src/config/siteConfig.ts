@@ -6,8 +6,8 @@ export const siteConfig = {
     "name": "Ashraful Alam Ashik",
     "shortName": "Ashik",
     "initials": "A",
-    "role": "Digital Operations Manager & Full-Stack Web Developer",
-    "tagline": "Full-Stack Architect · Digital Operations · Custom Web Platforms",
+    "role": "Full-Stack Engineer & Operations Manager",
+    "tagline": "Full-Stack Engineer building AI-powered systems & scalable web platforms",
     "location": "Birgram, Kharna, Shajahanpur, Bogura-5800, Bangladesh",
     "phone": "+8801737940250",
     "email": "aa.ashik777@gmail.com",
@@ -44,17 +44,17 @@ export const siteConfig = {
         "icon": "Send"
       }
     ],
-    "title": "Digital Operations Manager & Full-Stack Web Developer"
+    "title": "Full-Stack Engineer & Operations Manager"
   },
   "hero": {
     "typewriterTexts": [
-      "Full-Stack Developer",
+      "Building AI-Powered Systems",
+      "Full-Stack Engineer",
       "AI Model Trainer & Evaluator",
       "Prompt Engineer & NLP Specialist",
       "Digital Operations Manager",
       "Web Platform Architect",
-      "Chrome Extension Builder",
-      "Security-First Coder"
+      "Chrome Extension Builder"
     ],
     "stats": [
       {
@@ -75,14 +75,14 @@ export const siteConfig = {
       }
     ],
     "metadata": [
+      "AI-Powered Systems Builder",
       "Security-First Developer",
-      "AI & Prompt Specialist",
       "Tech & Ops Strategist"
     ]
   },
   "about": {
     "paragraphs": [
-      "I'm Ashraful Alam Ashik — a Full-Stack Developer, Chrome Extension Builder, and Digital Operations specialist from Bogura, Bangladesh. Over the past 5+ years, I've gone from managing SEO for 200+ client accounts to independently architecting full-stack platforms — multi-vendor marketplaces, civic-tech portals, AI voice booking systems, custom ERPs, and browser extensions — for clients in e-commerce, healthcare, agriculture, and government sectors.",
+      "I'm Ashraful Alam Ashik — a Full-Stack Engineer building AI-powered systems, high-performance web platforms, and digital operations solutions from Bogura, Bangladesh. Over the past 5+ years, I've gone from managing SEO for 200+ client accounts to independently architecting full-stack platforms — multi-vendor marketplaces, civic-tech portals, AI voice booking systems, custom ERPs, and browser extensions — for clients in e-commerce, healthcare, agriculture, and government sectors.",
       "I currently serve as Operation Manager at Future Minds Academy (fuminds.com), where I oversee digital operations, process automation, SEO strategy, and website funnels — while simultaneously leading the technical development of complex web platforms and tools. My development approach is Security-First and OWASP-compliant, covering areas like HMAC-signed authentication, broken access control fixes, Redis-backed rate limiting, and secure multi-tenant architecture.",
       "Whether it's a government-facing civic portal, a multi-vendor e-commerce marketplace, a Bengali AI voice assistant, or prompt engineering and model evaluation for global AI platforms — I build and fine-tune solutions that are fast, secure, and accurate."
     ],
@@ -1983,8 +1983,8 @@ export const siteConfig = {
     }
   ],
   "siteIdentity": {
-    "title": "Ashraful Alam Ashik — Full-Stack Web Developer & Operations Manager | Bangladesh",
-    "description": "Hire Ashraful Alam Ashik — Full-Stack Developer (Laravel, Next.js, React) with 5+ years building secure e-commerce, civic-tech, and enterprise platforms in Bangladesh. View case studies →",
+    "title": "Ashraful Alam Ashik — Full-Stack Engineer Building AI-Powered Systems | Bangladesh",
+    "description": "Hire Ashraful Alam Ashik — Full-Stack Engineer building AI-powered systems & scalable web applications with 5+ years experience in Laravel, Next.js, and React. View case studies →",
     "faviconPath": "profile.png",
     "logoType": "image",
     "logoImgPath": "profile.png"
