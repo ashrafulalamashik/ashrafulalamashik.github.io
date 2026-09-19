@@ -1,157 +1,123 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-
-  <!-- Core Landing Pages -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ashrafulalamashik.github.io/</loc>
     <lastmod>2026-09-19</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>1.00</priority>
+    <priority>1.0</priority>
   </url>
-
   <url>
-    <loc>https://ashrafulalamashik.github.io/projects</loc>
+    <loc>https://ashrafulalamashik.github.io/projects/</loc>
     <lastmod>2026-09-19</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <priority>0.9</priority>
   </url>
-
   <url>
-    <loc>https://ashrafulalamashik.github.io/case-studies</loc>
+    <loc>https://ashrafulalamashik.github.io/case-studies/</loc>
     <lastmod>2026-09-19</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <priority>0.9</priority>
   </url>
-
   <url>
-    <loc>https://ashrafulalamashik.github.io/cv</loc>
-    <lastmod>2026-09-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-
-  <url>
-    <loc>https://ashrafulalamashik.github.io/blog</loc>
+    <loc>https://ashrafulalamashik.github.io/cv/</loc>
     <lastmod>2026-09-19</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.9</priority>
   </url>
-
   <url>
-    <loc>https://ashrafulalamashik.github.io/seo-proposal</loc>
+    <loc>https://ashrafulalamashik.github.io/blog/</loc>
     <lastmod>2026-09-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
-
-  <!-- Individual Technical Case Studies -->
   <url>
-    <loc>https://ashrafulalamashik.github.io/case-study/future-shop</loc>
+    <loc>https://ashrafulalamashik.github.io/seo-proposal/</loc>
     <lastmod>2026-09-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
-
   <url>
-    <loc>https://ashrafulalamashik.github.io/case-study/fly-sky-travels</loc>
+    <loc>https://ashrafulalamashik.github.io/case-study/image-saver/</loc>
     <lastmod>2026-09-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
-    <loc>https://ashrafulalamashik.github.io/case-study/cds-membership-portal</loc>
+    <loc>https://ashrafulalamashik.github.io/case-study/qr-screen-scanner/</loc>
     <lastmod>2026-09-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
-    <loc>https://ashrafulalamashik.github.io/case-study/pesticide-erp</loc>
+    <loc>https://ashrafulalamashik.github.io/case-study/design-inspector/</loc>
     <lastmod>2026-09-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
-    <loc>https://ashrafulalamashik.github.io/case-study/future-minds-academy</loc>
+    <loc>https://ashrafulalamashik.github.io/case-study/future-shop/</loc>
     <lastmod>2026-09-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
-    <loc>https://ashrafulalamashik.github.io/case-study/bdesh-to-bidesh</loc>
+    <loc>https://ashrafulalamashik.github.io/case-study/jonoshongog-portal/</loc>
     <lastmod>2026-09-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
-    <loc>https://ashrafulalamashik.github.io/case-study/jonoshongog-portal</loc>
+    <loc>https://ashrafulalamashik.github.io/case-study/local-retail-seo/</loc>
     <lastmod>2026-09-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
-    <loc>https://ashrafulalamashik.github.io/case-study/image-saver</loc>
+    <loc>https://ashrafulalamashik.github.io/case-study/corporate-redesign/</loc>
     <lastmod>2026-09-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
-    <loc>https://ashrafulalamashik.github.io/case-study/qr-screen-scanner</loc>
+    <loc>https://ashrafulalamashik.github.io/case-study/esports-tournament-platform/</loc>
     <lastmod>2026-09-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
-    <loc>https://ashrafulalamashik.github.io/case-study/design-inspector</loc>
+    <loc>https://ashrafulalamashik.github.io/case-study/pesticide-erp/</loc>
     <lastmod>2026-09-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
-    <loc>https://ashrafulalamashik.github.io/case-study/cds-portfolio</loc>
+    <loc>https://ashrafulalamashik.github.io/case-study/cds-membership-portal/</loc>
     <lastmod>2026-09-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
-    <loc>https://ashrafulalamashik.github.io/case-study/esports-tournament-platform</loc>
+    <loc>https://ashrafulalamashik.github.io/case-study/cds-portfolio/</loc>
     <lastmod>2026-09-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
-    <loc>https://ashrafulalamashik.github.io/case-study/local-retail-seo</loc>
+    <loc>https://ashrafulalamashik.github.io/case-study/future-minds-academy/</loc>
     <lastmod>2026-09-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
   <url>
-    <loc>https://ashrafulalamashik.github.io/case-study/corporate-redesign</loc>
+    <loc>https://ashrafulalamashik.github.io/case-study/bdesh-to-bidesh/</loc>
     <lastmod>2026-09-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
-  <!-- Technical Blog Posts -->
   <url>
-    <loc>https://ashrafulalamashik.github.io/blog/welcome-to-my-blog</loc>
+    <loc>https://ashrafulalamashik.github.io/case-study/fly-sky-travels/</loc>
     <lastmod>2026-09-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
 </urlset>
