@@ -12,7 +12,7 @@ export const siteConfig = {
     "phone": "+8801737940250",
     "email": "aa.ashik777@gmail.com",
     "siteUrl": "https://ashrafulalamashik.github.io",
-    "whatsapp": "http://wa.me/+8801737940250",
+    "whatsapp": "https://wa.me/8801737940250",
     "linkedin": "https://www.linkedin.com/in/ashraful-alam-ashik/",
     "experience": "5+",
     "cvPath": "Professional CV - Ashraful Alam Ashik.pdf",
@@ -20,7 +20,7 @@ export const siteConfig = {
     "socials": [
       {
         "platform": "WhatsApp",
-        "url": "http://wa.me/+8801737940250",
+        "url": "https://wa.me/8801737940250",
         "icon": "MessageCircle"
       },
       {
@@ -42,6 +42,11 @@ export const siteConfig = {
         "platform": "Telegram",
         "url": "https://t.me/alamashik17",
         "icon": "Send"
+      },
+      {
+        "platform": "Google",
+        "url": "https://www.google.com/maps/place/Md+Ashraful+Alam+Ashik/@24.8296306,89.4148815,17z/data=!4m7!3m6!1s0x39fc532dff2bbaa7:0x70d291227a20ff29!8m2!3d24.8296306!4d89.4148815!16s%2Fg%2F11y9rj8dcb",
+        "icon": "google"
       }
     ],
     "title": "Full-Stack Engineer & Operations Manager"
@@ -213,7 +218,7 @@ export const siteConfig = {
     {
       "title": "Future Shop — Multi-Vendor E-Commerce Marketplace",
       "category": "Web Dev",
-      "liveUrl": "https://future-shop-omega.vercel.app/",
+      "liveUrl": "https://shop.fuminds.com/",
       "description": "Full-stack marketplace platform for local retailers in Sherpur & Bogura, built with Laravel 12 and Next.js 16. Features secure vendor management, wallet & coupon systems, and a modern Amazon/Daraz-style shopping experience.",
       "tags": [
         "Next.js 16",
@@ -325,17 +330,20 @@ export const siteConfig = {
       "caseStudySlug": "pesticide-erp",
       "image": "/assets/screenshots/pesticide-erp/dashboard.png",
       "category": "Web Dev",
-      "liveUrl": "https://appletraders.store/",
+      "liveUrl": "https://www.appletraders.store/",
       "description": "কীটনাশক ও কৃষি রাসায়নিক খুচরা দোকানের জন্য সম্পূর্ণ বাংলা UI সম্বলিত ERP Web Application। এটি একক ব্যবহারকারীর (দোকান মালিক) জন্য SQLite (better-sqlite3), Next.js 14, এবং Tailwind CSS দিয়ে তৈরি। এতে রয়েছে বাকি লেনদেন ট্র্যাকিং, অটোমেটিক ব্যাকআপ এবং পিডিএফ রশিদ জেনারেশন সুবিধা।",
       "tags": [
         "TanStack Start",
         "React 19",
         "Tailwind CSS 4",
         "SQLite",
+        "better-sqlite3",
         "React Query",
         "Zod"
       ],
+      "featured": true,
       "screenshots": [
+        "/assets/screenshots/pesticide-erp/mockup.png",
         "/assets/screenshots/pesticide-erp/dashboard.png",
         "/assets/screenshots/pesticide-erp/Customer.png",
         "/assets/screenshots/pesticide-erp/Purchase.png",
@@ -442,6 +450,87 @@ export const siteConfig = {
         "/assets/screenshots/cds-portfolio/notices-management.png",
         "/assets/screenshots/cds-portfolio/gallery_admin.png",
         "/assets/screenshots/cds-portfolio/login.png"
+      ]
+    },
+    {
+      "title": "Future Minds Academy — IT Education & Software Agency Hub",
+      "caseStudySlug": "future-minds-academy",
+      "category": "Web Dev",
+      "liveUrl": "https://fuminds.com/",
+      "description": "Comprehensive operations and web platform for a premier IT training institute and software agency. Features a viral ATS CV Maker tool, tri-pillar SEO architecture, custom ERP solutions, and an HTTP 410 purge engine that reclaimed 28.3% of wasted crawler budget.",
+      "tags": [
+        "TanStack Start",
+        "React 19",
+        "Nitro SSR",
+        "TypeScript",
+        "Tailwind CSS",
+        "Technical SEO",
+        "ERP"
+      ],
+      "featured": true,
+      "image": "/assets/screenshots/future-minds-academy/Homepage.png",
+      "screenshots": [
+        "/assets/screenshots/future-minds-academy/Homepage.png",
+        "/assets/screenshots/future-minds-academy/courses.png",
+        "/assets/screenshots/future-minds-academy/services.png",
+        "/assets/screenshots/future-minds-academy/features.png"
+      ]
+    },
+    {
+      "title": "Bdesh To Bidesh — Study Abroad & Migration Platform",
+      "caseStudySlug": "bdesh-to-bidesh",
+      "category": "Web Dev",
+      "liveUrl": "https://bdeshtobidesh.com/",
+      "description": "Next-generation visa and study abroad intelligence portal built with TanStack Start, React 19, and Nitro SSR. Features 19 bilingual immigration mega-guides, interactive PR points calculators, a 952-link PageRank mesh, and sub-2.5s LCP optimization.",
+      "tags": [
+        "TanStack Start",
+        "React 19",
+        "Nitro SSR",
+        "TypeScript",
+        "Core Web Vitals",
+        "Programmatic SEO",
+        "Internal Links"
+      ],
+      "featured": true,
+      "image": "/assets/screenshots/bdesh-to-bidesh/Homepage.png",
+      "screenshots": [
+        "/assets/screenshots/bdesh-to-bidesh/mockup.png",
+        "/assets/screenshots/bdesh-to-bidesh/uk-nhs-visa.png",
+        "/assets/screenshots/bdesh-to-bidesh/australia-pr-points.png",
+        "/assets/screenshots/bdesh-to-bidesh/canada-study-permit.png",
+        "/assets/screenshots/bdesh-to-bidesh/usa-f1-visa.png",
+        "/assets/screenshots/bdesh-to-bidesh/bank-statement-matrix.png",
+        "/assets/screenshots/bdesh-to-bidesh/study-abroad-guide.png"
+      ]
+    },
+    {
+      "title": "Fly Sky Tour & Travels — Premium Bilingual Travel Portal",
+      "caseStudySlug": "fly-sky-travels",
+      "category": "Web Dev",
+      "liveUrl": "",
+      "description": "World-class bilingual travel agency portal and CRM built with TanStack Start, React 19, Supabase, and Tailwind CSS 4. Features quick flight & visa inquiry funnels, verified government licensing (License No. 0012628), Schema.org SEO markup, and an integrated admin management dashboard.",
+      "tags": [
+        "TanStack Start",
+        "React 19",
+        "Supabase",
+        "PostgreSQL",
+        "Tailwind CSS 4",
+        "Bilingual UI",
+        "Travel Tech",
+        "Schema.org SEO"
+      ],
+      "featured": true,
+      "image": "/assets/screenshots/fly-sky-travels/Homepage.png",
+      "screenshots": [
+        "/assets/screenshots/fly-sky-travels/journey-desktop.png",
+        "/assets/screenshots/fly-sky-travels/mockup.png",
+        "/assets/screenshots/fly-sky-travels/emergency-cta.png",
+        "/assets/screenshots/fly-sky-travels/faq.png",
+        "/assets/screenshots/fly-sky-travels/cta-band.png",
+        "/assets/screenshots/fly-sky-travels/footer-desktop.png",
+        "/assets/screenshots/fly-sky-travels/footer-mobile.png",
+        "/assets/screenshots/fly-sky-travels/Fly_Sky_Tour_Travels.png",
+        "/assets/screenshots/fly-sky-travels/Fly Sky Tour & Travels.png"
       ]
     }
   ],
@@ -907,7 +996,7 @@ export const siteConfig = {
         "High scalability and low latency due to extensive Redis caching and Cloudflare R2 offloading.",
         "Robust client-side protection blocking price, quantity, and payload modifications through strict server checks."
       ],
-      "liveUrl": "https://future-shop-omega.vercel.app/"
+      "liveUrl": "https://shop.fuminds.com/"
     },
     {
       "slug": "jonoshongog-portal",
@@ -1275,7 +1364,7 @@ export const siteConfig = {
         "আইপি-ভিত্তিক রেট লিমিটিং ও সিকিউর কুকি সেশন",
         "১০+ বছর মেইনটেইনেবল ফাইল-বেসড ডাটা স্ট্রাকচার"
       ],
-      "featured": false,
+      "featured": true,
       "role": "Lead System Architect & Full-Stack Developer",
       "status": "Active Build (Running)",
       "completionProgress": {
@@ -1348,7 +1437,7 @@ export const siteConfig = {
         "Zod, secure cookie এবং IP-based rate limiting এর মাধ্যমে OWASP-সম্মত সিকিউরিটি।",
         "SheetJS এবং jsPDF এর মাধ্যমে সম্পূর্ণ সার্ভার-নির্ভরতাহীন ডেক্সটপ এক্সপোর্ট সুবিধা।"
       ],
-      "liveUrl": "https://appletraders.store/"
+      "liveUrl": "https://www.appletraders.store/"
     },
     {
       "slug": "cds-membership-portal",
@@ -1514,6 +1603,294 @@ export const siteConfig = {
         "Provided citizens with easy access to 21 essential government service links."
       ],
       "liveUrl": "https://cds.fuminds.com"
+    },
+    {
+      "slug": "future-minds-academy",
+      "image": "/assets/screenshots/future-minds-academy/Homepage.png",
+      "category": "Web Dev & Digital Agency",
+      "title": "Future Minds Academy — IT Education & Software Agency Hub",
+      "subtitle": "Multi-Platform IT Academy, B2B Custom Software Agency, and Viral Utility Tools with 94/100 Lighthouse & 28% Crawl Budget Recovery",
+      "problem": "Future Minds Academy operates as a premier IT training institute, custom software/ERP agency, and developer tool lab in Bogura, Bangladesh. The website suffered from 28.32% wasted search engine crawl budget caused by 44 historical casino spam URLs returning 404s, thin B2B case study pages (under 150 words) failing to convert enterprise leads, and lack of organic student acquisition funnels for offline coding courses.",
+      "solution": "Architected a modern digital platform powered by TanStack Start, React 19, Nitro SSR, and Tailwind CSS. Implemented an automated HTTP 410 Gone engine in the build pipeline to purge toxic crawler traps, built a free zero-watermark ATS CV Maker tool that converts high-intent traffic into course admissions via reverse-silo upsell banners, and enriched enterprise B2B case studies (Agro-Cold Storage ERP, Retail POS, School SMS) to capture high-value contracts.",
+      "results": [
+        "Reclaimed 28.32% of total search engine crawl budget via automated HTTP 410 Gone purge engine",
+        "Achieved 94/100 Mobile Lighthouse Performance (LCP 2.3s, CLS 0, TBT 150ms)",
+        "Ranked Position 1.2 in Google Search Console for viral keyword 'best python resume builder online free'",
+        "Deployed 8 bilingual authority pillar articles (>14,000 words) with 100% crawl budget efficiency and 0 orphan pages"
+      ],
+      "featured": true,
+      "role": "Operations Manager & Lead Full-Stack Architect",
+      "status": "Completed (Live Production)",
+      "completionProgress": {
+        "backend": 100,
+        "frontend": 100
+      },
+      "techStack": {
+        "frontend": [
+          "TanStack Start / React 19",
+          "TypeScript",
+          "Tailwind CSS 4",
+          "shadcn/ui & Radix Primitives",
+          "Hind Siliguri Font"
+        ],
+        "backend": [
+          "Nitro SSR Server Engine",
+          "Node.js Custom Build Hooks",
+          "Laravel 12 / Filament (MP-Tracker Subsystem)",
+          "Firebase Firestore (CDS Subsystem)"
+        ],
+        "infrastructure": [
+          "Hostinger Cloud Infrastructure",
+          "HTTP 410 Gone Purge Engine",
+          "LocalStorage Client Persistence",
+          "IndexNow Automated Notification API"
+        ]
+      },
+      "summary": "Future Minds Academy (fuminds.com) is a comprehensive digital operations ecosystem combining offline/online IT education, enterprise software development, and civic platforms. As Operations Manager and Lead Architect, I engineered a high-performance web platform utilizing TanStack Start and Nitro SSR. Addressing critical telemetry from Google Search Console, I built an HTTP 410 Gone engine that eliminated 44 legacy spam URLs and reclaimed 28.32% of crawler requests, while launching an ATS-compliant CV Maker tool that drives organic enrollment through automated reverse-silo banners. The platform orchestrates multiple enterprise applications, including parliamentary voter trackers and NGO membership systems, under a unified, high-performance architecture.",
+      "challenge": {
+        "description": "The previous domain history contained 44 Japanese keyword spam / casino URLs that were consuming 28.32% of all Googlebot crawl attempts via recurrent 404 retries. Furthermore, educational course pages for web development and digital marketing struggled to generate organic local inquiries against well-funded Dhaka-based institutes. The challenge demanded purging crawler debt permanently, accelerating mobile rendering to <2.5s LCP, and building an organic lead-generation flywheel that turns national tool traffic into paying local students and B2B clients.",
+        "objectives": [
+          "Purge all 44 legacy casino spam URLs by serving definitive HTTP 410 Gone status codes to permanently remove them from search indexes.",
+          "Reclaim 28.32% wasted crawl budget and redirect search crawler resources to core course and agency landing pages.",
+          "Engineer a free, no-signup, zero-watermark ATS CV Maker tool to capture 15,000+ monthly job seeker searches.",
+          "Implement smart reverse-silo promotional banners beneath CV downloads to convert tool users into enrolled web development students."
+        ]
+      },
+      "architectureAndSecurity": {
+        "title": "HTTP 410 Crawl Reclamation Engine & Reverse-Silo Lead Funnel",
+        "points": [
+          {
+            "title": "Automated HTTP 410 Gone Purge Engine",
+            "description": "Search engine crawlers continue retrying HTTP 404 Not Found URLs for months. To force immediate index removal, we implemented a custom Nitro server route interceptor that matches historical spam patterns and returns an HTTP 410 Gone response with noindex headers, permanently clearing crawler queues within 72 hours.",
+            "codeSnippet": "// Server middleware in Nitro / TanStack Start\nexport default defineEventHandler((event) => {\n  const url = getRequestURL(event);\n  if (isHistoricalSpamUrl(url.pathname)) {\n    setResponseStatus(event, 410, 'Gone');\n    setHeader(event, 'X-Robots-Tag', 'noindex, nofollow, noarchive');\n    return { error: 'Resource permanently purged from server' };\n  }\n});"
+          },
+          {
+            "title": "Local-First ATS Resume Builder & Storage Architecture",
+            "description": "The /tools/cv-maker utility uses browser LocalStorage for continuous real-time auto-saving. No personal user data is transferred to external servers, providing zero latency, 100% data privacy, and instant client-side PDF compilation using HTML5 Canvas."
+          },
+          {
+            "title": "Tri-Pillar Internal PageRank Silo Mesh",
+            "description": "Analyzed 33 internal pages and 137 links using PageRank damping (d=0.85). Ensured 0 orphan pages and 0 deep pages (>3 clicks) with an average of 4.2 in-links per page, directing link equity from high-traffic tool routes to commercial B2B case studies."
+          }
+        ]
+      },
+      "keyFeatures": [
+        {
+          "title": "ATS CV Maker with Reverse-Silo Lead Generation",
+          "description": "Zero-watermark resume builder featuring real-time ATS keyword scoring and automatic course promotion banners targeted to student skill gaps."
+        },
+        {
+          "title": "Enterprise B2B Software Case Studies",
+          "description": "Deep-dive technical showcases covering Cold Storage ERPs (65% invoice speedup), Retail POS (3.2x repeat purchases), and School SMS systems."
+        },
+        {
+          "title": "Multi-Platform Operational Subsystems",
+          "description": "Centralized management connecting subdomains for Parliamentary Constituency Tracking (mptracker.fuminds.com) and NGO Membership (cds.fuminds.com)."
+        },
+        {
+          "title": "Bilingual IT Curriculum Landing Pages",
+          "description": "Localized course pages for Web Development, Digital Marketing, and Computer Office Applications tailored for Northern Bangladesh talent."
+        }
+      ],
+      "outcomes": [
+        "Successfully reclaimed 28.32% of crawler bandwidth by eliminating 44 casino spam 404s with HTTP 410 headers.",
+        "Achieved 94/100 Mobile Lighthouse Score with LCP of 2.3s, zero layout shift (CLS 0), and 150ms TBT.",
+        "Ranked Position 1.2 for CV maker queries and Position 1.4 for Bogura web development course searches in Google Search Console.",
+        "Consistently generated qualified organic student admissions and enterprise B2B software consultation leads."
+      ],
+      "liveUrl": "https://fuminds.com"
+    },
+    {
+      "slug": "bdesh-to-bidesh",
+      "image": "/assets/screenshots/bdesh-to-bidesh/Homepage.png",
+      "category": "Web Dev & Programmatic SEO",
+      "title": "Bdesh To Bidesh — Study Abroad & Migration Platform",
+      "subtitle": "Next-Gen Visa Platform with 952-Link Internal PageRank Mesh, 19 Bilingual Mega-Guides & Sub-2.5s LCP Optimization",
+      "problem": "Aspiring overseas students and skilled migrant workers in Bangladesh frequently fall victim to unlicensed middlemen charging exorbitant fees (৳10–20 Lakhs) due to scattered, outdated immigration guidelines. Existing study abroad portals suffered from severe mobile performance bottlenecks (Lighthouse 62/100 with LCP at 6.3s FAIL), broken legal compliance pages (/privacy-policy 404), trailing slash canonical mismatches, and shallow, machine-translated content.",
+      "solution": "Developed a modern study abroad intelligence platform built on TanStack Start, React 19, and Nitro SSR. Engineered 19 comprehensive bilingual (English & Bengali) immigration mega-guides with exact cost matrices, solved mobile performance by implementing WebP image compression with high-priority link preloading (reducing LCP from 6.3s to <2.5s), and structured a 952-link bidirectional PageRank mesh connecting country destinations directly to interactive PR calculators and visa guides.",
+      "results": [
+        "Reduced Largest Contentful Paint (LCP) from 6.3s (RED FAIL) to < 2.5s (GREEN PASS)",
+        "Structured a 952-link internal PageRank mesh across 65 pages with 0 orphan pages and 0 deep pages",
+        "Authored and published 19 complete bilingual flagship immigration guides verified by automated CI blog audits",
+        "Constructed interactive financial solvency, PR points, and scholarship calculators for prospective migrants"
+      ],
+      "featured": true,
+      "role": "Lead Full-Stack Architect & Growth Engineer",
+      "status": "Completed (Live Production)",
+      "completionProgress": {
+        "backend": 100,
+        "frontend": 100
+      },
+      "techStack": {
+        "frontend": [
+          "TanStack Start / React 19",
+          "TypeScript",
+          "Tailwind CSS 4",
+          "Radix UI Primitives",
+          "Zod Form Validation"
+        ],
+        "backend": [
+          "Nitro SSR Server Engine",
+          "Node.js Static Generation Pipeline",
+          "Automated Blog Audit CI Scripts",
+          "Dynamic Country Link Mesh Routing"
+        ],
+        "infrastructure": [
+          "Cloudflare CDN & Edge Caching",
+          "WebP Next-Gen Image Compression",
+          "JSON-LD Schema (Article, FAQPage, BreadcrumbList)",
+          "Automated Sitemap & IndexNow Integration"
+        ]
+      },
+      "summary": "Bdesh To Bidesh (bdeshtobidesh.com) is an overseas higher education and skilled migration intelligence portal designed to provide transparent, anti-scam immigration frameworks for Bangladeshi students and diaspora professionals. Built on TanStack Start, React 19, and Nitro SSR, the platform solves key technical and information challenges in the migration sector. I spearheaded the performance engineering that resolved a 6.3s mobile LCP bottleneck down to under 2.5s using modern image preloading, while architecting a 952-link programmatic internal linking mesh that connects 19 bilingual flagship immigration guides with zero orphan URLs.",
+      "challenge": {
+        "description": "Bangladeshi mobile internet users face high latency and erratic 3G/4G bandwidth. Initial Lighthouse audits revealed an unacceptable 6.3s mobile Largest Contentful Paint (LCP) caused by oversized uncompressed hero images and render-blocking scripts. In addition, visa regulations change frequently across the UK, Canada, Australia, and the US; providing shallow content leads to visa rejections. The technical challenge was to deliver rich, data-dense immigration calculators and comprehensive bilingual guides while guaranteeing sub-2.5s load times on low-end mobile hardware.",
+        "objectives": [
+          "Optimize Core Web Vitals mobile LCP from 6.3s to <2.5s through WebP compression and fetchpriority='high' hero preloading.",
+          "Normalize canonical URLs and resolve 404 routing errors on critical compliance pages to achieve Google AdSense approval.",
+          "Build a 952-link internal PageRank mesh that dynamically connects country destinations to corresponding pillar guides.",
+          "Develop 19 comprehensive bilingual guides covering NHS Healthcare Worker visas, Canada Study Permits, and US F-1 visas."
+        ]
+      },
+      "architectureAndSecurity": {
+        "title": "Core Web Vitals Optimization & Dynamic Link Mesh Architecture",
+        "points": [
+          {
+            "title": "Sub-2.5s LCP Acceleration via Resource Preloading",
+            "description": "Identified that the mobile LCP bottleneck was driven by an uncompressed banner image rendered after client-side script execution. Converted all hero assets to WebP format and injected high-priority image preloads directly into server-rendered HTML <head>, ensuring the browser fetches the LCP image before script parsing.",
+            "codeSnippet": "// Injected into src/routes/index.tsx for instant mobile rendering\n<link\n  rel=\"preload\"\n  as=\"image\"\n  href=\"/assets/screenshots/bdesh-to-bidesh/mockup.png\"\n  type=\"image/png\"\n  fetchpriority=\"high\"\n/>"
+          },
+          {
+            "title": "Dynamic Bidirectional COUNTRY_GUIDES Link Mesh",
+            "description": "Implemented an algorithmic link mesh within src/routes/study-abroad.$country.tsx. Every country landing page dynamically resolves its primary and secondary pillar blog guides (e.g. UK -> NHS Healthcare Worker Visa, Canada -> IRCC Study Permit Rules), creating a tight topical cluster that distributes internal PageRank seamlessly."
+          },
+          {
+            "title": "Automated Blog Integrity & Stubs Audit CI",
+            "description": "Engineered scripts/blog-audit.mjs to inspect all 19 bilingual guides before deployment, asserting 0 stub posts, strict JSON-LD schema presence, valid word counts (>1,200 words per language), and exact BDT currency conversion matrices."
+          }
+        ]
+      },
+      "keyFeatures": [
+        {
+          "title": "19 Comprehensive Bilingual Visa Guides",
+          "description": "Authoritative, deep-dive guides covering UK NHS Band 5 salary tiers (£28,407), Canada PAL provincial attestations, and Dhaka embassy F-1 visa interview strategies."
+        },
+        {
+          "title": "Interactive PR Points & Solvency Calculators",
+          "description": "Client-side calculators for Canada Express Entry CRS, Australia SkillSelect points, and UK/Canada living expense bank balance requirements."
+        },
+        {
+          "title": "Anti-Scam Transparent Fee Matrices",
+          "description": "Real government visa application costs, NHS IHS healthcare surcharge waivers, and anti-middleman warnings protecting students from fraudulent agencies."
+        },
+        {
+          "title": "Strict Canonical & Trailing Slash Normalization",
+          "description": "Unified canonical tag generation across all 65 routes matching public/sitemap.xml to eliminate duplicate content penalties."
+        }
+      ],
+      "outcomes": [
+        "Transformed mobile Lighthouse score from 62/100 to green pass with LCP reduced from 6.3s to < 2.5s.",
+        "Established a robust 952-link internal PageRank mesh with an average of 14.6 in-links per page and 0 orphan pages.",
+        "Published 19 verified bilingual guides providing clear, transparent immigration guidance to thousands of prospective migrants.",
+        "Maintained 100% Core Web Vitals compliance and zero crawl errors across all tested routes."
+      ],
+      "liveUrl": "https://bdeshtobidesh.com"
+    },
+    {
+      "slug": "fly-sky-travels",
+      "image": "/assets/screenshots/fly-sky-travels/Homepage.png",
+      "category": "Web Dev & Travel Tech",
+      "title": "Fly Sky Tour & Travels — Premium Bilingual Travel Portal",
+      "subtitle": "Full-Stack Travel CRM & Inquiry Funnel Built with TanStack Start, React 19, Supabase, and Tailwind CSS 4",
+      "problem": "Fly Sky Tour & Travels, a premier government-approved travel and visa consultancy agency in Bogura (Govt License No. 0012628, founded 2014, 5.0 Google rating), operated primarily through in-person consultations and fragmented WhatsApp messaging. Their online presence lacked an official digital portal to showcase verified government credentials, handle flight and visa inquiries systematically, and capture high-intent Umrah, Hajj, and international tour bookings.",
+      "solution": "Engineered a world-class bilingual (English & Bengali) travel portal and agency CRM using TanStack Start, React 19, Supabase, and Tailwind CSS 4. Integrated verified government licensing credentials, an intuitive flight and visa inquiry funnel, Schema.org TravelAgency JSON-LD structured data for rich SERP presence, and an authenticated administrative dashboard for inquiry management and lead dispatch.",
+      "results": [
+        "Engineered full bilingual synchronization (English & Bengali) across flight, visa, and holiday package modules",
+        "Integrated verified People's Republic of Bangladesh Government License No. 0012628 directly into trust banners and metadata",
+        "Implemented rapid flight & visa lead capture funnels routing inquiries to an authenticated Supabase CRM and WhatsApp hotline",
+        "Deployed rich Schema.org TravelAgency, FAQPage, and BreadcrumbList structured data for top local SEO visibility"
+      ],
+      "featured": true,
+      "role": "Lead Full-Stack Architect & UI/UX Designer",
+      "status": "Completed & Production-Ready",
+      "completionProgress": {
+        "backend": 95,
+        "frontend": 100
+      },
+      "techStack": {
+        "frontend": [
+          "TanStack Start / React 19",
+          "TypeScript",
+          "Tailwind CSS 4 (@tailwindcss/vite)",
+          "Radix UI Primitives & Embla Carousel",
+          "Lucide React Icons"
+        ],
+        "backend": [
+          "Supabase (PostgreSQL 16)",
+          "Supabase Auth & Row Level Security (RLS)",
+          "TanStack Router v1.170",
+          "Zod 3.24 Schema Validation"
+        ],
+        "infrastructure": [
+          "Nitro 3.0 Server Engine",
+          "Cloudflare CDN & SSL",
+          "WhatsApp Business Click-to-Chat Integration",
+          "Schema.org TravelAgency JSON-LD"
+        ]
+      },
+      "summary": "Fly Sky Tour & Travels (flyskytourandtravels.com) is a premier bilingual travel and immigration consultancy web portal designed for an accredited agency operating out of Satmatha, Bogura since 2014. Architected using TanStack Start, React 19, Supabase, and Tailwind CSS 4, the application pairs an elegant consumer booking interface with a resilient administrative lead management system. Featuring verified government licensing credentials (Govt License No. 0012628), bilingual content contracts, and deep local SEO schema markup, the platform automates traveler inquiries for global flights, Umrah packages, and visa processing.",
+      "challenge": {
+        "description": "Travel booking in Bangladesh requires establishing unquestionable trust to counter rampant unlicensed fraud in visa and ticketing sectors. The platform needed to visibly verify government licensing, display genuine customer feedback (5.0 Google rating across 625+ reviews), and provide rapid mobile booking funnels for travelers who prefer WhatsApp and direct telephone contact over complex multi-step checkouts. Additionally, the system required seamless bilingual synchronization without duplicating frontend UI components.",
+        "objectives": [
+          "Design a clean, modern bilingual interface supporting instant toggle between English and Bengali with type-safe data contracts.",
+          "Incorporate verified People's Republic of Bangladesh Government License No. 0012628 into headers, footers, and SEO metadata.",
+          "Construct frictionless flight search, visa inquiry, and emergency travel support hotlines (+88 01750-222444).",
+          "Implement Supabase database tables and Row Level Security for managing travel leads, destinations, and administrative staff."
+        ]
+      },
+      "architectureAndSecurity": {
+        "title": "Bilingual Architecture & Supabase CRM Security",
+        "points": [
+          {
+            "title": "Type-Safe Bilingual Data Contracts",
+            "description": "To prevent UI duplication and translation drift, all platform content is structured using strict TypeScript bilingual contracts: type Bilingual = { en: string; bn: string }. This contract is enforced across static configurations (site.ts, credentials.ts) and dynamic Supabase queries, allowing the UI to re-render language strings instantly without page reloads.",
+            "codeSnippet": "// Bilingual schema contract in src/config/site.ts\nexport interface BilingualText {\n  en: string;\n  bn: string;\n}\nexport const agencyCredentials = {\n  licenseNo: '0012628',\n  authority: { en: \"Govt of Bangladesh\", bn: \"গণপ্রজাতন্ত্রী বাংলাদেশ সরকার\" },\n  phonePrimary: '+88 01750-222444'\n};"
+          },
+          {
+            "title": "Supabase PostgreSQL Backend with Row Level Security (RLS)",
+            "description": "Consumer inquiries and visa submissions are stored in Supabase PostgreSQL tables protected by strict Row Level Security policies. Public users can insert leads through validated Zod forms, while read and update privileges are restricted exclusively to authenticated agency administrators."
+          },
+          {
+            "title": "Local Business Schema.org JSON-LD Hierarchy",
+            "description": "Embedded TravelAgency, FAQPage, and BreadcrumbList structured data containing exact geo-coordinates, telephone hotlines, Bogura branch address (Gaohar Plaza, 2nd Floor, Satmatha), and verified Google review counts, ensuring high ranking in Google Maps and Local Pack."
+          }
+        ]
+      },
+      "keyFeatures": [
+        {
+          "title": "Verified Government License & Trust Ribbon",
+          "description": "Prominently highlights People's Republic of Bangladesh Government License No. 0012628 alongside official physical agency credentials and 5.0 Google rating."
+        },
+        {
+          "title": "4-Step Journey & Emergency Travel Hotline",
+          "description": "Visual step-by-step workflow (Plan -> Options -> Confirm -> Travel) paired with 24/7 urgent booking ribbons and WhatsApp direct dispatch."
+        },
+        {
+          "title": "Destination & Umrah Tour Packages Showcase",
+          "description": "Curated interactive showcases for Dubai, Maldives, Thailand, Malaysia, Cox's Bazar, and comprehensive Umrah & Hajj pilgrimage packages."
+        },
+        {
+          "title": "Bilingual Inquiry Funnel & Visa Assessment",
+          "description": "Intuitive flight and visa assessment form capturing passenger counts, travel dates, and destination requirements with instant CRM synchronization."
+        }
+      ],
+      "outcomes": [
+        "Launched an official, trusted digital presence verifying 10+ years of agency history and Government License No. 0012628.",
+        "Streamlined traveler lead generation through direct WhatsApp click-to-chat and instant Supabase lead logging.",
+        "Achieved 100% type-safe bilingual rendering across all landing pages and inquiry funnels.",
+        "Enhanced local search presence across Bogura and Northern Bangladesh with Schema.org TravelAgency structured data."
+      ],
+      "liveUrl": ""
     }
   ],
   "skills": [

@@ -12,7 +12,9 @@ import {
   Award,
   Lock,
   Server,
-  Code
+  Code,
+  ExternalLink,
+  Github
 } from 'lucide-react';
 import siteConfig from '../config/siteConfig';
 
@@ -275,9 +277,27 @@ export default function CaseStudyDetail() {
           <h1 className="header-animate text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 sm:mb-6">
             {data.title}
           </h1>
-          <p className="header-animate text-zinc-400 text-base sm:text-lg md:text-xl mb-8 leading-relaxed">
+          <p className="header-animate text-zinc-400 text-base sm:text-lg md:text-xl mb-6 leading-relaxed">
             {data.subtitle}
           </p>
+
+          {(data as any).liveUrl && (
+            <div className="header-animate mb-8">
+              <a
+                href={(data as any).liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-zinc-900 border border-zinc-750 hover:border-[#22C55E] hover:text-[#22C55E] text-white rounded-xl text-sm font-medium transition-all group shadow-lg shadow-black/20"
+              >
+                {((data as any).liveUrl || '').includes('github.com') ? (
+                  <Github size={16} className="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
+                ) : (
+                  <ExternalLink size={16} className="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
+                )}
+                {((data as any).liveUrl || '').includes('github.com') ? 'View Source on GitHub' : 'Visit Live Deployment'}
+              </a>
+            </div>
+          )}
 
           {/* Quick Stats Grid */}
           <div className="header-animate grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 p-6 bg-zinc-900/50 border border-zinc-800/80 rounded-2xl backdrop-blur-sm">
@@ -457,6 +477,21 @@ export default function CaseStudyDetail() {
             <Link to="/" className="px-6 py-3 bg-zinc-850 hover:bg-zinc-800 text-white rounded-full font-medium text-sm transition-all border border-zinc-750">
               Return to Homepage
             </Link>
+            {(data as any).liveUrl && (
+              <a 
+                href={(data as any).liveUrl}
+                target="_blank"
+                rel="noopener noreferrer" 
+                className="px-6 py-3 bg-zinc-900 hover:bg-zinc-850 text-white rounded-full font-medium text-sm transition-all border border-zinc-700 hover:border-[#22C55E] inline-flex items-center gap-2 group"
+              >
+                {((data as any).liveUrl || '').includes('github.com') ? (
+                  <Github size={15} className="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
+                ) : (
+                  <ExternalLink size={15} className="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
+                )}
+                {((data as any).liveUrl || '').includes('github.com') ? 'View on GitHub' : 'Visit Live Site'}
+              </a>
+            )}
             <Link to="/cv" className="px-6 py-3 bg-[#22C55E]/10 hover:bg-[#22C55E]/20 text-[#22C55E] border border-[#22C55E]/30 rounded-full font-medium text-sm transition-all">
               View & Download CV
             </Link>

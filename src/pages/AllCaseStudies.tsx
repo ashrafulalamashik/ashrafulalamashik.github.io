@@ -6,7 +6,8 @@ import {
   Search, 
   Check,
   ArrowUpRight,
-  ExternalLink
+  ExternalLink,
+  Github
 } from 'lucide-react';
 import siteConfig from '../config/siteConfig';
 import ProjectPreviewModal from '../components/ProjectPreviewModal';
@@ -279,7 +280,7 @@ export default function AllCaseStudies() {
                   </div>
                   
                   <div className="mt-4 pt-4 border-t border-zinc-800/80">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                       <div>
                         <p className="text-zinc-500 text-xs uppercase tracking-wider mb-2">Key Outcome</p>
                         <div className="flex flex-wrap gap-2">
@@ -299,12 +300,20 @@ export default function AllCaseStudies() {
                             e.preventDefault();
                             e.stopPropagation();
                             const liveUrl = (study as any).liveUrl;
-                            setPreviewData({ isOpen: true, url: liveUrl, title: study.title });
+                            if (liveUrl.includes('github.com')) {
+                              window.open(liveUrl, '_blank');
+                            } else {
+                              setPreviewData({ isOpen: true, url: liveUrl, title: study.title });
+                            }
                           }}
-                          className="flex-shrink-0 flex items-center gap-2 px-3 py-2 bg-zinc-900 text-white border border-zinc-700 hover:border-[#22C55E] hover:text-[#22C55E] rounded-lg text-sm font-medium transition-all group/btn z-20 self-end mt-4 sm:mt-0"
+                          className="flex-shrink-0 flex items-center gap-2 px-3 py-2 bg-zinc-900 text-white border border-zinc-700 hover:border-[#22C55E] hover:text-[#22C55E] rounded-lg text-sm font-medium transition-all group/btn z-20 self-end mt-2 sm:mt-0"
                         >
-                          <ExternalLink size={16} className="group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5 transition-transform" />
-                          See Site
+                          {((study as any).liveUrl || '').includes('github.com') ? (
+                            <Github size={16} className="group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5 transition-transform" />
+                          ) : (
+                            <ExternalLink size={16} className="group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5 transition-transform" />
+                          )}
+                          {((study as any).liveUrl || '').includes('github.com') ? 'GitHub' : 'Website'}
                         </button>
                       )}
                     </div>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, Smartphone, Tablet, Monitor } from 'lucide-react';
+import { X, Smartphone, Tablet, Monitor, ExternalLink } from 'lucide-react';
 import { createPortal } from 'react-dom';
 
 type DeviceMode = 'mobile' | 'tablet' | 'desktop';
@@ -29,6 +29,17 @@ export default function ProjectPreviewModal({ isOpen, onClose, url, title }: Pro
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen && !isAnimating) return null;
 
   const getIframeClasses = () => {
@@ -51,9 +62,13 @@ export default function ProjectPreviewModal({ isOpen, onClose, url, title }: Pro
         backdropFilter: 'blur(12px)',
         WebkitBackdropFilter: 'blur(12px)',
       }}
+      onClick={onClose}
     >
       {/* Header */}
-      <div className="flex-none flex items-center justify-between p-4 bg-zinc-950/80 border-b border-zinc-800/80 backdrop-blur-md z-10">
+      <div 
+        className="flex-none flex items-center justify-between p-4 bg-zinc-950/80 border-b border-zinc-800/80 backdrop-blur-md z-10"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="flex items-center gap-4">
           <h2 className="text-white font-semibold text-lg">{title}</h2>
           <span className="text-xs px-2 py-1 bg-[#22C55E]/10 text-[#22C55E] rounded-full border border-[#22C55E]/20">
@@ -63,7 +78,7 @@ export default function ProjectPreviewModal({ isOpen, onClose, url, title }: Pro
         
         <div className="flex items-center gap-2">
           {/* Device Toggles */}
-          <div className="flex items-center bg-zinc-900 rounded-lg p-1 mr-4 border border-zinc-800">
+          <div className="flex items-center bg-zinc-900 rounded-lg p-1 mr-2 sm:mr-4 border border-zinc-800">
             <button
               onClick={() => setDeviceMode('mobile')}
               className={`p-2 rounded-md transition-colors ${deviceMode === 'mobile' ? 'bg-[#22C55E]/20 text-[#22C55E]' : 'text-zinc-400 hover:text-white'}`}
@@ -87,6 +102,18 @@ export default function ProjectPreviewModal({ isOpen, onClose, url, title }: Pro
             </button>
           </div>
           
+          {url && (
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors"
+              title="Open in new tab"
+            >
+              <ExternalLink size={20} />
+            </a>
+          )}
+
           <button
             onClick={onClose}
             className="p-2 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors"
@@ -99,7 +126,10 @@ export default function ProjectPreviewModal({ isOpen, onClose, url, title }: Pro
       {/* Content Area */}
       <div className="flex-1 overflow-auto p-4 sm:p-8 flex items-center justify-center relative">
         {isOpen && (
-          <div className={`transition-all duration-500 ease-in-out relative ${getIframeClasses()}`}>
+          <div 
+            className={`transition-all duration-500 ease-in-out relative ${getIframeClasses()}`}
+            onClick={(e) => e.stopPropagation()}
+          >
             {/* Loading Indicator (shows behind iframe until it loads) */}
             <div className="absolute inset-0 flex items-center justify-center -z-10">
               <div className="w-8 h-8 border-4 border-[#22C55E]/30 border-t-[#22C55E] rounded-full animate-spin"></div>

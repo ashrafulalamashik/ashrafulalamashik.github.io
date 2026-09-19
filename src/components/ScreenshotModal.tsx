@@ -30,6 +30,25 @@ export default function ScreenshotModal({ isOpen, onClose, images, title }: Scre
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      } else if (e.key === 'ArrowRight' && images.length > 1) {
+        setCurrentIndex((prev) => (prev + 1) % images.length);
+      } else if (e.key === 'ArrowLeft' && images.length > 1) {
+        setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, images.length, onClose]);
+
   if (!isOpen && !isAnimating) return null;
 
   const nextImage = (e: React.MouseEvent) => {
@@ -122,9 +141,14 @@ export default function ScreenshotModal({ isOpen, onClose, images, title }: Scre
                   {/* Indicators */}
                   <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-black/50 px-3 py-1.5 rounded-full backdrop-blur-sm">
                     {images.map((_, idx) => (
-                      <div 
+                      <button 
                         key={idx}
-                        className={`w-2 h-2 rounded-full transition-all ${idx === currentIndex ? 'bg-[#22C55E] w-4' : 'bg-white/50'}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setCurrentIndex(idx);
+                        }}
+                        className={`h-2 rounded-full transition-all cursor-pointer ${idx === currentIndex ? 'bg-[#22C55E] w-4' : 'bg-white/50 hover:bg-white/80 w-2'}`}
+                        aria-label={`Jump to screenshot ${idx + 1}`}
                       />
                     ))}
                   </div>
