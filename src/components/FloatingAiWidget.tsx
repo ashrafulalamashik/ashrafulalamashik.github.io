@@ -69,7 +69,7 @@ export function FloatingAiWidget() {
   };
 
   return (
-    <div className="no-print print:hidden fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3 font-sans">
+    <div className="no-print print:hidden fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-3 font-sans">
       {/* Chat Window */}
       {isOpen && (
         <div className="w-[calc(100vw-2rem)] sm:w-[400px] h-[520px] max-h-[80vh] bg-zinc-950/95 backdrop-blur-xl border border-zinc-800/90 rounded-2xl sm:rounded-3xl shadow-2xl shadow-black/80 flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 duration-300">
@@ -195,16 +195,17 @@ export function FloatingAiWidget() {
       {/* Floating AI Chat Launcher Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="h-11 sm:h-12 px-3.5 sm:px-4.5 rounded-full bg-zinc-900 border border-zinc-700/80 hover:border-[#22C55E]/60 text-white flex items-center gap-2.5 shadow-xl shadow-black/60 hover:scale-105 transition-all cursor-pointer group"
+        className="relative h-12 w-12 sm:w-auto sm:px-4.5 rounded-full bg-zinc-900/95 backdrop-blur-md border border-zinc-700/80 hover:border-[#22C55E]/60 text-white flex items-center justify-center sm:gap-2.5 shadow-xl shadow-black/60 hover:scale-105 transition-all cursor-pointer group"
         aria-label="Toggle AI Assistant"
+        title={isOpen ? "Close AI Assistant" : "Ask AI Assistant"}
       >
-        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#22C55E]/20 text-[#22C55E] flex items-center justify-center group-hover:bg-[#22C55E] group-hover:text-white transition-all">
-          <Bot size={17} />
+        <div className="w-8 h-8 rounded-full bg-[#22C55E]/20 text-[#22C55E] flex items-center justify-center group-hover:bg-[#22C55E] group-hover:text-white transition-all">
+          <Bot size={18} />
         </div>
-        <span className="text-xs sm:text-sm font-semibold tracking-tight text-zinc-100 group-hover:text-[#22C55E] transition-colors">
+        <span className="hidden sm:inline text-sm font-semibold tracking-tight text-zinc-100 group-hover:text-[#22C55E] transition-colors">
           {isOpen ? "Close Assistant" : "Ask AI Assistant"}
         </span>
-        <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
+        <span className="absolute -top-0.5 -right-0.5 sm:static w-2.5 h-2.5 sm:w-2 sm:h-2 rounded-full bg-[#22C55E] animate-pulse border-2 border-zinc-950 sm:border-0" />
       </button>
     </div>
   );

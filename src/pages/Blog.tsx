@@ -123,6 +123,7 @@ export default function Blog() {
 
   // Set document title and OG meta tags dynamically
   useEffect(() => {
+    const prevTitle = siteConfig.siteIdentity?.title || "Md Ashraful Alam Ashik | Full-Stack Engineer & AI Architect";
     document.title = "Blog | Ashraful Alam Ashik";
     window.scrollTo(0, 0);
 
@@ -139,11 +140,15 @@ export default function Blog() {
 
     setMeta('meta[property="og:title"]', 'content', "Blog | Ashraful Alam Ashik");
     setMeta('meta[property="og:description"]', 'content', "Read my articles on Full-Stack Web Development, SEO, automation, and tech workflows.");
-    setMeta('meta[property="og:url"]', 'content', "https://ashrafulalamashik.github.io/portfolio/#/blog");
+    setMeta('meta[property="og:url"]', 'content', "https://ashrafulalamashik.github.io/#/blog");
     setMeta('meta[property="og:type"]', 'content', 'website');
     
     setMeta('meta[name="twitter:title"]', 'content', "Blog | Ashraful Alam Ashik");
     setMeta('meta[name="twitter:description"]', 'content', "Read my articles on Full-Stack Web Development, SEO, automation, and tech workflows.");
+
+    return () => {
+      document.title = prevTitle;
+    };
   }, []);
 
   // Filter published posts

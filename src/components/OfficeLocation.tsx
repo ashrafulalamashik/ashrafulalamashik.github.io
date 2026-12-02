@@ -11,7 +11,10 @@ import {
   Search,
   Copy,
   Check,
-  Phone
+  Phone,
+  Send,
+  CheckCircle2,
+  AlertCircle
 } from 'lucide-react';
 import siteConfig from '../config/siteConfig';
 
@@ -31,6 +34,17 @@ export const OfficeLocation = forwardRef<HTMLElement, OfficeLocationProps>(
     const [copiedAddress, setCopiedAddress] = useState(false);
     const [iframeLoaded, setIframeLoaded] = useState(false);
 
+    // Direct Inquiry Form state
+    const [formData, setFormData] = useState({
+      name: '',
+      email: '',
+      service: 'Full-Stack Web Architecture',
+      budget: '$500 – $1,500',
+      message: ''
+    });
+    const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+    const [formFeedback, setFormFeedback] = useState('');
+
     const verifiedName = 'Md Ashraful Alam Ashik';
     const streetAddress = 'Birgram, Kharna, Shajahanpur, Bogura-5800';
     const fullAddress = `${streetAddress}, Rajshahi, Bangladesh`;
@@ -42,6 +56,58 @@ export const OfficeLocation = forwardRef<HTMLElement, OfficeLocationProps>(
       navigator.clipboard.writeText(fullAddress);
       setCopiedAddress(true);
       setTimeout(() => setCopiedAddress(false), 2000);
+    };
+
+    const handleInquirySubmit = async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+        setFormStatus('error');
+        setFormFeedback('Please fill in your name, email, and project details.');
+        return;
+      }
+
+      setFormStatus('submitting');
+      setFormFeedback('');
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/aa.ashik777@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name: formData.name,
+            email: formData.email,
+            _subject: `New Portfolio Inquiry: ${formData.service} (${formData.budget})`,
+            service: formData.service,
+            budget: formData.budget,
+            message: formData.message
+          })
+        });
+
+        if (res.ok) {
+          setFormStatus('success');
+          setFormFeedback('Thank you! Your inquiry has been sent. I will reply within 24 hours.');
+          setFormData({
+            name: '',
+            email: '',
+            service: 'Full-Stack Web Architecture',
+            budget: '$500 – $1,500',
+            message: ''
+          });
+        } else {
+          throw new Error('Submission failed');
+        }
+      } catch {
+        setFormStatus('error');
+        setFormFeedback('Direct form service is currently unavailable. Please send via WhatsApp or Email below.');
+      }
+    };
+
+    const handleSendViaWhatsApp = () => {
+      const text = `Hello Ashik,%0A*Name:* ${encodeURIComponent(formData.name || 'Client')}%0A*Email:* ${encodeURIComponent(formData.email || 'N/A')}%0A*Service:* ${encodeURIComponent(formData.service)}%0A*Budget:* ${encodeURIComponent(formData.budget)}%0A*Details:* ${encodeURIComponent(formData.message || 'Interested in working together.')}`;
+      window.open(`${whatsappUrl}?text=${text}`, '_blank', 'noopener,noreferrer');
     };
 
     return (
@@ -297,6 +363,141 @@ export const OfficeLocation = forwardRef<HTMLElement, OfficeLocationProps>(
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Direct Project Inquiry Form */}
+          <div className="mt-10 sm:mt-12 bg-gradient-to-br from-[#141414] to-[#0A0A0A] border border-[#262626] rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/50">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#262626]">
+              <div>
+                <span className="inline-block px-3 py-1 bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-full text-[#22C55E] text-xs font-medium mb-2">
+                  Direct Project Inquiry
+                </span>
+                <h3 className="text-xl sm:text-2xl font-bold text-white">
+                  Send a Message or Request a Quote
+                </h3>
+                <p className="text-zinc-400 text-sm mt-1">
+                  Share your project requirements and get a tailored technical proposal within 24 hours.
+                </p>
+              </div>
+              <div className="text-xs text-zinc-400 font-mono bg-zinc-900/80 border border-zinc-800 px-3.5 py-2 rounded-lg self-start md:self-center">
+                Response time: &lt; 24 hrs (GMT+6)
+              </div>
+            </div>
+
+            <form onSubmit={handleInquirySubmit} className="space-y-5">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                  <label htmlFor="inquiry-name" className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+                    Your Name *
+                  </label>
+                  <input
+                    id="inquiry-name"
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="John Doe"
+                    className="w-full rounded-xl bg-zinc-900/90 border border-zinc-800 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none focus:border-[#22C55E] transition-colors"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="inquiry-email" className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+                    Email Address *
+                  </label>
+                  <input
+                    id="inquiry-email"
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    placeholder="you@company.com"
+                    className="w-full rounded-xl bg-zinc-900/90 border border-zinc-800 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none focus:border-[#22C55E] transition-colors"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="inquiry-service" className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+                    Service Needed
+                  </label>
+                  <select
+                    id="inquiry-service"
+                    value={formData.service}
+                    onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                    className="w-full rounded-xl bg-zinc-900/90 border border-zinc-800 px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#22C55E] transition-colors cursor-pointer"
+                  >
+                    <option value="Full-Stack Web Architecture">Full-Stack Web Architecture</option>
+                    <option value="AI Model Training & Prompt Evaluation">AI Model Training &amp; Evaluation</option>
+                    <option value="DevSecOps & Security Audits">DevSecOps &amp; Security Audits</option>
+                    <option value="System Automation & API Design">System Automation &amp; APIs</option>
+                    <option value="SEO & WordPress Customization">SEO &amp; WordPress Optimization</option>
+                    <option value="Custom Chrome Extension">Custom Chrome Extension</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="inquiry-budget" className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+                    Estimated Budget
+                  </label>
+                  <select
+                    id="inquiry-budget"
+                    value={formData.budget}
+                    onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                    className="w-full rounded-xl bg-zinc-900/90 border border-zinc-800 px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#22C55E] transition-colors cursor-pointer"
+                  >
+                    <option value="Under $500">Under $500</option>
+                    <option value="$500 – $1,500">$500 – $1,500</option>
+                    <option value="$1,500 – $3,500">$1,500 – $3,500</option>
+                    <option value="$3,500+ Enterprise">$3,500+ Enterprise</option>
+                    <option value="Monthly Retainer">Monthly Retainer</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="inquiry-message" className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+                  Project Brief / Message *
+                </label>
+                <textarea
+                  id="inquiry-message"
+                  rows={3}
+                  required
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  placeholder="Tell me about your goals, timeline, and key features..."
+                  className="w-full rounded-xl bg-zinc-900/90 border border-zinc-800 px-4 py-3 text-sm text-white placeholder:text-zinc-500 outline-none focus:border-[#22C55E] transition-colors resize-y"
+                />
+              </div>
+
+              {formFeedback && (
+                <div
+                  className={`flex items-center gap-2.5 px-4 py-3 rounded-xl text-sm border ${
+                    formStatus === 'success'
+                      ? 'bg-[#22C55E]/10 border-[#22C55E]/40 text-[#22C55E]'
+                      : 'bg-amber-500/10 border-amber-500/40 text-amber-300'
+                  }`}
+                >
+                  {formStatus === 'success' ? <CheckCircle2 size={18} /> : <AlertCircle size={18} />}
+                  <span>{formFeedback}</span>
+                </div>
+              )}
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                <button
+                  type="submit"
+                  disabled={formStatus === 'submitting'}
+                  className="px-6 py-3.5 bg-gradient-to-r from-[#22C55E] to-[#16A34A] hover:brightness-110 disabled:opacity-60 text-white rounded-xl font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#22C55E]/20 transition-all cursor-pointer"
+                >
+                  <Send size={16} />
+                  <span>{formStatus === 'submitting' ? 'Sending Inquiry...' : 'Send Inquiry by Email'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSendViaWhatsApp}
+                  className="px-6 py-3.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-[#22C55E] border border-zinc-700/80 hover:border-[#22C55E]/50 rounded-xl font-medium text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+                >
+                  <MessageCircle size={16} />
+                  <span>Send Details on WhatsApp</span>
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       </section>

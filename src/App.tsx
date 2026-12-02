@@ -59,7 +59,6 @@ const BlogPost = lazy(() => import('./pages/BlogPost'));
 const AllProjects = lazy(() => import('./pages/AllProjects'));
 const AllCaseStudies = lazy(() => import('./pages/AllCaseStudies'));
 const CVPage = lazy(() => import('./pages/CVPage'));
-const ForYou = lazy(() => import('./pages/ForYou'));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -360,6 +359,12 @@ function Home() {
   const [emblaApi, setEmblaApi] = useState<CarouselApi | null>(null);
   const [previewData, setPreviewData] = useState<{isOpen: boolean, url: string, title: string}>({isOpen: false, url: '', title: ''});
   const [screenshotData, setScreenshotData] = useState<{isOpen: boolean, images: string[], title: string}>({isOpen: false, images: [], title: ''});
+
+  useEffect(() => {
+    if (siteConfig.siteIdentity?.title) {
+      document.title = siteConfig.siteIdentity.title;
+    }
+  }, []);
 
   useEffect(() => {
     if (!emblaApi) return;
@@ -692,25 +697,25 @@ function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section ref={heroRef} className="min-h-screen flex items-center justify-center relative px-4 sm:px-6 lg:px-8 pt-20">
+      <section ref={heroRef} className="min-h-screen flex items-center justify-center relative px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-20 sm:pb-8">
         <span className="watermark top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">01</span>
         <div className="max-w-6xl mx-auto w-full relative z-10">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-5 sm:gap-8 lg:gap-16 items-center">
             {/* Left Content */}
             <div className="text-center lg:text-left order-2 lg:order-1">
-              <div className="mb-4">
-                <span className="inline-block px-4 py-1.5 bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-full text-[#22C55E] text-sm font-medium">
+              <div className="mb-3 sm:mb-4">
+                <span className="inline-block px-4 py-1.5 bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-full text-[#22C55E] text-xs sm:text-sm font-medium">
                   <TypewriterText texts={siteConfig.hero.typewriterTexts} />
                 </span>
               </div>
-              <h1 className="hero-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 sm:mb-6">
+              <h1 className="hero-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-3 sm:mb-6">
                 {personal.name.split(' ').slice(0, 2).join(' ')}<br />
                 <span className="text-[#22C55E]">{personal.name.split(' ').slice(2).join(' ')}</span>
               </h1>
-              <p className="hero-subheading text-lg sm:text-xl md:text-2xl text-zinc-400 mb-6 sm:mb-8">
+              <p className="hero-subheading text-base sm:text-xl md:text-2xl text-zinc-400 mb-5 sm:mb-8">
                 {personal.tagline}
               </p>
-              <div className="hero-cta flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <div className="hero-cta flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
                 <a 
                   href={personal.whatsapp}
                   target="_blank"
@@ -728,7 +733,7 @@ function Home() {
                   View & Download CV
                 </Link>
               </div>
-              <div className="hero-meta mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 sm:gap-8 text-xs sm:text-sm text-zinc-500">
+              <div className="hero-meta mt-5 sm:mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 sm:gap-8 text-xs sm:text-sm text-zinc-500">
                 {((hero && hero.metadata) || []).map((meta: string) => (
                   <span key={meta} className="flex items-center gap-2">
                     <span className="w-2 h-2 bg-[#22C55E] rounded-full animate-pulse"></span>
@@ -738,7 +743,7 @@ function Home() {
               </div>
 
               {/* Google Reviews Trust Badge */}
-              <div className="mt-6 flex items-center justify-center lg:justify-start">
+              <div className="mt-4 sm:mt-6 flex items-center justify-center lg:justify-start">
                 <a
                   href="https://www.google.com/maps/place/Md+Ashraful+Alam+Ashik/@24.8296306,89.4148815,17z/data=!4m7!3m6!1s0x39fc532dff2bbaa7:0x70d291227a20ff29!8m2!3d24.8296306!4d89.4148815!16s%2Fg%2F11y9rj8dcb"
                   target="_blank"
@@ -774,7 +779,7 @@ function Home() {
               <div className="hero-image-container relative">
                 <div className="absolute inset-0 bg-gradient-to-r from-[#22C55E]/30 to-[#22C55E]/10 rounded-full blur-3xl scale-110 animate-pulse-slow"></div>
                 
-                <div className="relative w-48 h-48 sm:w-64 sm:h-64 lg:w-80 lg:h-80">
+                <div className="relative w-36 h-36 sm:w-64 sm:h-64 lg:w-80 lg:h-80">
                   <div className="absolute inset-0 bg-gradient-to-br from-[#22C55E] to-[#16A34A] rounded-full p-1">
                     <div className="w-full h-full rounded-full overflow-hidden bg-zinc-900">
                       <img 
@@ -1462,7 +1467,7 @@ function Home() {
       <OfficeLocation ref={contactRef} />
 
       {/* Footer */}
-      <footer className="border-t border-zinc-800/50 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 relative">
+      <footer className="border-t border-zinc-800/50 pt-8 pb-24 sm:py-12 px-4 sm:px-6 lg:px-8 relative">
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-900/50 to-transparent"></div>
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
@@ -1501,11 +1506,8 @@ function Home() {
               ))}
             </div>
           </div>
-          <div className="mt-8 pt-8 border-t border-zinc-800/50 text-center text-zinc-600 text-xs sm:text-sm flex items-center justify-center gap-1.5">
+          <div className="mt-8 pt-8 border-t border-zinc-800/50 text-center text-zinc-500 text-xs sm:text-sm flex items-center justify-center">
             <span>© {new Date().getFullYear()} {personal.name}. All rights reserved.</span>
-            <Link to="/for-you" className="opacity-25 hover:opacity-100 transition-opacity text-rose-500 inline-block p-0.5" title="For Suna Muna ❤️">
-              ❤️
-            </Link>
           </div>
         </div>
       </footer>
@@ -1654,10 +1656,13 @@ function App() {
     const location = useLocation();
     const isSpecialPage = 
       location.pathname === '/cv' || 
-      location.pathname === '/resume' ||
-      location.pathname === '/for-you' ||
-      location.pathname === '/suna-muna' ||
-      location.pathname === '/love';
+      location.pathname === '/resume';
+
+    useEffect(() => {
+      if (location.pathname === '/' && siteConfig.siteIdentity?.title) {
+        document.title = siteConfig.siteIdentity.title;
+      }
+    }, [location.pathname]);
 
     return (
       <>
@@ -1674,9 +1679,6 @@ function App() {
             <Route path="/case-studies" element={<AllCaseStudies />} />
             <Route path="/cv" element={<CVPage />} />
             <Route path="/resume" element={<CVPage />} />
-            <Route path="/for-you" element={<ForYou />} />
-            <Route path="/suna-muna" element={<ForYou />} />
-            <Route path="/love" element={<ForYou />} />
           </Routes>
         </Suspense>
         {!isSpecialPage && <FloatingAiWidget />}

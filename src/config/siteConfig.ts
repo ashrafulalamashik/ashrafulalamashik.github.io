@@ -141,7 +141,7 @@ export const siteConfig = {
         "label": "Client Satisfaction"
       }
     ],
-    "aboutImgPath": "Passport pic.png"
+    "aboutImgPath": "about-portrait.png"
   },
   "experience": {
     "current": {
@@ -163,7 +163,7 @@ export const siteConfig = {
       {
         "title": "Assistant Operation",
         "company": "SEO Expate Bangladesh Ltd.",
-        "period": "Nov 2023 – Oct 2025",
+        "period": "Nov 2024 – Oct 2025",
         "location": "Bogura, Bangladesh",
         "description": [
           "Managed daily operational tasks, SEO campaign execution, and WordPress site performance reviews across multiple client accounts",
@@ -174,7 +174,7 @@ export const siteConfig = {
       {
         "title": "SEO In-Charge",
         "company": "SEO Expate Bangladesh Ltd.",
-        "period": "2023",
+        "period": "May 2024 – Nov 2024",
         "location": "Bogura, Bangladesh",
         "description": [
           "Supervised a 200+ person SEO team, overseeing quality control, project execution, and client satisfaction",
@@ -570,7 +570,7 @@ export const siteConfig = {
     {
       "degree": "BBA in Management",
       "school": "Government Sherpur College, Bogura",
-      "year": "Expected 2026"
+      "year": "Expected 2027"
     },
     {
       "degree": "HSC, Business Studies",
@@ -648,8 +648,8 @@ export const siteConfig = {
       ],
       "price": "",
       "pricingDetails": "",
-      "showPricing": false,
-      "proposalId": "none"
+      "showPricing": true,
+      "proposalId": "ai-training-proposal"
     }
   ],
   "caseStudies": [
@@ -2258,6 +2258,64 @@ export const siteConfig = {
         "30-day cancellation notice",
         "No lock-in contract unless agreed",
         "GST not included (if applicable)"
+      ]
+    },
+    {
+      "id": "ai-training-proposal",
+      "serviceTitle": "AI Model Training & Evaluation",
+      "title": "AI Training, RLHF & Prompt Engineering Proposal",
+      "subtitle": "High-precision LLM benchmarking, dataset curation, and conversational AI pipelines",
+      "plans": [
+        {
+          "name": "Prompt & Eval Sprint",
+          "price": "$250",
+          "period": "sprint",
+          "description": "Ideal for focused LLM evaluation, rubric testing, and prompt refinement",
+          "features": [
+            "Up to 100 multi-turn prompt/response evaluations",
+            "Hallucination & factuality verification audit",
+            "Chain-of-Thought (CoT) reasoning grading",
+            "Structured JSON/CSV evaluation report",
+            "Turnaround within 3–5 business days"
+          ],
+          "highlighted": false
+        },
+        {
+          "name": "RLHF & Dataset Retainer",
+          "price": "$700",
+          "period": "month",
+          "description": "Comprehensive English & Bengali NLP dataset creation and model benchmarking",
+          "features": [
+            "Everything in Prompt & Eval Sprint",
+            "Bilingual (English & Bengali) SFT / RLHF dataset curation",
+            "Adversarial red-teaming & safety boundary testing",
+            "Custom evaluation rubric design for AI trainers",
+            "Weekly model quality benchmarking calls",
+            "Dedicated Slack / async review workflow"
+          ],
+          "highlighted": true,
+          "badge": "Most Popular"
+        },
+        {
+          "name": "Voice AI & Agent System",
+          "price": "$1,400",
+          "period": "project",
+          "description": "End-to-end conversational AI voice agent and workflow orchestration",
+          "features": [
+            "Custom VAPI.ai / Groq LLM conversational voice agent",
+            "Bengali & English bilingual voice prompt tuning",
+            "n8n webhook orchestration & CRM calendar booking",
+            "Latency optimization & fallback error handling",
+            "Full production deployment & 30-day monitoring"
+          ],
+          "highlighted": false
+        }
+      ],
+      "paymentTerms": [
+        "50% upfront, 50% upon dataset/agent delivery (or monthly advance for retainers)",
+        "Strict NDA & client data confidentiality guaranteed",
+        "Delivered in client-specified JSONL, CSV, or n8n workflow formats",
+        "Includes revision round based on benchmark feedback"
       ]
     }
   ],

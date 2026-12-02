@@ -1,63 +1,52 @@
 # Robots.txt for https://ashrafulalamashik.github.io/
 # Author: Md Ashraful Alam Ashik
-# Last Updated: 2026-09-19
+# Last Updated: 2026-12-02
 
 User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /for-you
-Disallow: /suna-muna
-Disallow: /love
 Disallow: /proposal/
 
 # Major Search Crawlers
 User-agent: Googlebot
 Allow: /
 Disallow: /admin
-Disallow: /for-you
-Disallow: /suna-muna
-Disallow: /love
 Disallow: /proposal/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /admin
-Disallow: /for-you
-Disallow: /suna-muna
-Disallow: /love
 Disallow: /proposal/
 
 # AI Search Crawlers & Answer Engines
 User-agent: GPTBot
 Allow: /
 Disallow: /admin
-Disallow: /for-you
-Disallow: /suna-muna
-Disallow: /love
+Disallow: /proposal/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
 Disallow: /proposal/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /admin
-Disallow: /for-you
-Disallow: /suna-muna
-Disallow: /love
+Disallow: /proposal/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
 Disallow: /proposal/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /admin
-Disallow: /for-you
-Disallow: /suna-muna
-Disallow: /love
 Disallow: /proposal/
 
 User-agent: Applebot
 Allow: /
 Disallow: /admin
-Disallow: /for-you
-Disallow: /suna-muna
-Disallow: /love
 Disallow: /proposal/
 
 # Canonical Sitemap Declaration

@@ -123,6 +123,7 @@ export default function AllCaseStudies() {
   const { personal, caseStudies, siteIdentity } = siteConfig;
 
   useEffect(() => {
+    const prevTitle = siteIdentity?.title || "Md Ashraful Alam Ashik | Full-Stack Engineer & AI Architect";
     document.title = "All Case Studies | Ashraful Alam Ashik";
     window.scrollTo(0, 0);
 
@@ -133,8 +134,11 @@ export default function AllCaseStudies() {
       );
     }, mainRef);
 
-    return () => ctx.revert();
-  }, []);
+    return () => {
+      ctx.revert();
+      document.title = prevTitle;
+    };
+  }, [siteIdentity?.title]);
 
   // Get unique categories from case studies
   const allCategories = useMemo(() => {

@@ -124,51 +124,99 @@ export default function SEOProposal() {
   const mainRef = useRef<HTMLDivElement>(null);
   const [showContactModal, setShowContactModal] = useState(false);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo('.plan-card',
-        { opacity: 0, y: 50 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
-          stagger: 0.15,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: '.plans-grid',
-            start: 'top 80%',
-          }
-        }
-      );
-
-      gsap.fromTo('.terms-section',
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: '.terms-section',
-            start: 'top 85%',
-          }
-        }
-      );
-    }, mainRef);
-
-    return () => ctx.revert();
-  }, []);
-
   const { id } = useParams<{ id: string }>();
   const proposalId = id || 'seo-proposal';
-  const { proposals, seoProposal: oldSeoProposal, personal } = siteConfig as any;
+  const { proposals, seoProposal: oldSeoProposal, personal, siteIdentity } = siteConfig as any;
 
   const proposal = (proposals || []).find((p: any) => p.id === proposalId) || {
+    id: 'seo-proposal',
+    serviceTitle: 'Professional SEO Services',
     title: oldSeoProposal?.title || 'SEO Proposal',
     subtitle: oldSeoProposal?.subtitle || 'Choose the plan that fits your business goals',
     plans: oldSeoProposal?.plans || [],
     paymentTerms: oldSeoProposal?.paymentTerms || []
   };
+
+  const proposalMetaById: Record<string, { badge: string; ctaTitle: string; ctaSubtitle: string; modalText: string }> = {
+    'web-dev-proposal': {
+      badge: 'Full-Stack Web Architecture',
+      ctaTitle: 'Ready to Build Your Web Platform?',
+      ctaSubtitle: "Let's discuss your application architecture and create a tailored roadmap for your business.",
+      modalText: 'Contact me on WhatsApp to discuss your web development requirements and get started with your chosen plan.',
+    },
+    'security-proposal': {
+      badge: 'DevSecOps & Security Audits',
+      ctaTitle: 'Ready to Harden Your Security?',
+      ctaSubtitle: "Let's audit your architecture and eliminate critical vulnerabilities before they impact users.",
+      modalText: 'Contact me on WhatsApp to schedule your security audit and get started with your chosen plan.',
+    },
+    'automation-proposal': {
+      badge: 'System Automation & API Design',
+      ctaTitle: 'Ready to Automate Your Workflows?',
+      ctaSubtitle: "Let's streamline your operations with scalable APIs and custom n8n automation pipelines.",
+      modalText: 'Contact me on WhatsApp to discuss your automation workflow and get started with your chosen plan.',
+    },
+    'seo-proposal': {
+      badge: 'Professional SEO Services',
+      ctaTitle: 'Ready to Boost Your Rankings?',
+      ctaSubtitle: "Let's discuss your SEO goals and create a customized strategy for your business.",
+      modalText: 'Contact me on WhatsApp to discuss your SEO needs and get started with your chosen plan.',
+    },
+    'ai-training-proposal': {
+      badge: 'AI Model Training & Evaluation',
+      ctaTitle: 'Ready to Elevate Your AI Models?',
+      ctaSubtitle: "Let's discuss your LLM evaluation, RLHF benchmarking, or conversational voice dataset requirements.",
+      modalText: 'Contact me on WhatsApp to discuss your AI training or prompt evaluation project and get started.',
+    },
+  };
+
+  const meta = proposalMetaById[proposalId] || {
+    badge: proposal.serviceTitle || 'Professional Services',
+    ctaTitle: 'Ready to Start Your Project?',
+    ctaSubtitle: "Let's discuss your project goals and create a customized solution for your business.",
+    modalText: 'Contact me on WhatsApp to discuss your project requirements and get started with your chosen plan.',
+  };
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const prevTitle = siteIdentity?.title || 'Md Ashraful Alam Ashik | Full-Stack Engineer & AI Architect';
+    document.title = `${proposal.title} | ${personal.shortName || 'Ashik'}`;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo('.plan-card',
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.55,
+          stagger: 0.1,
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+        }
+      );
+
+      gsap.fromTo('.terms-section',
+        { opacity: 0, y: 20 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.5,
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.terms-section',
+            start: 'top 90%',
+            once: true,
+          }
+        }
+      );
+    }, mainRef);
+
+    return () => {
+      ctx.revert();
+      document.title = prevTitle;
+    };
+  }, [proposalId, proposal.title, personal.shortName, siteIdentity?.title]);
 
   return (
     <div ref={mainRef} className="min-h-screen bg-[#0A0A0A] text-white overflow-x-hidden relative">
@@ -207,7 +255,7 @@ export default function SEOProposal() {
       <section className="pt-24 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 relative">
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <span className="inline-block px-4 py-1.5 bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-full text-[#22C55E] text-sm font-medium mb-6">
-            Professional SEO Services
+            {proposal.badgeLabel || meta.badge}
           </span>
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 sm:mb-6">
             {proposal.title}
@@ -220,13 +268,13 @@ export default function SEOProposal() {
 
       {/* Pricing Plans */}
       <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 relative">
-        <div className="plans-grid max-w-7xl mx-auto grid md:grid-cols-3 gap-6 sm:gap-8 relative z-10">
+        <div className="plans-grid max-w-7xl mx-auto grid md:grid-cols-3 gap-6 sm:gap-8 relative z-10 items-stretch">
           {proposal.plans.map((plan: any, index: number) => (
             <div
               key={index}
-              className={`plan-card relative bg-gradient-to-br from-zinc-900 to-zinc-950 rounded-2xl p-6 sm:p-8 border transition-all duration-300 ${
+              className={`plan-card relative bg-gradient-to-br from-zinc-900 to-zinc-950 rounded-2xl p-6 sm:p-8 border transition-all duration-300 flex flex-col justify-between ${
                 plan.highlighted 
-                  ? 'border-[#22C55E] shadow-xl shadow-[#22C55E]/10 scale-105 md:scale-110' 
+                  ? 'border-[#22C55E] shadow-2xl shadow-[#22C55E]/15 md:-translate-y-2 z-10' 
                   : 'border-zinc-800 hover:border-zinc-700'
               }`}
             >
@@ -248,7 +296,7 @@ export default function SEOProposal() {
                 <p className="text-zinc-400 text-sm">{plan.description}</p>
               </div>
 
-              <div className="space-y-3 mb-8">
+              <div className="space-y-3 mb-8 flex-1">
                 {plan.features.map((feature: any, fIndex: number) => (
                   <div key={fIndex} className="flex items-start gap-3">
                     <div className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
@@ -263,7 +311,7 @@ export default function SEOProposal() {
 
               <button
                 onClick={() => setShowContactModal(true)}
-                className={`w-full py-3 rounded-full font-medium transition-all ${
+                className={`mt-auto w-full py-3 rounded-full font-medium transition-all cursor-pointer ${
                   plan.highlighted
                     ? 'bg-gradient-to-r from-[#22C55E] to-[#16A34A] text-white hover:shadow-lg hover:shadow-[#22C55E]/30'
                     : 'bg-zinc-800 text-white hover:bg-zinc-700 border border-zinc-700'
@@ -309,10 +357,10 @@ export default function SEOProposal() {
         <div className="max-w-2xl mx-auto text-center relative z-10">
           <div className="bg-gradient-to-br from-[#22C55E]/10 to-transparent border border-[#22C55E]/30 rounded-2xl p-8 sm:p-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-4">
-              Ready to Boost Your Rankings?
+              {meta.ctaTitle}
             </h2>
             <p className="text-zinc-400 mb-6">
-              Let's discuss your SEO goals and create a customized strategy for your business.
+              {meta.ctaSubtitle}
             </p>
             <a
               href={personal.whatsapp}
@@ -342,7 +390,7 @@ export default function SEOProposal() {
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 sm:p-8 max-w-md w-full">
             <h3 className="text-xl font-bold mb-4">Get Started</h3>
             <p className="text-zinc-400 mb-6">
-              Contact me on WhatsApp to discuss your SEO needs and get started with your chosen plan.
+              {meta.modalText}
             </p>
             <div className="flex gap-3">
               <a

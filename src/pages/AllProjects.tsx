@@ -127,6 +127,7 @@ export default function AllProjects() {
   const { personal, projects, siteIdentity } = siteConfig;
 
   useEffect(() => {
+    const prevTitle = siteIdentity?.title || "Md Ashraful Alam Ashik | Full-Stack Engineer & AI Architect";
     document.title = "All Projects | Ashraful Alam Ashik";
     window.scrollTo(0, 0);
 
@@ -137,8 +138,11 @@ export default function AllProjects() {
       );
     }, mainRef);
 
-    return () => ctx.revert();
-  }, []);
+    return () => {
+      ctx.revert();
+      document.title = prevTitle;
+    };
+  }, [siteIdentity?.title]);
 
   // Get all unique categories from projects
   const allCategories = useMemo(() => {

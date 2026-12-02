@@ -30,7 +30,11 @@ export default function CVPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const prevTitle = siteConfig.siteIdentity?.title || 'Md Ashraful Alam Ashik | Full-Stack Engineer & AI Architect';
     document.title = `MD. ASHRAFUL ALAM ASHIK — Full-Stack Developer CV`;
+    return () => {
+      document.title = prevTitle;
+    };
   }, []);
 
   const handlePrint = () => {
@@ -216,8 +220,8 @@ export default function CVPage() {
 
                 {/* Profile Photo - Formal Passport Size */}
                 <img 
-                  src={`/${siteConfig.about.aboutImgPath || siteConfig.personal.profileImgPath || 'Passport pic.png'}`} 
-                  alt="Ashik" 
+                  src="/Passport pic.png" 
+                  alt="Md. Ashraful Alam Ashik" 
                   className="cv-photo w-20 h-24 sm:w-24 sm:h-28 rounded-md object-cover border-2 border-slate-300 shadow-sm flex-shrink-0"
                   onError={(e) => { (e.target as HTMLElement).style.display = 'none'; }}
                 />
@@ -344,9 +348,9 @@ export default function CVPage() {
                     <div className="space-y-0.5 text-left">
                       <div className="flex justify-between items-baseline">
                         <h3 className="font-bold text-slate-950 text-[12px]">
-                          Lead Full-Stack Developer & Operations Manager
+                          Operation Manager & Lead Full-Stack Developer
                         </h3>
-                        <span className="font-bold text-[#16a34a] text-[11px] whitespace-nowrap">2025 – Present</span>
+                        <span className="font-bold text-[#16a34a] text-[11px] whitespace-nowrap">Nov 2025 – Present</span>
                       </div>
                       <div className="text-[11px] font-semibold text-slate-600 italic">
                         Future Minds Academy · Bogura, Bangladesh
@@ -366,7 +370,7 @@ export default function CVPage() {
                         <h3 className="font-bold text-slate-950 text-[12px]">
                           Web Development & Technical Operations Specialist
                         </h3>
-                        <span className="font-semibold text-slate-600 text-[11px] whitespace-nowrap">2023 – 2025</span>
+                        <span className="font-semibold text-slate-600 text-[11px] whitespace-nowrap">Sep 2023 – Oct 2025</span>
                       </div>
                       <div className="text-[11px] font-semibold text-slate-600 italic">
                         SEO Expate Bangladesh Ltd. · Bogura, Bangladesh
@@ -376,7 +380,7 @@ export default function CVPage() {
                       <div className="bg-emerald-50/60 border border-emerald-100 rounded p-1.5 my-1 text-[10px] text-slate-700 text-left">
                         <span className="font-bold text-emerald-800 block mb-0.5">Progressive Roles & Operational Growth:</span>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-2 gap-y-0.5 text-slate-700">
-                          <div>• <span className="font-semibold">Assistant Operation</span> <span className="text-slate-500">(Nov 2024 – Nov 2025)</span></div>
+                          <div>• <span className="font-semibold">Assistant Operation</span> <span className="text-slate-500">(Nov 2024 – Oct 2025)</span></div>
                           <div>• <span className="font-semibold">SEO In-Charge</span> <span className="text-slate-500">(May 2024 – Nov 2024)</span></div>
                           <div>• <span className="font-semibold">SEO Team Leader</span> <span className="text-slate-500">(Dec 2023 – May 2024)</span></div>
                           <div>• <span className="font-semibold">SEO Worker</span> <span className="text-slate-500">(Sep 2023 – Dec 2023)</span></div>
@@ -456,48 +460,32 @@ export default function CVPage() {
                   </div>
                 </section>
 
-                {/* Personal Details - Clean Align Grid */}
+                {/* Work Profile & Availability - International Client Ready */}
                 <section>
                   <h2 className="text-[11px] font-bold uppercase tracking-wider text-[#16a34a] border-b border-slate-200 pb-0.5 mb-1.5 flex items-center gap-1">
                     <User className="w-3.5 h-3.5" />
-                    <span>Personal Details</span>
+                    <span>Work Availability</span>
                   </h2>
                   <div className="space-y-1 text-[10.5px] text-slate-700">
                     <div className="grid grid-cols-[85px_1fr] items-baseline">
-                      <span className="text-slate-500 font-medium">Father's Name:</span>
-                      <span className="font-semibold text-slate-900">Md. Nozmul Haque</span>
+                      <span className="text-slate-500 font-medium">Location:</span>
+                      <span className="font-semibold text-slate-900">Bogura, Bangladesh</span>
                     </div>
                     <div className="grid grid-cols-[85px_1fr] items-baseline">
-                      <span className="text-slate-500 font-medium">Mother's Name:</span>
-                      <span className="font-semibold text-slate-900">Mst. Anowara Begum</span>
+                      <span className="text-slate-500 font-medium">Time Zone:</span>
+                      <span className="font-semibold text-slate-900">UTC+6 (Flexible Overlap)</span>
                     </div>
                     <div className="grid grid-cols-[85px_1fr] items-baseline">
-                      <span className="text-slate-500 font-medium">Date of Birth:</span>
-                      <span className="font-semibold text-slate-900">01 January 2003</span>
+                      <span className="text-slate-500 font-medium">Engagement:</span>
+                      <span className="font-semibold text-slate-900">Full-Time / Contract / Remote</span>
                     </div>
                     <div className="grid grid-cols-[85px_1fr] items-baseline">
-                      <span className="text-slate-500 font-medium">Marital Status:</span>
-                      <span className="font-semibold text-slate-900">Married</span>
+                      <span className="text-slate-500 font-medium">Work Focus:</span>
+                      <span className="font-semibold text-slate-900">AI Systems, Full-Stack, SEO</span>
                     </div>
                     <div className="grid grid-cols-[85px_1fr] items-baseline">
-                      <span className="text-slate-500 font-medium">Spouse Name:</span>
-                      <span className="font-semibold text-slate-900">Mst Tanjila Khatun</span>
-                    </div>
-                    <div className="grid grid-cols-[85px_1fr] items-baseline">
-                      <span className="text-slate-500 font-medium">Religion:</span>
-                      <span className="font-semibold text-slate-900">Islam</span>
-                    </div>
-                    <div className="grid grid-cols-[85px_1fr] items-baseline">
-                      <span className="text-slate-500 font-medium">Nationality:</span>
-                      <span className="font-semibold text-slate-900">Bangladeshi</span>
-                    </div>
-                    <div className="grid grid-cols-[85px_1fr] items-baseline">
-                      <span className="text-slate-500 font-medium">Blood Group:</span>
-                      <span className="font-bold text-[#16a34a]">O+ (Positive)</span>
-                    </div>
-                    <div className="grid grid-cols-[85px_1fr] items-baseline">
-                      <span className="text-slate-500 font-medium">Home District:</span>
-                      <span className="font-semibold text-slate-900">Bogura</span>
+                      <span className="text-slate-500 font-medium">Authorization:</span>
+                      <span className="font-bold text-[#16a34a]">Global Remote Ready</span>
                     </div>
                   </div>
                 </section>

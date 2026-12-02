@@ -180,6 +180,9 @@ export default function CaseStudyDetail() {
 
     if (!data) return;
 
+    const prevTitle = siteConfig.siteIdentity?.title || "Md Ashraful Alam Ashik | Full-Stack Engineer & AI Architect";
+    document.title = `${data.title} — Case Study | Ashraful Alam Ashik`;
+
     const ctx = gsap.context(() => {
       // Fade in header and quick info
       gsap.fromTo('.header-animate', 
@@ -207,7 +210,10 @@ export default function CaseStudyDetail() {
       });
     }, mainRef);
 
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      document.title = prevTitle;
+    };
   }, [data]);
 
   if (!data) {

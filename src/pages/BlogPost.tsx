@@ -121,6 +121,7 @@ export default function BlogPostComponent() {
     if (!post) return;
 
     // Set document title
+    const prevTitle = siteConfig.siteIdentity?.title || "Md Ashraful Alam Ashik | Full-Stack Engineer & AI Architect";
     document.title = `${post.title} | Ashraful Alam Ashik`;
 
     // Set dynamic meta tags
@@ -137,7 +138,7 @@ export default function BlogPostComponent() {
 
     setMeta('meta[property="og:title"]', 'content', post.title);
     setMeta('meta[property="og:description"]', 'content', post.excerpt);
-    setMeta('meta[property="og:url"]', 'content', `https://ashrafulalamashik.github.io/portfolio/#/blog/${post.slug}`);
+    setMeta('meta[property="og:url"]', 'content', `https://ashrafulalamashik.github.io/#/blog/${post.slug}`);
     setMeta('meta[property="og:type"]', 'content', 'article');
 
     setMeta('meta[name="twitter:title"]', 'content', post.title);
@@ -159,7 +160,7 @@ export default function BlogPostComponent() {
       "description": post.excerpt,
       "datePublished": post.date,
       "author": { "@type": "Person", "name": "Md. Ashraful Alam Ashik" },
-      "url": "https://ashrafulalamashik.github.io/portfolio/#/blog/" + post.slug
+      "url": "https://ashrafulalamashik.github.io/#/blog/" + post.slug
     });
 
     // GSAP fade-in animation
@@ -172,6 +173,7 @@ export default function BlogPostComponent() {
 
     return () => {
       ctx.revert();
+      document.title = prevTitle;
       const scriptToRemove = document.getElementById(schemaId);
       if (scriptToRemove) scriptToRemove.remove();
     };
