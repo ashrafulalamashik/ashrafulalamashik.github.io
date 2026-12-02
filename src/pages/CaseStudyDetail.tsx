@@ -490,7 +490,7 @@ export default function CaseStudyDetail() {
 
         {/* Visual Screenshot Gallery */}
         {galleryImages.length > 0 && (
-          <section className="space-y-6">
+          <section className="space-y-6 scroll-mt-24">
             <div className="flex items-center justify-between gap-4">
               <h2 className="text-xl sm:text-2xl font-bold flex items-center gap-2.5">
                 <ImageIcon className="text-[#22C55E]" size={22} /> Project Screenshots ({galleryImages.length})
@@ -498,7 +498,7 @@ export default function CaseStudyDetail() {
               <button
                 type="button"
                 onClick={() => setGalleryOpen(true)}
-                className="text-xs sm:text-sm font-medium text-[#22C55E] hover:underline cursor-pointer"
+                className="scroll-mt-24 text-xs sm:text-sm font-medium text-[#22C55E] hover:underline cursor-pointer"
               >
                 Open Fullscreen Gallery
               </button>

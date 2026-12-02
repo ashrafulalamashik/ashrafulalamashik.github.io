@@ -70,6 +70,9 @@ export default function ScreenshotModal({ isOpen, onClose, images, title }: Scre
 
   return createPortal(
     <div 
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title} screenshot gallery`}
       className={`fixed inset-0 z-[100] flex flex-col transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0'}`}
       style={{
         background: 'rgba(10, 10, 10, 0.6)',
@@ -93,7 +96,8 @@ export default function ScreenshotModal({ isOpen, onClose, images, title }: Scre
         <div className="flex items-center gap-2">
           <button
             onClick={onClose}
-            className="p-2 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors"
+            aria-label="Close screenshot modal"
+            className="p-2 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors cursor-pointer"
           >
             <X size={24} />
           </button>

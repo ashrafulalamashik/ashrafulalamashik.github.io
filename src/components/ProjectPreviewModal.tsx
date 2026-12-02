@@ -56,6 +56,9 @@ export default function ProjectPreviewModal({ isOpen, onClose, url, title }: Pro
 
   return createPortal(
     <div 
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title} live preview`}
       className={`fixed inset-0 z-[100] flex flex-col transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0'}`}
       style={{
         background: 'rgba(10, 10, 10, 0.4)',
