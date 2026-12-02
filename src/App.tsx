@@ -7,7 +7,8 @@ import {
   RefreshCw, 
   Settings, 
   Check, 
-  ArrowUpRight, 
+  ArrowUpRight,
+  ArrowUp,
   MessageCircle, 
   Linkedin,
   Menu,
@@ -47,10 +48,10 @@ import {
 import siteConfig from './config/siteConfig';
 import ProjectPreviewModal from './components/ProjectPreviewModal';
 import ScreenshotModal from './components/ScreenshotModal';
-import FloatingAiWidget from './components/FloatingAiWidget';
 import OfficeLocation from './components/OfficeLocation';
 
-// Lazy-load page components for better initial load performance
+// Lazy-load page and heavy interactive components for better initial load performance
+const FloatingAiWidget = lazy(() => import('./components/FloatingAiWidget'));
 const SEOProposal = lazy(() => import('./pages/SEOProposal'));
 const CaseStudyDetail = lazy(() => import('./pages/CaseStudyDetail'));
 const Admin = lazy(() => import('./pages/Admin'));
@@ -359,11 +360,40 @@ function Home() {
   const [emblaApi, setEmblaApi] = useState<CarouselApi | null>(null);
   const [previewData, setPreviewData] = useState<{isOpen: boolean, url: string, title: string}>({isOpen: false, url: '', title: ''});
   const [screenshotData, setScreenshotData] = useState<{isOpen: boolean, images: string[], title: string}>({isOpen: false, images: [], title: ''});
+  const [activeSection, setActiveSection] = useState<string>('');
+  const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
     if (siteConfig.siteIdentity?.title) {
       document.title = siteConfig.siteIdentity.title;
     }
+
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 600);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    const sectionIds = ['about', 'experience', 'projects', 'services', 'case-studies', 'certifications', 'skills', 'contact'];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(`#${entry.target.id}`);
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      observer.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -569,9 +599,10 @@ function Home() {
 
   const renderNavLink = (item: { label: string, href: string }, isMobile = false) => {
     const isHash = item.href.startsWith('#');
+    const isActive = isHash && activeSection === item.href;
     const className = isMobile 
-      ? "block w-full text-left text-zinc-400 hover:text-[#22C55E] py-2 hover:pl-2 transition-all"
-      : "text-zinc-400 hover:text-white transition-colors link-hover";
+      ? `block w-full text-left py-2 transition-all ${isActive ? 'text-[#22C55E] font-medium pl-2' : 'text-zinc-400 hover:text-[#22C55E] hover:pl-2'}`
+      : `transition-colors link-hover cursor-pointer ${isActive ? 'text-[#22C55E] font-medium' : 'text-zinc-400 hover:text-white'}`;
       
     if (isHash) {
       const ref = refMap[item.href];
@@ -632,7 +663,7 @@ function Home() {
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#22C55E] to-[#16A34A] flex items-center justify-center text-white font-bold text-sm overflow-hidden">
                 {siteConfig.siteIdentity?.logoType === 'image' && siteConfig.siteIdentity?.logoImgPath ? (
-                  <img src={`${siteConfig.siteIdentity.logoImgPath}?v=${CACHE_BUSTER}`} alt="Logo" className="w-full h-full object-cover" />
+                  <img src={siteConfig.siteIdentity.logoImgPath} alt="Logo" className="w-full h-full object-cover" />
                 ) : (
                   personal.initials
                 )}
@@ -652,20 +683,20 @@ function Home() {
                 <FileText size={13} className="text-[#22C55E]" />
                 <span>CV / Resume</span>
               </Link>
-              <a 
-                href={personal.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-[#22C55E] text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-[#16A34A] transition-all hover:scale-105 hover:shadow-lg hover:shadow-[#22C55E]/20"
+              <button
+                type="button"
+                onClick={() => scrollToSection(contactRef)}
+                className="bg-[#22C55E] text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-[#16A34A] transition-all hover:scale-105 hover:shadow-lg hover:shadow-[#22C55E]/20 cursor-pointer"
               >
                 Contact
-              </a>
+              </button>
             </div>
 
             {/* Mobile Menu Button */}
             <button 
               className="lg:hidden p-2 hover:bg-zinc-800 rounded-lg transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -684,14 +715,13 @@ function Home() {
               <FileText size={16} className="text-[#22C55E]" />
               <span>View & Download CV</span>
             </Link>
-            <a 
-              href={personal.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block w-full bg-[#22C55E] text-white px-4 py-3 rounded-lg text-center font-medium hover:bg-[#16A34A] transition-colors mt-2"
+            <button
+              type="button"
+              onClick={() => scrollToSection(contactRef)}
+              className="block w-full bg-[#22C55E] text-white px-4 py-3 rounded-lg text-center font-medium hover:bg-[#16A34A] transition-colors mt-2 cursor-pointer"
             >
-              Contact on WhatsApp
-            </a>
+              Contact / Inquiry
+            </button>
           </div>
         </div>
       </nav>
@@ -827,6 +857,8 @@ function Home() {
                 <img 
                   src={(about as any).aboutImgPath || personal.profileImgPath || "/profile.png"} 
                   alt={personal.name}
+                  loading="lazy"
+                  decoding="async"
                   className="relative w-full max-w-sm rounded-2xl border border-zinc-800 shadow-2xl"
                 />
               </div>
@@ -965,6 +997,8 @@ function Home() {
                     <img 
                       src={(project as any).screenshots[0]} 
                       alt={project.title} 
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
@@ -1157,6 +1191,8 @@ function Home() {
                   <img 
                     src={study.image} 
                     alt={study.title} 
+                    loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-20 group-hover:opacity-30" 
                   />
                 )}
@@ -1246,6 +1282,8 @@ function Home() {
                         <img 
                           src={cert.image} 
                           alt={cert.title} 
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-contain group-hover:scale-105 transition-all duration-500"
                         />
                         
@@ -1475,7 +1513,7 @@ function Home() {
               <div className="flex items-center gap-3 justify-center md:justify-start mb-2">
                 <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#22C55E] to-[#16A34A] flex items-center justify-center text-white font-bold overflow-hidden">
                   {siteConfig.siteIdentity?.logoType === 'image' && siteConfig.siteIdentity?.logoImgPath ? (
-                    <img src={`${siteConfig.siteIdentity.logoImgPath}?v=${CACHE_BUSTER}`} alt="Logo" className="w-full h-full object-cover" />
+                    <img src={siteConfig.siteIdentity.logoImgPath} alt="Logo" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   ) : (
                     personal.initials
                   )}
@@ -1552,6 +1590,19 @@ function Home() {
         images={screenshotData.images}
         title={screenshotData.title}
       />
+
+      {/* Scroll to Top Button */}
+      {showScrollTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 w-11 h-11 rounded-full bg-zinc-900/95 backdrop-blur-md border border-zinc-700/80 hover:border-[#22C55E]/60 text-zinc-300 hover:text-[#22C55E] flex items-center justify-center shadow-xl shadow-black/60 hover:scale-105 transition-all cursor-pointer"
+          aria-label="Scroll to top"
+          title="Back to top"
+        >
+          <ArrowUp size={18} />
+        </button>
+      )}
     </div>
   );
 }
@@ -1681,7 +1732,11 @@ function App() {
             <Route path="/resume" element={<CVPage />} />
           </Routes>
         </Suspense>
-        {!isSpecialPage && <FloatingAiWidget />}
+        {!isSpecialPage && (
+          <Suspense fallback={null}>
+            <FloatingAiWidget />
+          </Suspense>
+        )}
       </>
     );
   }

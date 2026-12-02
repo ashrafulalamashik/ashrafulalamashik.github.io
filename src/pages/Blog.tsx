@@ -6,10 +6,16 @@ import {
   Calendar, 
   Tag, 
   BookOpen, 
-  Search
+  Search,
+  Clock
 } from 'lucide-react';
 import { blogConfig } from '../config/blogConfig';
 import { siteConfig } from '../config/siteConfig';
+
+const estimateReadingMinutes = (text: string) => {
+  const words = (text || '').trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 180));
+};
 
 // Particle Background Component for rich aesthetics
 function ParticleBackground() {
@@ -348,7 +354,12 @@ export default function Blog() {
                       <Calendar size={14} />
                       {post.date}
                     </span>
-                    <span className="w-1.5 h-1.5 bg-zinc-850 rounded-full" />
+                    <span className="w-1.5 h-1.5 bg-zinc-800 rounded-full" />
+                    <span className="flex items-center gap-1">
+                      <Clock size={14} />
+                      {estimateReadingMinutes(post.content)} min read
+                    </span>
+                    <span className="w-1.5 h-1.5 bg-zinc-800 rounded-full" />
                     <span className="bg-zinc-950 border border-zinc-800 text-zinc-400 text-xs px-2.5 py-0.5 rounded-full flex items-center gap-1">
                       {post.lang === 'bn' ? '🇧🇩 বাংলা' : '🇬🇧 English'}
                     </span>

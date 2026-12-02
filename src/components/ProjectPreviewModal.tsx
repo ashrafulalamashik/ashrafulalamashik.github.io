@@ -66,23 +66,24 @@ export default function ProjectPreviewModal({ isOpen, onClose, url, title }: Pro
     >
       {/* Header */}
       <div 
-        className="flex-none flex items-center justify-between p-4 bg-zinc-950/80 border-b border-zinc-800/80 backdrop-blur-md z-10"
+        className="flex-none flex flex-wrap items-center justify-between gap-2 p-3 sm:p-4 bg-zinc-950/90 border-b border-zinc-800/80 backdrop-blur-md z-10"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-4">
-          <h2 className="text-white font-semibold text-lg">{title}</h2>
-          <span className="text-xs px-2 py-1 bg-[#22C55E]/10 text-[#22C55E] rounded-full border border-[#22C55E]/20">
+        <div className="flex items-center gap-3 min-w-0">
+          <h2 className="text-white font-semibold text-base sm:text-lg truncate">{title}</h2>
+          <span className="hidden sm:inline-block text-xs px-2 py-1 bg-[#22C55E]/10 text-[#22C55E] rounded-full border border-[#22C55E]/20 whitespace-nowrap">
             Live Preview
           </span>
         </div>
         
         <div className="flex items-center gap-2">
           {/* Device Toggles */}
-          <div className="flex items-center bg-zinc-900 rounded-lg p-1 mr-2 sm:mr-4 border border-zinc-800">
+          <div className="flex items-center bg-zinc-900 rounded-lg p-1 mr-1 sm:mr-2 border border-zinc-800">
             <button
               onClick={() => setDeviceMode('mobile')}
               className={`p-2 rounded-md transition-colors ${deviceMode === 'mobile' ? 'bg-[#22C55E]/20 text-[#22C55E]' : 'text-zinc-400 hover:text-white'}`}
               title="Mobile (375x667)"
+              aria-label="Mobile Preview"
             >
               <Smartphone size={18} />
             </button>
@@ -90,6 +91,7 @@ export default function ProjectPreviewModal({ isOpen, onClose, url, title }: Pro
               onClick={() => setDeviceMode('tablet')}
               className={`p-2 rounded-md transition-colors ${deviceMode === 'tablet' ? 'bg-[#22C55E]/20 text-[#22C55E]' : 'text-zinc-400 hover:text-white'}`}
               title="Tablet (768x1024)"
+              aria-label="Tablet Preview"
             >
               <Tablet size={18} />
             </button>
@@ -97,6 +99,7 @@ export default function ProjectPreviewModal({ isOpen, onClose, url, title }: Pro
               onClick={() => setDeviceMode('desktop')}
               className={`p-2 rounded-md transition-colors ${deviceMode === 'desktop' ? 'bg-[#22C55E]/20 text-[#22C55E]' : 'text-zinc-400 hover:text-white'}`}
               title="Desktop (Full Width)"
+              aria-label="Desktop Preview"
             >
               <Monitor size={18} />
             </button>
@@ -107,21 +110,36 @@ export default function ProjectPreviewModal({ isOpen, onClose, url, title }: Pro
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 hover:bg-[#22C55E] text-zinc-200 hover:text-black border border-zinc-700 hover:border-[#22C55E] rounded-lg text-xs font-medium transition-all"
               title="Open in new tab"
             >
-              <ExternalLink size={20} />
+              <span className="hidden sm:inline">Open Live Site</span>
+              <ExternalLink size={15} />
             </a>
           )}
 
           <button
             onClick={onClose}
-            className="p-2 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors"
+            className="p-2 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors cursor-pointer"
+            aria-label="Close Preview"
           >
-            <X size={24} />
+            <X size={22} />
           </button>
         </div>
       </div>
+
+      {/* Embedded Preview Helper Notice */}
+      {url && (
+        <div
+          className="flex-none bg-zinc-950/75 border-b border-zinc-800/60 px-4 py-1.5 text-center text-[11px] text-zinc-400"
+          onClick={(e) => e.stopPropagation()}
+        >
+          Some production sites restrict embedded frames for security. If blank,{' '}
+          <a href={url} target="_blank" rel="noopener noreferrer" className="text-[#22C55E] hover:underline font-medium">
+            open directly in a new tab ↗
+          </a>
+        </div>
+      )}
 
       {/* Content Area */}
       <div className="flex-1 overflow-auto p-4 sm:p-8 flex items-center justify-center relative">

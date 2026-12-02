@@ -1,11 +1,16 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { gsap } from 'gsap';
-import { ArrowLeft, Calendar, Tag, Languages } from 'lucide-react';
+import { ArrowLeft, Calendar, Tag, Languages, Clock, Share2, Check } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { blogConfig } from '../config/blogConfig';
 import { siteConfig } from '../config/siteConfig';
+
+const estimateReadingMinutes = (text: string) => {
+  const words = (text || '').trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 180));
+};
 
 // Particle Background Component for rich aesthetics
 function ParticleBackground() {
@@ -112,8 +117,16 @@ function GradientOrbs() {
 export default function BlogPostComponent() {
   const { slug } = useParams<{ slug: string }>();
   const mainRef = useRef<HTMLDivElement>(null);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   const post = slug ? blogConfig.find(p => p.slug === slug && p.published) : null;
+  const relatedPosts = blogConfig.filter(p => p.published && p.slug !== slug).slice(0, 2);
+
+  const handleCopyArticleLink = () => {
+    navigator.clipboard.writeText(window.location.href);
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2000);
+  };
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -238,7 +251,14 @@ export default function BlogPostComponent() {
             <ArrowLeft size={16} />
             <span>Back to Blog</span>
           </Link>
-          <span className="text-zinc-500 text-xs sm:text-sm">Ashraful Alam Ashik</span>
+          <button
+            type="button"
+            onClick={handleCopyArticleLink}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-[#22C55E]/50 text-xs font-medium text-zinc-300 hover:text-[#22C55E] transition-all cursor-pointer"
+          >
+            {copiedLink ? <Check size={14} className="text-[#22C55E]" /> : <Share2 size={14} />}
+            <span>{copiedLink ? 'Link Copied!' : 'Share Article'}</span>
+          </button>
         </div>
 
         <article className="blog-post-animate" style={fontStyle}>
@@ -248,6 +268,11 @@ export default function BlogPostComponent() {
               <span className="flex items-center gap-1">
                 <Calendar size={14} />
                 {post.date}
+              </span>
+              <span className="w-1.5 h-1.5 bg-zinc-800 rounded-full" />
+              <span className="flex items-center gap-1">
+                <Clock size={14} />
+                {estimateReadingMinutes(post.content)} min read
               </span>
               <span className="w-1.5 h-1.5 bg-zinc-800 rounded-full" />
               <span className="bg-zinc-900 border border-zinc-800 text-zinc-400 text-xs px-2.5 py-0.5 rounded-full flex items-center gap-1">
@@ -292,13 +317,38 @@ export default function BlogPostComponent() {
           </div>
         </article>
 
+        {/* Related Articles */}
+        {relatedPosts.length > 0 && (
+          <section className="blog-post-animate mt-12 pt-8 border-t border-zinc-800/80">
+            <h3 className="text-base sm:text-lg font-bold text-white mb-4">More Engineering Articles</h3>
+            <div className="grid sm:grid-cols-2 gap-4">
+              {relatedPosts.map((rel) => (
+                <Link
+                  key={rel.id}
+                  to={`/blog/${rel.slug}`}
+                  className="group p-4 rounded-xl bg-zinc-900/40 border border-zinc-800 hover:border-[#22C55E]/40 transition-all"
+                >
+                  <div className="text-xs text-zinc-500 mb-1.5 flex items-center gap-2">
+                    <span>{rel.date}</span>
+                    <span>•</span>
+                    <span>{estimateReadingMinutes(rel.content)} min read</span>
+                  </div>
+                  <h4 className="text-sm font-semibold text-white group-hover:text-[#22C55E] transition-colors line-clamp-2">
+                    {rel.title}
+                  </h4>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Footer Navigation */}
-        <div className="blog-post-animate mt-16 pt-8 border-t border-zinc-800/80 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div className="blog-post-animate mt-12 pt-8 border-t border-zinc-800/80 flex flex-col sm:flex-row justify-between items-center gap-4">
           <Link to="/blog" className="px-6 py-3 bg-zinc-900 hover:bg-zinc-800 text-white rounded-full font-medium text-sm transition-all border border-zinc-800 inline-flex items-center gap-2">
             <ArrowLeft size={16} /> Return to Blog
           </Link>
           <a 
-            href="http://wa.me/+8801737940250"
+            href="https://wa.me/8801737940250"
             target="_blank"
             rel="noopener noreferrer" 
             className="px-6 py-3 bg-[#22C55E] hover:bg-[#16A34A] text-white rounded-full font-medium text-sm transition-all text-center w-full sm:w-auto"

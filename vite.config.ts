@@ -21,5 +21,17 @@ export default defineConfig(({ command }) => {
         "@": path.resolve(__dirname, "./src"),
       },
     },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+            'animation-vendor': ['gsap'],
+            'ui-vendor': ['lucide-react', 'embla-carousel-react'],
+            'markdown-vendor': ['react-markdown', 'remark-gfm'],
+          },
+        },
+      },
+    },
   }
 })

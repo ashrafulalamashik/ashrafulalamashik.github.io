@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { 
   Check, 
   ArrowLeft, 
+  ArrowRight,
   ShieldCheck, 
   Cpu, 
   Layers, 
@@ -14,13 +15,13 @@ import {
   Server,
   Code,
   ExternalLink,
-  Github
+  Github,
+  Image as ImageIcon
 } from 'lucide-react';
 import siteConfig from '../config/siteConfig';
+import ScreenshotModal from '../components/ScreenshotModal';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const CACHE_BUSTER = Date.now();
 
 // Particle Component
 function ParticleBackground() {
@@ -128,8 +129,19 @@ function GradientOrbs() {
 export default function CaseStudyDetail() {
   const { slug } = useParams<{ slug: string }>();
   const mainRef = useRef<HTMLDivElement>(null);
+  const [galleryOpen, setGalleryOpen] = useState(false);
 
-  const rawData = slug ? siteConfig.caseStudies.find(study => study.slug === slug) : null;
+  const studyIndex = slug ? siteConfig.caseStudies.findIndex(study => study.slug === slug) : -1;
+  const rawData = studyIndex >= 0 ? siteConfig.caseStudies[studyIndex] : null;
+  const matchingProject = slug ? (siteConfig.projects || []).find((p: any) => p.caseStudySlug === slug) : null;
+  const galleryImages: string[] = (matchingProject as any)?.screenshots?.length
+    ? (matchingProject as any).screenshots
+    : (rawData?.image ? [rawData.image] : []);
+
+  const prevStudy = studyIndex > 0 ? siteConfig.caseStudies[studyIndex - 1] : null;
+  const nextStudy = studyIndex >= 0 && studyIndex < siteConfig.caseStudies.length - 1
+    ? siteConfig.caseStudies[studyIndex + 1]
+    : null;
 
   // Process data with robust fallbacks to support simple dynamically added case studies
   const data = rawData ? {
@@ -243,7 +255,7 @@ export default function CaseStudyDetail() {
             <Link to="/" className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#22C55E] to-[#16A34A] flex items-center justify-center text-white font-bold text-sm overflow-hidden">
                 {siteConfig.siteIdentity?.logoType === 'image' && siteConfig.siteIdentity?.logoImgPath ? (
-                  <img src={`${siteConfig.siteIdentity.logoImgPath}?v=${CACHE_BUSTER}`} alt="Logo" className="w-full h-full object-cover" />
+                  <img src={siteConfig.siteIdentity.logoImgPath} alt="Logo" className="w-full h-full object-cover" />
                 ) : (
                   siteConfig.personal.initials
                 )}
@@ -476,6 +488,79 @@ export default function CaseStudyDetail() {
           </ul>
         </section>
 
+        {/* Visual Screenshot Gallery */}
+        {galleryImages.length > 0 && (
+          <section className="space-y-6">
+            <div className="flex items-center justify-between gap-4">
+              <h2 className="text-xl sm:text-2xl font-bold flex items-center gap-2.5">
+                <ImageIcon className="text-[#22C55E]" size={22} /> Project Screenshots ({galleryImages.length})
+              </h2>
+              <button
+                type="button"
+                onClick={() => setGalleryOpen(true)}
+                className="text-xs sm:text-sm font-medium text-[#22C55E] hover:underline cursor-pointer"
+              >
+                Open Fullscreen Gallery
+              </button>
+            </div>
+            <div className={`grid gap-4 ${galleryImages.length === 1 ? 'grid-cols-1' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
+              {galleryImages.slice(0, 6).map((imgSrc, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setGalleryOpen(true)}
+                  className="group relative aspect-video rounded-xl overflow-hidden border border-zinc-800 hover:border-[#22C55E]/60 bg-zinc-950 transition-all cursor-pointer text-left"
+                >
+                  <img
+                    src={imgSrc}
+                    alt={`${data.title} screenshot ${idx + 1}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span className="px-3 py-1.5 rounded-full bg-zinc-950/90 border border-zinc-700 text-xs font-medium text-white flex items-center gap-1.5">
+                      <ImageIcon size={13} className="text-[#22C55E]" /> View Screenshot
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Previous / Next Case Study Navigation */}
+        {(prevStudy || nextStudy) && (
+          <section className="grid sm:grid-cols-2 gap-4 pt-4">
+            {prevStudy ? (
+              <Link
+                to={`/case-study/${prevStudy.slug}`}
+                className="group p-5 rounded-2xl bg-zinc-900/40 border border-zinc-800 hover:border-[#22C55E]/40 transition-all text-left"
+              >
+                <span className="text-xs text-zinc-500 flex items-center gap-1 mb-1">
+                  <ArrowLeft size={12} /> Previous Case Study
+                </span>
+                <p className="text-sm sm:text-base font-semibold text-white group-hover:text-[#22C55E] transition-colors line-clamp-1">
+                  {prevStudy.title}
+                </p>
+              </Link>
+            ) : <div />}
+            {nextStudy && (
+              <Link
+                to={`/case-study/${nextStudy.slug}`}
+                className="group p-5 rounded-2xl bg-zinc-900/40 border border-zinc-800 hover:border-[#22C55E]/40 transition-all text-left sm:text-right"
+              >
+                <span className="text-xs text-zinc-500 flex items-center sm:justify-end gap-1 mb-1">
+                  Next Case Study <ArrowRight size={12} />
+                </span>
+                <p className="text-sm sm:text-base font-semibold text-white group-hover:text-[#22C55E] transition-colors line-clamp-1">
+                  {nextStudy.title}
+                </p>
+              </Link>
+            )}
+          </section>
+        )}
+
         {/* Call to Action Navigation */}
         <section className="text-center pt-8 border-t border-zinc-800/60">
           <h3 className="text-lg font-bold mb-4">Want to review my detailed CV or other operations?</h3>
@@ -502,7 +587,7 @@ export default function CaseStudyDetail() {
               View & Download CV
             </Link>
             <a 
-              href="http://wa.me/+8801737940250"
+              href="https://wa.me/8801737940250"
               target="_blank"
               rel="noopener noreferrer" 
               className="px-6 py-3 bg-[#22C55E] hover:bg-[#16A34A] text-white rounded-full font-medium text-sm transition-all"
@@ -513,6 +598,13 @@ export default function CaseStudyDetail() {
         </section>
 
       </main>
+
+      <ScreenshotModal
+        isOpen={galleryOpen}
+        onClose={() => setGalleryOpen(false)}
+        images={galleryImages}
+        title={data.title}
+      />
     </div>
   );
 }
