@@ -49,8 +49,9 @@ export const OfficeLocation = forwardRef<HTMLElement, OfficeLocationProps>(
     const streetAddress = 'Birgram, Kharna, Shajahanpur, Bogura-5800';
     const fullAddress = `${streetAddress}, Rajshahi, Bangladesh`;
     const email = 'aa.ashik777@gmail.com';
-    const phone = '+8801737940250';
-    const whatsappUrl = 'https://wa.me/8801737940250';
+    const phone = personal.phone || '+8801737940250';
+    const secondaryPhone = (personal as { secondaryPhone?: string }).secondaryPhone || '+880 1724-536134';
+    const whatsappUrl = personal.whatsapp || 'https://wa.me/8801737940250';
 
     const handleCopyAddress = () => {
       navigator.clipboard.writeText(fullAddress);
@@ -223,14 +224,24 @@ export const OfficeLocation = forwardRef<HTMLElement, OfficeLocationProps>(
                     <h4 className="text-xs text-zinc-500 uppercase tracking-wider font-semibold flex items-center gap-1.5 mb-1">
                       <Phone size={13} className="text-[#22C55E]" /> Phone & WhatsApp
                     </h4>
-                    <a 
-                      href={whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-zinc-200 hover:text-[#22C55E] text-sm font-medium transition-colors block"
-                    >
-                      {phone}
-                    </a>
+                    <div className="space-y-1">
+                      <a 
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-zinc-200 hover:text-[#22C55E] text-sm font-medium transition-colors block"
+                      >
+                        {phone}
+                      </a>
+                      {secondaryPhone && (
+                        <a 
+                          href={`tel:${secondaryPhone.replace(/[\s-]/g, '')}`}
+                          className="text-zinc-200 hover:text-[#22C55E] text-sm font-medium transition-colors block"
+                        >
+                          {secondaryPhone}
+                        </a>
+                      )}
+                    </div>
                   </div>
                   <div>
                     <h4 className="text-xs text-zinc-500 uppercase tracking-wider font-semibold flex items-center gap-1.5 mb-1">

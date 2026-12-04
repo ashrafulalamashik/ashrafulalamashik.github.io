@@ -246,6 +246,10 @@ export default function CVPage() {
                       <a href="tel:+8801737940250" className="hover:text-[#16a34a] font-semibold text-slate-900">+880 1737-940250</a>
                     </div>
                     <div className="flex items-center gap-1.5">
+                      <Phone className="w-3 h-3 text-[#16a34a] flex-shrink-0" />
+                      <a href="tel:+8801724536134" className="hover:text-[#16a34a] font-semibold text-slate-900">+880 1724-536134</a>
+                    </div>
+                    <div className="flex items-center gap-1.5">
                       <Mail className="w-3 h-3 text-[#16a34a] flex-shrink-0" />
                       <a href="mailto:aa.ashik777@gmail.com" className="hover:text-[#16a34a] truncate font-medium text-slate-800">aa.ashik777@gmail.com</a>
                     </div>

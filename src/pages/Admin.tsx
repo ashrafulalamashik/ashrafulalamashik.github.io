@@ -1023,6 +1023,15 @@ export default function Admin() {
                           />
                         </div>
                         <div className="space-y-1">
+                          <label className="text-xs text-zinc-400 font-semibold uppercase">Secondary Phone</label>
+                          <input 
+                            type="text" 
+                            value={config.personal.secondaryPhone || ''} 
+                            onChange={(e) => updatePersonal('secondaryPhone', e.target.value)} 
+                            className="w-full bg-zinc-950 border border-zinc-800 focus:border-[#22C55E] rounded-xl px-3 py-2 text-sm outline-none transition-all"
+                          />
+                        </div>
+                        <div className="space-y-1">
                           <label className="text-xs text-zinc-400 font-semibold uppercase">Email</label>
                           <input 
                             type="text" 

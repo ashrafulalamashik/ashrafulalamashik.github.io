@@ -14,6 +14,7 @@ About Ashraful Alam Ashik:
 - Location: Bogura, Bangladesh
 - Email: aa.ashik777@gmail.com
 - WhatsApp: +8801737940250 (Link: https://wa.me/8801737940250)
+- Phone (Direct / Alt): +880 1724-536134
 - LinkedIn: https://www.linkedin.com/in/ashraful-alam-ashik/
 - GitHub: https://github.com/ashrafulalamashik/
 - Current Position: Operation Manager & Lead Developer at Future Minds Academy (fuminds.com)
@@ -59,9 +60,9 @@ function getLocalKnowledgeReply(userMessage: string): string {
 
   if (q.includes('contact') || q.includes('hire') || q.includes('email') || q.includes('phone') || q.includes('whatsapp') || q.includes('যোগাযোগ') || q.includes('হায়ার') || q.includes('হায়ার') || q.includes('নাম্বার') || q.includes('ঠিকানা')) {
     if (isBengali) {
-      return `আশিকের সাথে সরাসরি যোগাযোগ করার মাধ্যমসমূহ:\n\n- 📱 **WhatsApp:** [+8801737940250](http://wa.me/+8801737940250)\n- ✉️ **ইমেইল:** [aa.ashik777@gmail.com](mailto:aa.ashik777@gmail.com)\n- 💼 **LinkedIn:** [linkedin.com/in/ashraful-alam-ashik](https://www.linkedin.com/in/ashraful-alam-ashik/)\n- 🐙 **GitHub:** [github.com/ashrafulalamashik](https://github.com/ashrafulalamashik/)\n- 📍 **ঠিকানা:** বগুড়া, বাংলাদেশ\n\nযেকোনো প্রজেক্ট আলোচনা বা ফুল-টাইম/রিমোট কাজের জন্য হোয়াটসঅ্যাপে সরাসরি মেসেজ দিতে পারেন!`;
+      return `আশিকের সাথে সরাসরি যোগাযোগ করার মাধ্যমসমূহ:\n\n- 📱 **WhatsApp:** [+8801737940250](https://wa.me/8801737940250)\n- 📞 **ফোন (বিকল্প):** [+880 1724-536134](tel:+8801724536134)\n- ✉️ **ইমেইল:** [aa.ashik777@gmail.com](mailto:aa.ashik777@gmail.com)\n- 💼 **LinkedIn:** [linkedin.com/in/ashraful-alam-ashik](https://www.linkedin.com/in/ashraful-alam-ashik/)\n- 🐙 **GitHub:** [github.com/ashrafulalamashik](https://github.com/ashrafulalamashik/)\n- 📍 **ঠিকানা:** বগুড়া, বাংলাদেশ\n\nযেকোনো প্রজেক্ট আলোচনা বা ফুল-টাইম/রিমোট কাজের জন্য হোয়াটসঅ্যাপ বা ফোনে সরাসরি যোগাযোগ করতে পারেন!`;
     }
-    return `You can easily reach **Ashraful Alam Ashik** through the following channels:\n\n- 📱 **WhatsApp:** [+8801737940250](http://wa.me/+8801737940250)\n- ✉️ **Email:** [aa.ashik777@gmail.com](mailto:aa.ashik777@gmail.com)\n- 💼 **LinkedIn:** [linkedin.com/in/ashraful-alam-ashik](https://www.linkedin.com/in/ashraful-alam-ashik/)\n- 🐙 **GitHub:** [github.com/ashrafulalamashik](https://github.com/ashrafulalamashik/)\n- 📍 **Location:** Bogura, Bangladesh\n\nFeel free to send a message on WhatsApp for instant discussions!`;
+    return `You can easily reach **Ashraful Alam Ashik** through the following channels:\n\n- 📱 **WhatsApp:** [+8801737940250](https://wa.me/8801737940250)\n- 📞 **Phone (Direct):** [+880 1724-536134](tel:+8801724536134)\n- ✉️ **Email:** [aa.ashik777@gmail.com](mailto:aa.ashik777@gmail.com)\n- 💼 **LinkedIn:** [linkedin.com/in/ashraful-alam-ashik](https://www.linkedin.com/in/ashraful-alam-ashik/)\n- 🐙 **GitHub:** [github.com/ashrafulalamashik](https://github.com/ashrafulalamashik/)\n- 📍 **Location:** Bogura, Bangladesh\n\nFeel free to call or send a message on WhatsApp for instant discussions!`;
   }
 
   if (q.includes('skill') || q.includes('stack') || q.includes('tech') || q.includes('technology') || q.includes('দক্ষতা') || q.includes('টেকনোলজি') || q.includes('কি কি পারেন') || q.includes('কি পারেন')) {

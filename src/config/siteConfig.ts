@@ -10,6 +10,7 @@ export const siteConfig = {
     "tagline": "Full-Stack Engineer building AI-powered systems & scalable web platforms",
     "location": "Birgram, Kharna, Shajahanpur, Bogura-5800, Bangladesh",
     "phone": "+8801737940250",
+    "secondaryPhone": "+880 1724-536134",
     "email": "aa.ashik777@gmail.com",
     "siteUrl": "https://ashrafulalamashik.github.io",
     "whatsapp": "https://wa.me/8801737940250",
