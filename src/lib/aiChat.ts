@@ -10,10 +10,10 @@ Your role is to represent Ashik professionally, answer visitor queries about his
 About Ashraful Alam Ashik:
 - Name: Ashraful Alam Ashik (Short: Ashik)
 - Role: Full-Stack Engineer building AI-powered systems & Operations Manager
-- Experience: 5+ Years of experience in full-stack web architecture, digital operations, SEO, and software automation
+- Experience: 3+ Years full-time corporate/agency engineering & operations experience (2023–Present), preceded by 2+ years of freelance & technical operations work (2020–2022) — 5+ years total in tech
 - Location: Bogura, Bangladesh
 - Email: aa.ashik777@gmail.com
-- WhatsApp: +8801737940250 (Link: http://wa.me/+8801737940250)
+- WhatsApp: +8801737940250 (Link: https://wa.me/8801737940250)
 - LinkedIn: https://www.linkedin.com/in/ashraful-alam-ashik/
 - GitHub: https://github.com/ashrafulalamashik/
 - Current Position: Operation Manager & Lead Developer at Future Minds Academy (fuminds.com)
@@ -80,9 +80,9 @@ function getLocalKnowledgeReply(userMessage: string): string {
 
   if (q.includes('who') || q.includes('about') || q.includes('ashik') || q.includes('ashraful') || q.includes('কে') || q.includes('সম্পর্কে') || q.includes('পরিচয়')) {
     if (isBengali) {
-      return `**আশরাফুল আলম আশিক** একজন ফুল-স্ট্যাক ওয়েব ডেভেলপার, AI ট্রেইনার/প্রম্পট ইঞ্জিনিয়ার এবং ডিজিটাল অপারেশন্স ম্যানেজার (৫+ বছরের অভিজ্ঞতা)।\n\nবর্তমানে তিনি **Future Minds Academy**-তে অপারেশন্স ম্যানেজার ও লিড ডেভেলপার হিসেবে দায়িত্ব পালন করছেন। তিনি সিকিউরিটি-ফার্স্ট আর্কিটেকচারে মাল্টি-ভেন্ডর মার্কেটপ্লেস, সিভিক-টেক পোর্টাল, এআই ইভ্যালুয়েশন এবং ক্রোম এক্সটেনশন তৈরিতে বিশেষজ্ঞ।`;
+      return `**আশরাফুল আলম আশিক** একজন ফুল-স্ট্যাক ওয়েব ডেভেলপার, AI ট্রেইনার/প্রম্পট ইঞ্জিনিয়ার এবং ডিজিটাল অপারেশন্স ম্যানেজার (**৩+ বছরের ফুল-টাইম এজেন্সি ও ডেভেলপমেন্ট অভিজ্ঞতা [২০২৩–বর্তমান]** এবং এর আগে **২+ বছরের ফ্রিল্যান্সিং ও টেকনিক্যাল অপারেশনসহ [২০২০–২০২২] মোট ৫+ বছরের অভিজ্ঞতা**)।\n\nবর্তমানে তিনি **Future Minds Academy**-তে অপারেশন্স ম্যানেজার ও লিড ডেভেলপার হিসেবে দায়িত্ব পালন করছেন। তিনি সিকিউরিটি-ফার্স্ট আর্কিটেকচারে মাল্টি-ভেন্ডর মার্কেটপ্লেস, সিভিক-টেক পোর্টাল, এআই ইভ্যালুয়েশন এবং ক্রোম এক্সটেনশন তৈরিতে বিশেষজ্ঞ।`;
     }
-    return `**Ashraful Alam Ashik** is a Full-Stack Web Developer, AI Prompt Specialist & Digital Operations Manager based in Bogura, Bangladesh with **5+ years** of hands-on experience.\n\nHe specializes in building high-performance web platforms (Laravel, Next.js, React), AI model training & prompt evaluation, custom ERPs, and Chrome Extensions. He currently serves as Operation Manager & Lead Developer at **Future Minds Academy** (fuminds.com).`;
+    return `**Ashraful Alam Ashik** is a Full-Stack Web Developer, AI Prompt Specialist & Digital Operations Manager based in Bogura, Bangladesh with **3+ years of full-time agency & engineering experience (2023–Present)** preceded by **2+ years of freelance & technical operations work (2020–2022)** — **5+ years total in tech**.\n\nHe specializes in building high-performance web platforms (Laravel, Next.js, React), AI model training & prompt evaluation, custom ERPs, and Chrome Extensions. He currently serves as Operation Manager & Lead Developer at **Future Minds Academy** (fuminds.com).`;
   }
 
   if (q.includes('service') || q.includes('offer') || q.includes('price') || q.includes('cost') || q.includes('সার্ভিস') || q.includes('সেবা') || q.includes('খরচ') || q.includes('রেট')) {

@@ -887,7 +887,7 @@ function Home() {
               Professional Experience
             </h2>
             <p className="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto">
-              Full-Stack Web Developer & Digital Operations Manager with 5+ years of experience building secure web platforms, civic-tech portals, e-commerce systems, and Chrome Extensions for real clients.
+              Full-Stack Web Developer & Digital Operations Manager with 3+ years of full-time corporate/agency experience (2023–Present) and 2+ years of prior freelance & technical operations work (2020–2022) — 5+ years total building secure web platforms, civic-tech portals, e-commerce systems, and Chrome Extensions.
             </p>
           </div>
 

@@ -14,7 +14,7 @@ export const siteConfig = {
     "siteUrl": "https://ashrafulalamashik.github.io",
     "whatsapp": "https://wa.me/8801737940250",
     "linkedin": "https://www.linkedin.com/in/ashraful-alam-ashik/",
-    "experience": "5+",
+    "experience": "3+ Yrs Full-Time (5+ Total)",
     "cvPath": "Professional CV - Ashraful Alam Ashik.pdf",
     "profileImgPath": "profile.png",
     "socials": [
@@ -71,8 +71,8 @@ export const siteConfig = {
         "label": "Happy Clients"
       },
       {
-        "value": "5+",
-        "label": "Years Experience"
+        "value": "3+ Yrs",
+        "label": "Full-Time (5+ Total)"
       },
       {
         "value": "100%",
@@ -87,7 +87,7 @@ export const siteConfig = {
   },
   "about": {
     "paragraphs": [
-      "I'm Ashraful Alam Ashik — a Full-Stack Engineer building AI-powered systems, high-performance web platforms, and digital operations solutions from Bogura, Bangladesh. Over the past 5+ years, I've gone from managing SEO for 200+ client accounts to independently architecting full-stack platforms — multi-vendor marketplaces, civic-tech portals, AI voice booking systems, custom ERPs, and browser extensions — for clients in e-commerce, healthcare, agriculture, and government sectors.",
+      "I'm Ashraful Alam Ashik — a Full-Stack Engineer building AI-powered systems, high-performance web platforms, and digital operations solutions from Bogura, Bangladesh. With 3+ years of full-time agency and engineering leadership (2023–Present) preceded by 2+ years of earlier freelance projects and technical operations work (2020–2022), I've grown from managing SEO for 200+ client accounts to independently architecting full-stack platforms — multi-vendor marketplaces, civic-tech portals, AI voice booking systems, custom ERPs, and browser extensions — for clients in e-commerce, healthcare, agriculture, and government sectors.",
       "I currently serve as Operation Manager at Future Minds Academy (fuminds.com), where I oversee digital operations, process automation, SEO strategy, and website funnels — while simultaneously leading the technical development of complex web platforms and tools. My development approach is Security-First and OWASP-compliant, covering areas like HMAC-signed authentication, broken access control fixes, Redis-backed rate limiting, and secure multi-tenant architecture.",
       "Whether it's a government-facing civic portal, a multi-vendor e-commerce marketplace, a Bengali AI voice assistant, or prompt engineering and model evaluation for global AI platforms — I build and fine-tune solutions that are fast, secure, and accurate."
     ],
@@ -109,8 +109,8 @@ export const siteConfig = {
         "label": "OWASP Compliant"
       },
       {
-        "value": "5+ Years",
-        "label": "Dev Experience"
+        "value": "3+ Yrs Pro",
+        "label": "5+ Total Tech Exp"
       },
       {
         "value": "10+",
@@ -2419,7 +2419,7 @@ export const siteConfig = {
   ],
   "siteIdentity": {
     "title": "Ashraful Alam Ashik — Full-Stack Engineer Building AI-Powered Systems | Bangladesh",
-    "description": "Hire Ashraful Alam Ashik — Full-Stack Engineer building AI-powered systems & scalable web applications with 5+ years experience in Laravel, Next.js, and React. View case studies →",
+    "description": "Hire Ashraful Alam Ashik — Full-Stack Engineer & Ops Manager (3+ yrs full-time, 5+ total) building AI systems, Laravel & Next.js apps →",
     "faviconPath": "profile.png",
     "logoType": "image",
     "logoImgPath": "profile.png"
