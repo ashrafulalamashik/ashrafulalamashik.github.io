@@ -587,12 +587,12 @@ export default function CaseStudyDetail() {
               View & Download CV
             </Link>
             <a 
-              href="https://wa.me/8801737940250"
+              href={`https://wa.me/8801737940250?text=${encodeURIComponent(`Hello Ashik, I just reviewed your case study "${data.title}" and would like to discuss a similar project.`)}`}
               target="_blank"
               rel="noopener noreferrer" 
               className="px-6 py-3 bg-[#22C55E] hover:bg-[#16A34A] text-white rounded-full font-medium text-sm transition-all"
             >
-              Contact me on WhatsApp
+              Discuss Similar Project on WhatsApp
             </a>
           </div>
         </section>

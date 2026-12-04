@@ -363,7 +363,7 @@ export default function SEOProposal() {
               {meta.ctaSubtitle}
             </p>
             <a
-              href={personal.whatsapp}
+              href={`${personal.whatsapp}?text=${encodeURIComponent(`Hello Ashik, I reviewed your ${proposal.title || meta.badge || 'Service Proposal'} and want to get started.`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-gradient-to-r from-[#22C55E] to-[#16A34A] text-white px-8 py-4 rounded-full font-medium hover:shadow-lg hover:shadow-[#22C55E]/30 transition-all"
@@ -394,7 +394,7 @@ export default function SEOProposal() {
             </p>
             <div className="flex gap-3">
               <a
-                href={personal.whatsapp}
+                href={`${personal.whatsapp}?text=${encodeURIComponent(`Hello Ashik, I would like to book a plan from ${proposal.title || meta.badge || 'your services'}.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 bg-[#22C55E] text-white py-3 rounded-full font-medium text-center hover:bg-[#16A34A] transition-colors"

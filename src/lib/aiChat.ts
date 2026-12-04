@@ -1,111 +1,343 @@
+import siteConfig from '../config/siteConfig';
+import { blogConfig } from '../config/blogConfig';
+
+export interface QuickLink {
+  label: string;
+  to: string;
+}
+
 export interface ChatMessage {
   role: 'user' | 'model';
   content: string;
+  shouldEscalate?: boolean;
+  escalationQuery?: string;
+  quickLinks?: QuickLink[];
 }
 
-const SYSTEM_INSTRUCTION = `
-You are the official AI Assistant for Ashraful Alam Ashik's Portfolio Website.
-Your role is to represent Ashik professionally, answer visitor queries about his skills, experience, projects, services, and guide potential clients or employers to contact or hire him.
+export interface ChatReply {
+  content: string;
+  shouldEscalate?: boolean;
+  escalationQuery?: string;
+  quickLinks?: QuickLink[];
+}
 
-About Ashraful Alam Ashik:
-- Name: Ashraful Alam Ashik (Short: Ashik)
-- Role: Full-Stack Engineer building AI-powered systems & Operations Manager
-- Experience: 3+ Years full-time corporate/agency engineering & operations experience (2023–Present), preceded by 2+ years of freelance & technical operations work (2020–2022) — 5+ years total in tech
-- Location: Bogura, Bangladesh
-- Email: aa.ashik777@gmail.com
-- WhatsApp: +8801737940250 (Link: https://wa.me/8801737940250)
-- Phone (Direct / Alt): +880 1724-536134
-- LinkedIn: https://www.linkedin.com/in/ashraful-alam-ashik/
-- GitHub: https://github.com/ashrafulalamashik/
-- Current Position: Operation Manager & Lead Developer at Future Minds Academy (fuminds.com)
+const ESCALATE_MARKER = '[[WHATSAPP_ESCALATE]]';
+const PRIMARY_WA_NUMBER = '8801737940250';
+const SECONDARY_PHONE = (siteConfig.personal as { secondaryPhone?: string }).secondaryPhone || '+880 1724-536134';
 
-Core Technical Expertise:
-- AI & Prompt Engineering: LLM Data Training, RLHF, Multi-turn Prompt Engineering, Bengali & English NLP & Voice Dataset Curation, Model Evaluation & Factuality Benchmarking
-- Backend: Laravel (PHP), Node.js, RESTful APIs, Secure Auth & RBAC (Sanctum/JWT), Session security, OWASP Compliance
-- Frontend: Next.js, React, TypeScript, Tailwind CSS, Bootstrap, Responsive Mobile-First Design
-- Databases: PostgreSQL, MySQL, Redis (caching, rate limiting, locking), Firebase Firestore
-- Browser Extensions: Chrome Extensions (Manifest V3), Canvas API, Offscreen API, Screen Capturing, QR Scanning
-- Automation & AI: n8n Workflow Automation, VAPI.ai Voice Agent integration, Webhook integrations
-- SEO & Analytics: Technical SEO Audits, Schema Markup, Google Search Console, Ahrefs, SEMrush, Screaming Frog
+/** Build a pre-filled WhatsApp forwarding URL carrying the visitor's unanswered question and context. */
+export function buildWhatsAppForwardUrl(
+  visitorQuestion: string,
+  recentContext?: string,
+  visitorName?: string,
+  pagePath?: string
+): string {
+  const cleanName = visitorName?.trim();
+  const cleanQuestion = visitorQuestion.trim() || 'I have a custom project inquiry from your portfolio.';
+  const lines = [
+    `Hello Ashik, I asked your Portfolio AI Assistant a question and would like your direct response:`,
+    '',
+    ...(cleanName ? [`*From:* ${cleanName}`] : []),
+    `*Question:* ${cleanQuestion}`,
+    ...(recentContext ? [`*Context:* ${recentContext.slice(0, 220)}`] : []),
+    ...(pagePath
+      ? [
+          `*Page Viewed:* ${
+            typeof window !== 'undefined' && window.location?.href
+              ? window.location.href
+              : `https://ashrafulalamashik.github.io/#${pagePath}`
+          }`,
+        ]
+      : []),
+  ];
+  return `https://wa.me/${PRIMARY_WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
 
-Top Featured Projects & Case Studies:
-1. Future Shop: Multi-Vendor E-Commerce Marketplace (Laravel 12, Next.js 16, Redis, PostgreSQL, Pessimistic stock locking, Zero-trust auth).
-2. জনসংযোগ ২৪/৭ (Jonoshongog 24/7): MP Civic Engagement Portal — live civic platform connecting elected Member of Parliament with thousands of citizens.
-3. MP-Tracker: 600,000+ voter-record & development scheme allocation management platform with DO letter tracking and audit reports.
-4. Citizen Development Society (CDS) Organizational Portfolio: Bilingual (Bangla/English) non-profit portal with notice board, projects, and secure CMS.
-5. CDS Membership Form & Management System: Serverless client-side PDF rendering (jsPDF), Firestore concurrency transactions, duplicate submission prevention.
-6. কীটনাশক দোকান ERP (Pesticide Retail ERP): Comprehensive inventory, sales POS, purchase ledgers, and accounts management.
-7. Chrome Extensions: Website Full Page Capturer, QR Screen Scanner, Design Inspector, Image Format Converter (Manifest V3).
+/** Compile live, up-to-date portfolio context directly from siteConfig & blogConfig. */
+function buildDynamicSystemPrompt(currentPath?: string): string {
+  const { personal, experience, projects, caseStudies, services, proposals, skillCategories, certifications } = siteConfig;
 
-Rules & Tone:
-1. Always be polite, helpful, confident, and professional.
-2. Reply in the exact same language the user writes in (Bengali or English).
-3. If asked about pricing or hiring, provide an overview of services and encourage contacting directly via WhatsApp (+8801737940250) or email.
-4. Keep replies clear, well-structured with bullet points and bold text where appropriate.
-5. Only provide accurate information based on Ashik's actual skills and portfolio.
+  const allExperience = [experience?.current, ...(experience?.previous || [])].filter(Boolean);
+  const jobsSummary = allExperience
+    .map((j) => `- ${j.title} at ${j.company} (${j.period})`)
+    .join('\n');
+
+  const projectsSummary = (projects || [])
+    .slice(0, 10)
+    .map((p) => `- ${p.title}: ${p.description} [Tags: ${(p.tags || []).join(', ')}]${p.caseStudySlug ? ` (/case-study/${p.caseStudySlug})` : ''}`)
+    .join('\n');
+
+  const caseStudiesSummary = (caseStudies || [])
+    .map((cs) => `- ${cs.title} (${cs.category || 'Engineering'}) [slug: /case-study/${cs.slug}]: ${cs.summary || cs.problem || ''}`)
+    .join('\n');
+
+  const servicesAndPricing = (services || [])
+    .map((s) => {
+      const matchedProp = (proposals || []).find((pr) => pr.id === s.proposalId);
+      const tiers = matchedProp
+        ? matchedProp.plans.map((pl) => `${pl.name}: ${pl.price}/${pl.period}`).join(' | ')
+        : 'Custom quote';
+      return `- ${s.title}: ${s.description} [Plans: ${tiers}]`;
+    })
+    .join('\n');
+
+  const skillsSummary = (skillCategories || [])
+    .map((cat) => `- ${cat.title}: ${(cat.items || []).slice(0, 8).join(', ')}`)
+    .join('\n');
+
+  const certsSummary = (certifications || [])
+    .slice(0, 6)
+    .map((c) => `- ${c.title} (${c.issuer}, ${c.year})`)
+    .join('\n');
+
+  const blogsSummary = blogConfig
+    .filter((b) => b.published)
+    .slice(0, 5)
+    .map((b) => `- "${b.title}" (/blog/${b.slug})`)
+    .join('\n');
+
+  return `
+You are the official AI Portfolio Assistant for ${personal.name} (${personal.shortName}).
+Your goal is to accurately represent Ashik, help visitors explore his work/skills/pricing, and smoothly escalate unanswered, custom-quote, or direct inquiries to Ashik's WhatsApp.
+
+Profile Summary:
+- Full Name: ${personal.name}
+- Role: ${personal.role}
+- Experience: 3+ years full-time agency & engineering experience (2023–Present) preceded by 2+ years freelance & technical operations work (2020–2022) — 5+ years total in tech.
+- Location: ${personal.location}
+- WhatsApp (Primary): ${personal.phone} (${personal.whatsapp})
+- Phone (Direct / Secondary): ${SECONDARY_PHONE}
+- Email: ${personal.email}
+- LinkedIn: ${personal.linkedin}
+- Availability: Available for full-time remote engineering roles, AI training/evaluation contracts, and custom web/automation projects (< 24 hr response, GMT+6).
+${currentPath ? `- Visitor is currently viewing route: ${currentPath}` : ''}
+
+Work History:
+${jobsSummary}
+
+Services & Starting Packages:
+${servicesAndPricing}
+
+Case Studies:
+${caseStudiesSummary}
+
+Projects:
+${projectsSummary}
+
+Core Skills:
+${skillsSummary}
+
+Certifications:
+${certsSummary}
+
+Recent Blog Articles:
+${blogsSummary}
+
+Strict Behavior & Escalation Rules:
+1. Reply in the EXACT language the visitor uses (natural Bengali or concise professional English).
+2. Format cleanly with Markdown bullets and bold key terms. Do not invent fake facts, prices, client names, or guarantees outside the data above.
+3. CRITICAL ESCALATION RULE: If the visitor asks something NOT covered above, asks for an exact custom quote/deadline/availability date, wants to schedule a call/interview, asks private client details, or explicitly wants to contact/message Ashik directly, briefly explain what you can and append the exact token ${ESCALATE_MARKER} at the VERY END of your response. That token triggers an interactive button allowing the visitor to forward their exact question to Ashik on WhatsApp with one click.
 `;
+}
 
-// Intelligent client-side fallback engine for instant, accurate replies even without an external API key
-function getLocalKnowledgeReply(userMessage: string): string {
+/** Smart hybrid client-side knowledge engine & fallback when Gemini API is unavailable. */
+export function getLocalKnowledgeReply(userMessage: string): ChatReply {
   const q = userMessage.toLowerCase().trim();
-
   const isBengali = /[\u0980-\u09FF]/.test(userMessage);
 
-  if (q.includes('ai') || q.includes('prompt') || q.includes('trainer') || q.includes('training') || q.includes('outlier') || q.includes('micro1') || q.includes('llm') || q.includes('rlhf') || q.includes('nlp')) {
-    if (isBengali) {
-      return `আশরাফুল আলম আশিক **AI Model Training & Prompt Evaluation**-এ অত্যন্ত দক্ষ:\n\n- 🤖 **LLM Training & RLHF:** Reinforcement Learning from Human Feedback (RLHF) ও ফ্যাকচুয়ালিটি ভেরিফিকেশন।\n- ✍️ **Prompt Engineering:** জটিল ও মাল্টি-টার্ন প্রম্পট অপটিমাইজেশন।\n- 🗣️ **Bengali NLP & Voice:** বাংলা ও ইংরেজি ভয়েস ডেটাসেট তৈরি ও কিউরেশন (যেমন: VAPI.ai ইন্টিগ্রেশন)।\n- 🌐 **Global AI Platforms:** Outlier AI, Micro1 সহ আন্তর্জাতিক এআই ল্যাব এবং এন্টারপ্রাইজের ডেটাসেট ইভ্যালুয়েশনে পারদর্শী।\n\nবিস্তারিত জানতে বা হায়ার করতে [WhatsApp-এ যোগাযোগ করুন](http://wa.me/+8801737940250)!`;
-    }
-    return `Ashraful Alam Ashik specializes in **AI Model Training, Prompt Engineering & LLM Evaluation**:\n\n- 🤖 **LLM Evaluation & RLHF:** Reinforcement Learning from Human Feedback, fact-checking, and benchmark evaluation.\n- ✍️ **Prompt Engineering:** Complex multi-turn prompt design and edge-case testing.\n- 🗣️ **Bengali NLP & Voice Curation:** Curating bilingual Bengali/English voice and text datasets (e.g. VAPI.ai voice agent integration).\n- 🌐 **AI Platforms Standard:** Experienced with global AI trainer/evaluator workflows (Outlier AI, Micro1 standards).\n\nFeel free to [reach out on WhatsApp](http://wa.me/+8801737940250) for collaboration or hiring!`;
+  // 1. Direct escalation / human handoff request
+  if (
+    /talk to ashik|speak to ashik|human|forward|direct message|call him|সরাসরি কথা|ম্যাসেজ|মেসেজ|কল|হোয়াটসঅ্যাপে পাঠাও/.test(q)
+  ) {
+    return {
+      content: isBengali
+        ? `অবশ্যই! নিচের কার্ড থেকে মাত্র **১ ক্লিকেই** আপনার প্রশ্নটি সরাসরি আশিকের WhatsApp-এ পাঠাতে পারবেন, অথবা **${SECONDARY_PHONE}** নম্বরে সরাসরি কল করতে পারেন।`
+        : `Of course! You can forward your message directly to **Ashik's WhatsApp** in one click below, or call him directly at **${SECONDARY_PHONE}**.`,
+      shouldEscalate: true,
+      escalationQuery: userMessage,
+      quickLinks: [{ label: 'View Contact & Map', to: '/#contact' }],
+    };
   }
 
-  if (q.includes('contact') || q.includes('hire') || q.includes('email') || q.includes('phone') || q.includes('whatsapp') || q.includes('যোগাযোগ') || q.includes('হায়ার') || q.includes('হায়ার') || q.includes('নাম্বার') || q.includes('ঠিকানা')) {
-    if (isBengali) {
-      return `আশিকের সাথে সরাসরি যোগাযোগ করার মাধ্যমসমূহ:\n\n- 📱 **WhatsApp:** [+8801737940250](https://wa.me/8801737940250)\n- 📞 **ফোন (বিকল্প):** [+880 1724-536134](tel:+8801724536134)\n- ✉️ **ইমেইল:** [aa.ashik777@gmail.com](mailto:aa.ashik777@gmail.com)\n- 💼 **LinkedIn:** [linkedin.com/in/ashraful-alam-ashik](https://www.linkedin.com/in/ashraful-alam-ashik/)\n- 🐙 **GitHub:** [github.com/ashrafulalamashik](https://github.com/ashrafulalamashik/)\n- 📍 **ঠিকানা:** বগুড়া, বাংলাদেশ\n\nযেকোনো প্রজেক্ট আলোচনা বা ফুল-টাইম/রিমোট কাজের জন্য হোয়াটসঅ্যাপ বা ফোনে সরাসরি যোগাযোগ করতে পারেন!`;
-    }
-    return `You can easily reach **Ashraful Alam Ashik** through the following channels:\n\n- 📱 **WhatsApp:** [+8801737940250](https://wa.me/8801737940250)\n- 📞 **Phone (Direct):** [+880 1724-536134](tel:+8801724536134)\n- ✉️ **Email:** [aa.ashik777@gmail.com](mailto:aa.ashik777@gmail.com)\n- 💼 **LinkedIn:** [linkedin.com/in/ashraful-alam-ashik](https://www.linkedin.com/in/ashraful-alam-ashik/)\n- 🐙 **GitHub:** [github.com/ashrafulalamashik](https://github.com/ashrafulalamashik/)\n- 📍 **Location:** Bogura, Bangladesh\n\nFeel free to call or send a message on WhatsApp for instant discussions!`;
+  // 2. Match a specific Case Study or Project by title/slug/keywords
+  const matchedStudy = siteConfig.caseStudies.find((cs) => {
+    const titleWords = cs.title.toLowerCase().split(/\s+/).filter((w: string) => w.length > 3);
+    const slugTokens = cs.slug.toLowerCase().split('-').filter((w: string) => w.length > 3);
+    const tokens = [...new Set([...titleWords, ...slugTokens])];
+    return tokens.some((tok) => q.includes(tok));
+  });
+
+  if (matchedStudy) {
+    const resultsText = (matchedStudy.results || []).slice(0, 3).join(' · ');
+    const overviewParagraphs = Array.isArray(matchedStudy.overview) ? matchedStudy.overview[0] : '';
+    const solutionHighlight = overviewParagraphs || matchedStudy.summary || matchedStudy.solution || matchedStudy.problem;
+
+    return {
+      content: isBengali
+        ? `### 📁 ${matchedStudy.title}\n\n${solutionHighlight}\n\n${resultsText ? `**মূল ফলাফল:** ${resultsText}\n\n` : ''}আপনি নিচের বাটনে ক্লিক করে পুরো টেকনিক্যাল কেস স্টাডি দেখতে পারেন অথবা এমন সিস্টেম তৈরি করতে চাইলে আশিকের সাথে সরাসরি কথা বলতে পারেন।`
+        : `### 📁 ${matchedStudy.title}\n\n${solutionHighlight}\n\n${resultsText ? `**Key Outcomes:** ${resultsText}\n\n` : ''}Explore the full architectural breakdown below, or message Ashik if you'd like something similar built.`,
+      quickLinks: [
+        { label: `Read ${matchedStudy.title}`, to: `/case-study/${matchedStudy.slug}` },
+        { label: 'View All Projects', to: '/projects' },
+      ],
+    };
   }
 
-  if (q.includes('skill') || q.includes('stack') || q.includes('tech') || q.includes('technology') || q.includes('দক্ষতা') || q.includes('টেকনোলজি') || q.includes('কি কি পারেন') || q.includes('কি পারেন')) {
-    if (isBengali) {
-      return `আশরাফুল আলম আশিকের প্রধান টেকনিক্যাল দক্ষতাসমূহ:\n\n- 🤖 **AI & Prompt Eng:** LLM Training & RLHF, Prompt Engineering, Bengali NLP\n- 💻 **Full-Stack Web:** Laravel (PHP), Next.js, React, TypeScript, Tailwind CSS\n- 🗄️ **Databases & Cache:** PostgreSQL, MySQL, Redis, Firebase Firestore\n- 🧩 **Chrome Extensions:** Manifest V3, Canvas API, Offscreen Capture\n- ⚙️ **Automation & AI:** n8n Workflow Automation, VAPI.ai Voice Agent integration\n- 🔒 **Security:** OWASP Best Practices, RBAC, HMAC-SHA256, Session Security\n- 📈 **SEO & Growth:** Technical SEO Audits, Schema Markup, Speed Optimization`;
-    }
-    return `Here are **Ashik's** primary core technical skills:\n\n- 🤖 **AI & Prompt Eng:** LLM Evaluation, RLHF, Prompt Engineering, Bengali NLP\n- 💻 **Full-Stack Web:** Laravel (PHP), Next.js, React, TypeScript, Tailwind CSS\n- 🗄️ **Databases & Cache:** PostgreSQL, MySQL, Redis, Firebase Firestore\n- 🧩 **Chrome Extensions:** Manifest V3, Offscreen APIs, Canvas API, Automation\n- ⚙️ **Automation & AI:** n8n Workflow Automation, VAPI.ai Voice Integration\n- 🔒 **Security:** OWASP Top 10 hardening, Role-based Access Control (RBAC), Session Security\n- 📈 **SEO:** Technical SEO Audits, Schema Markup, Performance Tuning`;
+  // 3. Pricing, cost, budget, quote, proposals
+  if (
+    /\b(price|pricing|cost|budget|quote|rate|package|plan|how much|charge)\b|খরচ|কত টাকা|প্রাইস|প্যাকেজ|বাজেট|রেট/.test(q)
+  ) {
+    const planSummary = siteConfig.proposals
+      .slice(0, 4)
+      .map((pr) => {
+        const starter = pr.plans?.[0];
+        const growth = pr.plans?.[1];
+        return `- **${pr.serviceTitle}:** ${starter ? `${starter.price}` : 'Custom'}${growth ? ` – ${growth.price}` : ''}`;
+      })
+      .join('\n');
+
+    return {
+      content: isBengali
+        ? `আশিকের সার্ভিসগুলোর স্ট্যান্ডার্ড প্যাকেজ মূল্য:\n\n${planSummary}\n\n💡 আপনার প্রজেক্টের ফিচার অনুযায়ী সঠিক বাজেট জানতে পোর্টফোলিওর **Project Scope Estimator** ব্যবহার করতে পারেন অথবা নিচের বাটনে ক্লিক করে আপনার প্রজেক্টের চাহিদা সরাসরি আশিকের WhatsApp-এ ফরওয়ার্ড করতে পারেন।`
+        : `Here are **Ashik's** transparent starting packages:\n\n${planSummary}\n\n💡 For an instant tailored range, try the **Project Scope Estimator** on the homepage—or forward your exact requirements directly to Ashik on WhatsApp below.`,
+      shouldEscalate: true,
+      escalationQuery: userMessage,
+      quickLinks: [
+        { label: 'Web Dev Pricing', to: '/proposal/web-dev-proposal' },
+        { label: 'AI Training Pricing', to: '/proposal/ai-training-proposal' },
+        { label: 'SEO Pricing', to: '/proposal/seo-proposal' },
+      ],
+    };
   }
 
-  if (q.includes('project') || q.includes('case study') || q.includes('work') || q.includes('portfolio') || q.includes('প্রজেক্ট') || q.includes('কাজ') || q.includes('কেস স্টাডি')) {
-    if (isBengali) {
-      return `আশিকের উল্লেখযোগ্য কয়েকটি বাস্তব প্রজেক্ট:\n\n1. 🛒 **Future Shop:** জিরো-ট্রাস্ট মাল্টি-ভেন্ডর ই-কমার্স মার্কেটপ্লেস (Laravel 12, Next.js 16, Redis, PostgreSQL)।\n2. 🏛️ **জনসংযোগ ২৪/৭:** সংসদ সদস্যের জন্য তৈরি দ্বৈতভাষিক সিভিক এনগেজমেন্ট পোর্টাল।\n3. 📊 **MP-Tracker:** ৬ লাখ+ ভোটার ডাটা ও সরকারি বরাদ্দ ট্র্যাকিং ম্যানেজমেন্ট সিস্টেম।\n4. 🌐 **CDS Portfolio & Membership Portal:** এনজিও/সংগঠনের পোর্টফোলিও ও অটোমেটেড ক্লায়েন্ট-সাইড PDF জেনারেশন সিস্টেম।\n5. 🌾 **কীটনাশক দোকান ERP:** ইনভেন্টরি, পারচেজ ও কাস্টমার লেজার সফটওয়্যার।\n6. 🧩 **Chrome Extensions (4টি):** Full-Page Screenshot Capturer, QR Scanner, Design Inspector, Image Converter।`;
-    }
-    return `Here are some of **Ashik's** standout real-world projects:\n\n1. 🛒 **Future Shop:** Zero-trust Multi-Vendor Marketplace (Laravel 12, Next.js 16, Redis, PostgreSQL).\n2. 🏛️ **Jonoshongog 24/7 (জনসংযোগ ২৪/৭):** Live Civic Tech Portal for a Member of Parliament.\n3. 📊 **MP-Tracker:** 600,000+ voter constituency fund & allocation tracking platform.\n4. 🌐 **Citizen Development Society (CDS) Portal:** Bilingual NGO portfolio with dynamic CMS.\n5. 🌾 **Pesticide Retail ERP:** Inventory, purchase ledgers, and billing system.\n6. 🧩 **4 Chrome Extensions:** Full-page screen capturer, QR screen scanner, CSS inspector, image converter.`;
+  // 4. AI, RLHF, Prompt Engineering, Voice Agents
+  if (
+    /\b(ai|prompt|trainer|training|outlier|micro1|llm|rlhf|nlp|vapi|voice|chatbot|automation|n8n)\b|এআই|ভয়েস|অটোমেশন/.test(q)
+  ) {
+    return {
+      content: isBengali
+        ? `আশরাফুল আলম আশিক **AI Model Training, Prompt Evaluation ও Voice AI Automation**-এ বিশেষজ্ঞ:\n\n- 🤖 **LLM Training & RLHF:** ফ্যাকচুয়ালিটি ভেরিফিকেশন, মাল্টি-টার্ন প্রম্পট ও রিজনিং ইভ্যালুয়েশন।\n- 🗣️ **Bengali Voice Agents:** **VAPI.ai + Groq + n8n** ব্যবহার করে বাংলায় কথা বলা অটোমেটেড অ্যাপয়েন্টমেন্ট বুকিং এজেন্ট।\n- 🌐 **Global AI Standards:** Outlier AI, Micro1-সহ আন্তর্জাতিক এআই ডেটাসেট স্ট্যান্ডার্ডে অভিজ্ঞ।`
+        : `Ashraful Alam Ashik specializes in **AI Model Training, Prompt Engineering & Voice Automation**:\n\n- 🤖 **LLM Evaluation & RLHF:** Multi-turn prompt design, factuality auditing, and reasoning benchmarks.\n- 🗣️ **Bengali AI Voice Agents:** Built zero-operator Bengali appointment voice pipelines using **VAPI.ai + Groq + n8n**.\n- 🌐 **Global AI Platforms:** Experienced with Outlier AI & Micro1 evaluation rubrics and bilingual EN/BN datasets.`,
+      quickLinks: [
+        { label: 'AI Training Packages', to: '/proposal/ai-training-proposal' },
+        { label: 'Voice AI Blog Post', to: '/blog/bengali-ai-voice-agents-with-vapi-groq-n8n' },
+      ],
+    };
   }
 
-  if (q.includes('who') || q.includes('about') || q.includes('ashik') || q.includes('ashraful') || q.includes('কে') || q.includes('সম্পর্কে') || q.includes('পরিচয়')) {
-    if (isBengali) {
-      return `**আশরাফুল আলম আশিক** একজন ফুল-স্ট্যাক ওয়েব ডেভেলপার, AI ট্রেইনার/প্রম্পট ইঞ্জিনিয়ার এবং ডিজিটাল অপারেশন্স ম্যানেজার (**৩+ বছরের ফুল-টাইম এজেন্সি ও ডেভেলপমেন্ট অভিজ্ঞতা [২০২৩–বর্তমান]** এবং এর আগে **২+ বছরের ফ্রিল্যান্সিং ও টেকনিক্যাল অপারেশনসহ [২০২০–২০২২] মোট ৫+ বছরের অভিজ্ঞতা**)।\n\nবর্তমানে তিনি **Future Minds Academy**-তে অপারেশন্স ম্যানেজার ও লিড ডেভেলপার হিসেবে দায়িত্ব পালন করছেন। তিনি সিকিউরিটি-ফার্স্ট আর্কিটেকচারে মাল্টি-ভেন্ডর মার্কেটপ্লেস, সিভিক-টেক পোর্টাল, এআই ইভ্যালুয়েশন এবং ক্রোম এক্সটেনশন তৈরিতে বিশেষজ্ঞ।`;
-    }
-    return `**Ashraful Alam Ashik** is a Full-Stack Web Developer, AI Prompt Specialist & Digital Operations Manager based in Bogura, Bangladesh with **3+ years of full-time agency & engineering experience (2023–Present)** preceded by **2+ years of freelance & technical operations work (2020–2022)** — **5+ years total in tech**.\n\nHe specializes in building high-performance web platforms (Laravel, Next.js, React), AI model training & prompt evaluation, custom ERPs, and Chrome Extensions. He currently serves as Operation Manager & Lead Developer at **Future Minds Academy** (fuminds.com).`;
+  // 5. Contact / Hire / Phone / Availability
+  if (
+    /\b(contact|hire|email|phone|whatsapp|number|address|location|available|availability|interview|meeting)\b|যোগাযোগ|হায়ার|হায়ার|নাম্বার|নম্বর|ফোন|ঠিকানা|সময়/.test(q)
+  ) {
+    return {
+      content: isBengali
+        ? `আশিকের সাথে সরাসরি যোগাযোগের মাধ্যমসমূহ:\n\n- 📱 **WhatsApp (প্রাইমারি):** [+8801737940250](https://wa.me/8801737940250)\n- 📞 **ফোন (সরাসরি):** [+880 1724-536134](tel:+8801724536134)\n- ✉️ **ইমেইল:** [aa.ashik777@gmail.com](mailto:aa.ashik777@gmail.com)\n- 📍 **ঠিকানা:** বিরগ্রাম, খার্না, শাজাহানপুর, বগুড়া-৫৮০০\n\nনিচের কার্ড থেকে সরাসরি আপনার প্রশ্ন বা প্রজেক্টের তথ্য WhatsApp-এ পাঠাতে পারেন!`
+        : `You can reach **Ashraful Alam Ashik** directly via:\n\n- 📱 **WhatsApp (Primary):** [+8801737940250](https://wa.me/8801737940250)\n- 📞 **Phone (Direct):** [+880 1724-536134](tel:+8801724536134)\n- ✉️ **Email:** [aa.ashik777@gmail.com](mailto:aa.ashik777@gmail.com)\n- 📍 **Location:** Bogura-5800, Bangladesh (GMT+6)\n\nUse the button below to forward your message right to WhatsApp!`,
+      shouldEscalate: true,
+      escalationQuery: userMessage,
+      quickLinks: [
+        { label: 'Open Contact Form', to: '/#contact' },
+        { label: 'View CV / Resume', to: '/cv' },
+      ],
+    };
   }
 
-  if (q.includes('service') || q.includes('offer') || q.includes('price') || q.includes('cost') || q.includes('সার্ভিস') || q.includes('সেবা') || q.includes('খরচ') || q.includes('রেট')) {
-    if (isBengali) {
-      return `আশিক যেসব সেবা প্রদান করেন:\n\n- 🤖 **AI Model Training & Prompt Evaluation** (RLHF, Bengali NLP, Multi-turn prompts)\n- 🚀 **কাস্টম ওয়েব অ্যাপ্লিকেশন ডেভেলপমেন্ট** (Laravel, Next.js, React)\n- 🛒 **মাল্টি-ভেন্ডর ও ই-কমার্স প্ল্যাটফর্ম** তৈরি\n- 🏛️ **সিভিক-টেক ও অর্গানাইজেশনাল পোর্টাল**\n- 🧩 **কাস্টম ক্রোম এক্সটেনশন ডেভেলপমেন্ট** (Manifest V3)\n- ⚙️ **বিজনেস প্রসেস অটোমেশন** (n8n ও AI Voice integration)\n- 🔍 **টেকনিক্যাল এসইও অডিট ও স্পিড অপটিমাইজেশন**\n\nকাস্টম প্রজেক্টের বাজেট ও টাইমলাইনের জন্য সরাসরি [WhatsApp-এ মেসেজ দিন](http://wa.me/+8801737940250)!`;
-    }
-    return `Services offered by **Ashik**:\n\n- 🤖 **AI Model Training & Prompt Evaluation** (RLHF, Bengali NLP datasets, multi-turn testing)\n- 🚀 **Custom Full-Stack Web Applications** (Laravel, Next.js, React, TypeScript)\n- 🛒 **Multi-Vendor & E-Commerce Platforms** with secure payment & order workflows\n- 🏛️ **Civic-Tech, NGO & Enterprise Portals**\n- 🧩 **Chrome Extension Development** (Manifest V3)\n- ⚙️ **Process Automation & AI Integration** (n8n, VAPI.ai)\n- 🔍 **Technical SEO Audits & Speed Optimization**\n\nFor pricing, project quotes, or hiring inquiries, feel free to [connect directly on WhatsApp](http://wa.me/+8801737940250)!`;
+  // 6. Projects Overview / Chrome Extensions
+  if (
+    /\b(project|projects|case study|case studies|work|portfolio|extension|chrome|laravel|next\.?js|react)\b|প্রজেক্ট|কাজ|কেস স্টাডি|এক্সটেনশন/.test(q)
+  ) {
+    return {
+      content: isBengali
+        ? `আশিকের উল্লেখযোগ্য কিছু লাইভ প্রজেক্ট:\n\n1. 🛒 **Future Shop:** জিরো-ট্রাস্ট মাল্টি-ভেন্ডর ই-কমার্স (Laravel 12, Next.js 16, Redis, PostgreSQL)।\n2. 🏛️ **জনসংযোগ ২৪/৭ ও MP-Tracker:** ৬ লাখ+ ভোটার ও উন্নয়ন প্রকল্প ম্যানেজমেন্ট পোর্টাল।\n3. ✈️ **Fly Sky Travels & Bdesh to Bidesh:** হাই-কনভার্টিং ট্রাভেল ও মাইগ্রেশন প্ল্যাটফর্ম।\n4. 🧩 **৪টি Chrome Extension (Manifest V3):** Full-Page Capturer, QR Screen Scanner, Design Inspector, Image Converter।\n\nযেকোনো প্রজেক্ট সম্পর্কে বিস্তারিত জানতে নাম লিখে প্রশ্ন করতে পারেন!`
+        : `Here are some of **Ashik's** standout production projects:\n\n1. 🛒 **Future Shop:** Zero-trust Multi-Vendor E-Commerce (Laravel 12, Next.js 16, Redis, PostgreSQL).\n2. 🏛️ **Jonoshongog 24/7 & MP-Tracker:** 600K+ voter civic-tech & fund tracking portals.\n3. ✈️ **Fly Sky Travels & Bdesh to Bidesh:** Bilingual service & migration platforms.\n4. 🧩 **4 Chrome Extensions (Manifest V3):** Full-Page Capturer, QR Scanner, CSS Design Inspector, Image Converter.\n\nAsk about any project by name for architecture details!`,
+      quickLinks: [
+        { label: 'Browse All Projects', to: '/projects' },
+        { label: 'All Case Studies', to: '/case-studies' },
+      ],
+    };
   }
 
-  if (isBengali) {
-    return `ধন্যবাদ আপনার মেসেজের জন্য! আমি আশরাফুল আলম আশিকের অফিশিয়াল AI অ্যাসিস্ট্যান্ট।\n\nআপনি তাঁর **দক্ষতা (Skills)**, **প্রজেক্টসমূহ (Projects)**, **অভিজ্ঞতা (Experience)** বা **যোগাযোগ (Contact)** সম্পর্কে যেকোনো প্রশ্ন করতে পারেন। আশিকের সাথে সরাসরি কথা বলতে [WhatsApp (+8801737940250)](http://wa.me/+8801737940250) এ নক করতে পারেন।`;
+  // 7. Skills & Tech Stack
+  if (
+    /\b(skill|skills|stack|tech|technology|technologies|database|security|owasp|redis|typescript|seo)\b|দক্ষতা|টেকনোলজি|স্কিল|এসইও/.test(q)
+  ) {
+    return {
+      content: isBengali
+        ? `আশিকের মূল টেকনিক্যাল দক্ষতাসমূহ:\n\n- 🤖 **AI & Prompt Eng:** LLM Evaluation, RLHF, Bengali NLP, VAPI.ai, n8n\n- 💻 **Full-Stack Web:** Laravel 12 (PHP), Next.js 16, React 19, TypeScript, Node.js\n- 🗄️ **Data & Cache:** PostgreSQL, MySQL, SQLite WAL, Redis, Firebase Firestore\n- 🔒 **Security & DevSecOps:** OWASP Top 10, RBAC, HMAC Verification, Rate Limiting\n- 📈 **SEO & Extensions:** Technical SEO Audits, Schema.org, Chrome Extensions (MV3)`
+        : `Here are **Ashik's** core engineering capabilities:\n\n- 🤖 **AI & Automation:** LLM Evaluation, RLHF, Bengali NLP, n8n, VAPI.ai Voice Agents\n- 💻 **Full-Stack Web:** Laravel 12, Next.js 16, React 19, TypeScript, Node.js, Tailwind CSS\n- 🗄️ **Databases & Cache:** PostgreSQL, MySQL, Redis (Locking/Rate-Limiting), Firebase\n- 🔒 **Security:** OWASP hardening, Stateless Auth, HMAC webhooks, RBAC\n- 📈 **Growth & Tools:** Technical SEO, Core Web Vitals, Chrome Extensions (MV3)`,
+      quickLinks: [
+        { label: 'View Interactive CV', to: '/cv' },
+        { label: 'Security Proposal', to: '/proposal/security-proposal' },
+      ],
+    };
   }
 
-  return `Thanks for reaching out! I'm **Ashik's Portfolio AI Assistant**.\n\nI can help you explore his **Technical Skills**, **Featured Projects (Future Shop, Jonoshongog, ERPs)**, **Services**, or guide you to **hire/contact** him directly via [WhatsApp (+8801737940250)](http://wa.me/+8801737940250). How can I assist you today?`;
+  // 8. Experience / CV / Who / About / Education
+  if (
+    /\b(who|about|ashik|ashraful|experience|years|cv|resume|education|degree|university|background)\b|কে|সম্পর্কে|পরিচয়|পরিচয়|অভিজ্ঞতা|সিভি|পড়াশোনা/.test(q)
+  ) {
+    return {
+      content: isBengali
+        ? `**মোঃ আশরাফুল আলম আশিক** একজন ফুল-স্ট্যাক ইঞ্জিনিয়ার, AI সিস্টেমস আর্কিটেক্ট ও ডিজিটাল অপারেশন্স ম্যানেজার।\n\n- ⏱️ **অভিজ্ঞতা:** **৩+ বছরের ফুল-টাইম এজেন্সি ও ইঞ্জিনিয়ারিং অভিজ্ঞতা (২০২৩–বর্তমান)** এবং এর আগে **২+ বছরের ফ্রিল্যান্সিং ও টেকনিক্যাল অপারেশনসহ (২০২০–২০২২) মোট ৫+ বছর**।\n- 🏢 **বর্তমান দায়িত্ব:** Operation Manager & Lead Developer at **Future Minds Academy** (fuminds.com)।\n- 🔍 **Google Verified:** অফিশিয়াল Knowledge Graph Entity (\`/g/11y9rj8dcb\`)।`
+        : `**Md Ashraful Alam Ashik** is a Full-Stack Engineer, AI Systems Architect & Operations Manager based in Bogura, Bangladesh.\n\n- ⏱️ **Experience:** **3+ years full-time agency & engineering experience (2023–Present)** preceded by **2+ years freelance & technical operations work (2020–2022)** — **5+ years total**.\n- 🏢 **Current Role:** Operation Manager & Lead Developer at **Future Minds Academy** (fuminds.com).\n- 🔍 **Verified Entity:** Indexed in Google Knowledge Graph (\`/g/11y9rj8dcb\`).`,
+      quickLinks: [
+        { label: 'View Full Printable CV', to: '/cv' },
+        { label: 'Explore Case Studies', to: '/case-studies' },
+      ],
+    };
+  }
+
+  // 9. Services
+  if (/\b(service|services|offer|build|develop|help)\b|সার্ভিস|সেবা|তৈরি/.test(q)) {
+    return {
+      content: isBengali
+        ? `আশিক যেসব প্রফেশনাল সার্ভিস দিয়ে থাকেন:\n\n- 🚀 **Full-Stack Web Architecture** (Next.js, Laravel, PostgreSQL)\n- 🔒 **DevSecOps & Security Audits** (Stateless Auth, Redis Lockout, OWASP)\n- ⚙️ **System Automation & APIs** (n8n, VAPI.ai, Cron Schedulers)\n- 📈 **SEO & WordPress Optimization** (Technical SEO, Core Web Vitals)\n- 🤖 **AI Model Training & Prompt Evaluation** (RLHF, Bengali NLP)`
+        : `Services offered by **Ashik**:\n\n- 🚀 **Full-Stack Web Architecture** (Next.js, Laravel, PostgreSQL)\n- 🔒 **DevSecOps & Security Audits** (Stateless Auth, Redis Lockouts, OWASP)\n- ⚙️ **System Automation & API Design** (n8n, VAPI.ai, REST/GraphQL)\n- 📈 **SEO & WordPress Customization** (Technical SEO, Core Web Vitals)\n- 🤖 **AI Model Training & Prompt Evaluation** (RLHF, Bengali NLP)`,
+      quickLinks: [
+        { label: 'Web Dev Pricing', to: '/proposal/web-dev-proposal' },
+        { label: 'Automation Pricing', to: '/proposal/automation-proposal' },
+      ],
+    };
+  }
+
+  // 10. Blog / Articles
+  if (/\b(blog|article|post|posts|write|reading)\b|ব্লগ|আর্টিকেল|লেখা/.test(q)) {
+    const articles = blogConfig
+      .filter((b) => b.published)
+      .slice(0, 3)
+      .map((b) => `- **${b.title}**`)
+      .join('\n');
+    return {
+      content: isBengali
+        ? `আশিকের সাম্প্রতিক টেকনিক্যাল ব্লগ ও আর্টিকেলসমূহ:\n\n${articles}`
+        : `Here are **Ashik's** latest engineering articles:\n\n${articles}`,
+      quickLinks: [{ label: 'Read Engineering Blog', to: '/blog' }],
+    };
+  }
+
+  // 11. Unrecognized / Out-of-scope / Custom Question -> Auto-Forward to Ashik's WhatsApp!
+  return {
+    content: isBengali
+      ? `আপনার প্রশ্নটি (**"${userMessage.trim()}"**) আমার বর্তমান ডাটাবেজে সুনির্দিষ্টভাবে পাওয়া যায়নি—অথবা এটির জন্য আশিকের সরাসরি মতামত ও কাস্টম যাচাই প্রয়োজন।\n\nচিন্তার কোনো কারণ নেই! নিচের বাটনে **১ ক্লিক** করলেই আপনার এই প্রশ্নটি সরাসরি **আশিকের WhatsApp-এ** চলে যাবে এবং তিনি দ্রুত উত্তর দেবেন।`
+      : `Your specific question (**"${userMessage.trim()}"**) goes beyond my pre-loaded portfolio docs or needs **Ashik's** direct confirmation.\n\nNo worries—click below to forward this exact question directly to **Ashik on WhatsApp** (or call **${SECONDARY_PHONE}**) for a fast, accurate reply!`,
+    shouldEscalate: true,
+    escalationQuery: userMessage,
+    quickLinks: [{ label: 'Browse All Case Studies', to: '/case-studies' }],
+  };
 }
 
-export async function sendChatMessage(messages: ChatMessage[]): Promise<string> {
-  const apiKey = (import.meta as any).env?.VITE_GEMINI_API_KEY || (window as any).__GEMINI_API_KEY__ || 'AIzaSyA1Kr2hRE9hPfS0JIrplsHmNIZGA9zPArA';
-  const lastUserMessage = messages[messages.length - 1]?.content || '';
+export async function sendChatMessage(
+  messages: ChatMessage[],
+  currentPath?: string
+): Promise<ChatReply> {
+  const apiKey =
+    (import.meta as { env?: Record<string, string> }).env?.VITE_GEMINI_API_KEY ||
+    (window as { __GEMINI_API_KEY__?: string }).__GEMINI_API_KEY__ ||
+    'AIzaSyA1Kr2hRE9hPfS0JIrplsHmNIZGA9zPArA';
+
+  const lastUserMessage = [...messages].reverse().find((m) => m.role === 'user')?.content || '';
 
   if (!apiKey) {
-    // If no external Gemini API key is configured, return the instant contextual response
     return getLocalKnowledgeReply(lastUserMessage);
   }
 
@@ -115,7 +347,6 @@ export async function sendChatMessage(messages: ChatMessage[]): Promise<string> 
       parts: [{ text: m.content }],
     }));
 
-    // Calling Google Gemini REST endpoint directly from the browser
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
     const res = await fetch(endpoint, {
@@ -124,30 +355,34 @@ export async function sendChatMessage(messages: ChatMessage[]): Promise<string> 
       body: JSON.stringify({
         contents: formattedContents,
         systemInstruction: {
-          parts: [{ text: SYSTEM_INSTRUCTION }],
+          parts: [{ text: buildDynamicSystemPrompt(currentPath) }],
         },
         generationConfig: {
-          temperature: 0.4,
-          maxOutputTokens: 1000,
+          temperature: 0.35,
+          maxOutputTokens: 900,
         },
       }),
     });
 
     if (!res.ok) {
-      console.warn('Gemini API returned error status:', res.status);
       return getLocalKnowledgeReply(lastUserMessage);
     }
 
     const data = await res.json();
-    const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    const rawReply: string | undefined = data?.candidates?.[0]?.content?.parts?.[0]?.text;
 
-    if (replyText) {
-      return replyText;
+    if (rawReply) {
+      const shouldEscalate = rawReply.includes(ESCALATE_MARKER);
+      const cleanReply = rawReply.split(ESCALATE_MARKER).join('').trim();
+      return {
+        content: cleanReply,
+        shouldEscalate,
+        escalationQuery: shouldEscalate ? lastUserMessage : undefined,
+      };
     }
 
     return getLocalKnowledgeReply(lastUserMessage);
-  } catch (error) {
-    console.error('Error calling Gemini API:', error);
+  } catch {
     return getLocalKnowledgeReply(lastUserMessage);
   }
 }

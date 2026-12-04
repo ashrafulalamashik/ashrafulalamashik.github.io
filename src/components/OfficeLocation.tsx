@@ -1,4 +1,4 @@
-import { forwardRef, useState } from 'react';
+import { forwardRef, useState, useEffect } from 'react';
 import { 
   MapPin, 
   Navigation, 
@@ -44,6 +44,44 @@ export const OfficeLocation = forwardRef<HTMLElement, OfficeLocationProps>(
     });
     const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
     const [formFeedback, setFormFeedback] = useState('');
+    const [dhakaTime, setDhakaTime] = useState<string>(() =>
+      new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Dhaka',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      }).format(new Date())
+    );
+
+    useEffect(() => {
+      const updateClock = () => {
+        setDhakaTime(
+          new Intl.DateTimeFormat('en-US', {
+            timeZone: 'Asia/Dhaka',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true,
+          }).format(new Date())
+        );
+      };
+      const timer = setInterval(updateClock, 30000);
+      return () => clearInterval(timer);
+    }, []);
+
+    useEffect(() => {
+      const handlePrefill = (e: Event) => {
+        const detail = (e as CustomEvent<{ service?: string; budget?: string; message?: string }>).detail;
+        if (!detail) return;
+        setFormData((prev) => ({
+          ...prev,
+          service: detail.service || prev.service,
+          budget: detail.budget || prev.budget,
+          message: detail.message || prev.message,
+        }));
+      };
+      window.addEventListener('prefill-project-inquiry', handlePrefill);
+      return () => window.removeEventListener('prefill-project-inquiry', handlePrefill);
+    }, []);
 
     const verifiedName = 'Md Ashraful Alam Ashik';
     const streetAddress = 'Birgram, Kharna, Shajahanpur, Bogura-5800';
@@ -139,7 +177,7 @@ export const OfficeLocation = forwardRef<HTMLElement, OfficeLocationProps>(
           {/* Two-Column Grid: NAP Details (Left) + Interactive Map (Right) */}
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             {/* Left Column: NAP Cards & Verified Credentials */}
-            <div className="lg:col-span-5 space-y-4 sm:space-y-6">
+            <div className="lg:col-span-5 min-w-0 space-y-4 sm:space-y-6">
               {/* Verified Knowledge Graph Entity Badge Card */}
               <div className="bg-gradient-to-br from-[#141414] to-[#0A0A0A] border border-[#262626] rounded-2xl p-5 sm:p-6 hover:border-[#22C55E]/40 transition-all shadow-xl shadow-black/40">
                 <div className="flex items-center gap-3.5 mb-3.5">
@@ -261,31 +299,36 @@ export const OfficeLocation = forwardRef<HTMLElement, OfficeLocationProps>(
                   <div className="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-[#22C55E] flex-shrink-0 mt-0.5">
                     <Clock size={18} />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <h4 className="text-xs text-zinc-500 uppercase tracking-wider font-semibold">Consultation Hours</h4>
                     <p className="text-zinc-300 text-sm">Mon – Sat: 9:00 AM – 8:00 PM (GMT+6)</p>
-                    <p className="text-xs text-emerald-400 mt-0.5 font-medium flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E] animate-pulse"></span>
-                      24/7 Digital Operations & Emergency Support
-                    </p>
+                    <div className="flex flex-wrap items-center gap-2 mt-1">
+                      <span className="text-xs text-emerald-400 font-medium flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E] animate-pulse"></span>
+                        24/7 Digital Operations
+                      </span>
+                      <span className="text-[11px] font-mono bg-zinc-900 border border-zinc-800 text-zinc-300 px-2 py-0.5 rounded-md max-w-full">
+                        Local: {dhakaTime} GMT+6
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-col sm:flex-row gap-3">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 min-w-[160px] px-5 py-3.5 bg-gradient-to-r from-[#22C55E] to-[#16A34A] hover:brightness-110 text-white rounded-xl font-medium text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-[#22C55E]/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                  className="w-full sm:flex-1 px-5 py-3.5 bg-gradient-to-r from-[#22C55E] to-[#16A34A] hover:brightness-110 text-white rounded-xl font-medium text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-[#22C55E]/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <MessageCircle size={17} />
                   <span>Message on WhatsApp</span>
                 </a>
                 <a
                   href={`mailto:${email}`}
-                  className="px-5 py-3.5 bg-[#141414] border border-[#262626] hover:border-[#22C55E]/50 text-zinc-200 hover:text-white rounded-xl font-medium text-sm flex items-center justify-center gap-2.5 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                  className="w-full sm:w-auto px-5 py-3.5 bg-[#141414] border border-[#262626] hover:border-[#22C55E]/50 text-zinc-200 hover:text-white rounded-xl font-medium text-sm flex items-center justify-center gap-2.5 transition-all hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <Mail size={17} />
                   <span>Send Email</span>
@@ -294,10 +337,10 @@ export const OfficeLocation = forwardRef<HTMLElement, OfficeLocationProps>(
             </div>
 
             {/* Right Column: High-Precision Dark Mode Interactive Map Container */}
-            <div className="lg:col-span-7 flex flex-col space-y-4">
+            <div className="lg:col-span-7 min-w-0 flex flex-col space-y-4">
               <div className="bg-gradient-to-br from-[#141414] to-[#0A0A0A] border border-[#262626] rounded-2xl p-4 sm:p-5 shadow-2xl shadow-black/50 hover:border-zinc-700 transition-all">
                 {/* Map Header Status Bar */}
-                <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-[#262626] text-xs text-zinc-400">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-[#262626] text-xs text-zinc-400">
                   <div className="flex items-center gap-2.5">
                     <span className="relative flex h-2.5 w-2.5">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#22C55E] opacity-75"></span>
@@ -377,7 +420,7 @@ export const OfficeLocation = forwardRef<HTMLElement, OfficeLocationProps>(
           </div>
 
           {/* Direct Project Inquiry Form */}
-          <div className="mt-10 sm:mt-12 bg-gradient-to-br from-[#141414] to-[#0A0A0A] border border-[#262626] rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/50">
+          <div id="direct-inquiry-form" className="mt-10 sm:mt-12 bg-gradient-to-br from-[#141414] to-[#0A0A0A] border border-[#262626] rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/50">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#262626]">
               <div>
                 <span className="inline-block px-3 py-1 bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-full text-[#22C55E] text-xs font-medium mb-2">

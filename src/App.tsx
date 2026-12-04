@@ -33,7 +33,8 @@ import {
   Youtube,
   Instagram,
   Send,
-  FileText
+  FileText,
+  Search
 } from 'lucide-react';
 import { HashRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import './App.css';
@@ -52,6 +53,8 @@ import OfficeLocation from './components/OfficeLocation';
 
 // Lazy-load page and heavy interactive components for better initial load performance
 const FloatingAiWidget = lazy(() => import('./components/FloatingAiWidget'));
+const CommandPalette = lazy(() => import('./components/CommandPalette'));
+const ProjectEstimator = lazy(() => import('./components/ProjectEstimator'));
 const SEOProposal = lazy(() => import('./pages/SEOProposal'));
 const CaseStudyDetail = lazy(() => import('./pages/CaseStudyDetail'));
 const Admin = lazy(() => import('./pages/Admin'));
@@ -471,8 +474,8 @@ function Home() {
               ease: 'power2.out',
               scrollTrigger: {
                 trigger: ref.current,
-                start: 'top 75%',
-                toggleActions: 'play none none reverse'
+                start: 'top 85%',
+                toggleActions: 'play none none none'
               }
             }
           );
@@ -674,8 +677,19 @@ function Home() {
             </div>
             
             {/* Desktop Nav */}
-            <div className="hidden lg:flex items-center gap-5 text-sm">
+            <div className="hidden lg:flex items-center gap-4 text-sm">
               {(siteConfig.navigation || []).map(item => renderNavLink(item, false))}
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
+                className="px-2.5 py-1.5 rounded-full text-xs bg-zinc-900/80 hover:bg-zinc-800 text-zinc-400 hover:text-[#22C55E] border border-zinc-800 hover:border-[#22C55E]/50 transition-all flex items-center gap-1.5 cursor-pointer"
+                title="Quick Search (Ctrl+K)"
+                aria-label="Quick Search"
+              >
+                <Search size={13} />
+                <span className="hidden xl:inline">Search</span>
+                <kbd className="text-[10px] px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-400 font-mono">⌘K</kbd>
+              </button>
               <Link 
                 to="/cv"
                 className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900/80 hover:bg-zinc-800 text-zinc-200 border border-zinc-700/80 hover:border-[#22C55E]/60 hover:text-white transition-all flex items-center gap-1.5 shadow-sm"
@@ -707,10 +721,21 @@ function Home() {
         <div className={`lg:hidden bg-[#0A0A0A]/95 backdrop-blur-xl border-b border-white/5 transition-all duration-300 ${mobileMenuOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}`}>
           <div className="px-4 py-4 space-y-2">
             {(siteConfig.navigation || []).map(item => renderNavLink(item, true))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                window.dispatchEvent(new CustomEvent('open-command-palette'));
+              }}
+              className="flex items-center gap-2 text-zinc-300 hover:text-[#22C55E] py-2 border-t border-zinc-800/60 mt-1 w-full text-left cursor-pointer"
+            >
+              <Search size={16} className="text-[#22C55E]" />
+              <span>Quick Search (Projects / Pricing / CV)</span>
+            </button>
             <Link 
               to="/cv"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2 text-zinc-300 hover:text-[#22C55E] py-2 border-t border-zinc-800/60 mt-1"
+              className="flex items-center gap-2 text-zinc-300 hover:text-[#22C55E] py-2"
             >
               <FileText size={16} className="text-[#22C55E]" />
               <span>View & Download CV</span>
@@ -1441,6 +1466,61 @@ function Home() {
         </div>
       </section>
 
+      {/* Engagement Process ("How I Work") Section */}
+      <section id="process" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative">
+        <div className="max-w-6xl mx-auto w-full relative z-10">
+          <div className="text-center mb-12 sm:mb-16">
+            <span className="inline-block px-4 py-1.5 bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-full text-[#22C55E] text-sm font-medium mb-4">
+              Execution Playbook
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">
+              How I Work With Clients
+            </h2>
+            <p className="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto">
+              A structured, transparent engineering workflow built for predictable delivery and zero surprises
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {[
+              {
+                step: '01',
+                title: 'Discovery & Spec',
+                desc: 'We align on business goals, database schema, user roles, and realistic timeline before writing a single line of code.',
+              },
+              {
+                step: '02',
+                title: 'UI & Security Blueprint',
+                desc: 'Responsive component architecture paired with OWASP security, Redis rate-limiting, and zero-trust API validation.',
+              },
+              {
+                step: '03',
+                title: 'Agile Sprint Builds',
+                desc: 'Weekly staging previews, clean Git commits, and clear progress checkpoints so you can test features live.',
+              },
+              {
+                step: '04',
+                title: 'QA, SEO & Handover',
+                desc: 'Core Web Vitals tuning, Schema.org metadata, production deployment, full code ownership, and post-launch support.',
+              },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="bg-gradient-to-br from-zinc-900/90 to-zinc-950 border border-zinc-800 hover:border-[#22C55E]/40 rounded-2xl p-6 transition-all group"
+              >
+                <span className="inline-block text-xs font-mono font-bold text-[#22C55E] bg-[#22C55E]/10 border border-[#22C55E]/30 px-2.5 py-1 rounded-md mb-4">
+                  STEP {item.step}
+                </span>
+                <h3 className="text-lg font-bold text-white group-hover:text-[#22C55E] transition-colors mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-zinc-400 text-sm leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Why Work With Me Section */}
       <section ref={whyRef} id="why" className="min-h-screen flex items-center py-20 sm:py-32 px-4 sm:px-6 lg:px-8 relative">
         <span className="watermark top-1/2 right-0 -translate-y-1/2 translate-x-1/4">09</span>
@@ -1500,6 +1580,11 @@ function Home() {
           </div>
         </div>
       </section>
+
+      {/* Interactive Project Scope & Budget Estimator */}
+      <Suspense fallback={null}>
+        <ProjectEstimator />
+      </Suspense>
 
       {/* Contact & Office Location Section */}
       <OfficeLocation ref={contactRef} />
@@ -1735,6 +1820,7 @@ function App() {
         {!isSpecialPage && (
           <Suspense fallback={null}>
             <FloatingAiWidget />
+            <CommandPalette />
           </Suspense>
         )}
       </>

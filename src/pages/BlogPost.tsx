@@ -348,12 +348,12 @@ export default function BlogPostComponent() {
             <ArrowLeft size={16} /> Return to Blog
           </Link>
           <a 
-            href="https://wa.me/8801737940250"
+            href={`https://wa.me/8801737940250?text=${encodeURIComponent(`Hello Ashik, I read your article "${post.title}" and would love to connect.`)}`}
             target="_blank"
             rel="noopener noreferrer" 
             className="px-6 py-3 bg-[#22C55E] hover:bg-[#16A34A] text-white rounded-full font-medium text-sm transition-all text-center w-full sm:w-auto"
           >
-            Contact on WhatsApp
+            Discuss Article on WhatsApp
           </a>
         </div>
       </main>
