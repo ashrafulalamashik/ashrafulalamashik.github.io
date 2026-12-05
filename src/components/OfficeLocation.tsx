@@ -68,21 +68,6 @@ export const OfficeLocation = forwardRef<HTMLElement, OfficeLocationProps>(
       return () => clearInterval(timer);
     }, []);
 
-    useEffect(() => {
-      const handlePrefill = (e: Event) => {
-        const detail = (e as CustomEvent<{ service?: string; budget?: string; message?: string }>).detail;
-        if (!detail) return;
-        setFormData((prev) => ({
-          ...prev,
-          service: detail.service || prev.service,
-          budget: detail.budget || prev.budget,
-          message: detail.message || prev.message,
-        }));
-      };
-      window.addEventListener('prefill-project-inquiry', handlePrefill);
-      return () => window.removeEventListener('prefill-project-inquiry', handlePrefill);
-    }, []);
-
     const verifiedName = 'Md Ashraful Alam Ashik';
     const streetAddress = 'Birgram, Kharna, Shajahanpur, Bogura-5800';
     const fullAddress = `${streetAddress}, Rajshahi, Bangladesh`;
