@@ -330,10 +330,10 @@ export async function sendChatMessage(
   messages: ChatMessage[],
   currentPath?: string
 ): Promise<ChatReply> {
-  const apiKey =
-    (import.meta as { env?: Record<string, string> }).env?.VITE_GEMINI_API_KEY ||
-    (window as { __GEMINI_API_KEY__?: string }).__GEMINI_API_KEY__ ||
-    'AIzaSyA1Kr2hRE9hPfS0JIrplsHmNIZGA9zPArA';
+  // No API key in client code: a browser bundle cannot keep a secret.
+  // The assistant answers from local portfolio knowledge and escalates to
+  // WhatsApp. Re-enable live AI only behind a server-side proxy.
+  const apiKey = '';
 
   const lastUserMessage = [...messages].reverse().find((m) => m.role === 'user')?.content || '';
 

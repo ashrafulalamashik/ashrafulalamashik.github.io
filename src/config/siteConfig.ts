@@ -361,7 +361,7 @@ export const siteConfig = {
       "featured": true,
       "image": "/assets/screenshots/cds-membership/Homepage.png",
       "category": "Web Dev",
-      "liveUrl": "https://membership.fuminds.com/",
+      "liveUrl": "",
       "description": "A comprehensive serverless web application for seamless digital membership applications with PDF generation and secure Firebase backend.",
       "tags": [
         "HTML5/CSS3",
@@ -481,7 +481,7 @@ export const siteConfig = {
       "title": "Bdesh To Bidesh — Study Abroad & Migration Platform",
       "caseStudySlug": "bdesh-to-bidesh",
       "category": "Web Dev",
-      "liveUrl": "https://bdeshtobidesh.com/",
+      "liveUrl": "",
       "description": "Next-generation visa and study abroad intelligence portal built with TanStack Start, React 19, and Nitro SSR. Features 19 bilingual immigration mega-guides, interactive PR points calculators, a 952-link PageRank mesh, and sub-2.5s LCP optimization.",
       "tags": [
         "TanStack Start",
@@ -1520,7 +1520,7 @@ export const siteConfig = {
         "Duplicate-free database using Firebase double-submission prevention.",
         "Perfect official PDF copy generation in both Bengali and English languages."
       ],
-      "liveUrl": "https://membership.fuminds.com/"
+      "liveUrl": ""
     },
     {
       "slug": "cds-portfolio",
@@ -1743,7 +1743,7 @@ export const siteConfig = {
           "Automated Sitemap & IndexNow Integration"
         ]
       },
-      "summary": "Bdesh To Bidesh (bdeshtobidesh.com) is an overseas higher education and skilled migration intelligence portal designed to provide transparent, anti-scam immigration frameworks for Bangladeshi students and diaspora professionals. Built on TanStack Start, React 19, and Nitro SSR, the platform solves key technical and information challenges in the migration sector. I spearheaded the performance engineering that resolved a 6.3s mobile LCP bottleneck down to under 2.5s using modern image preloading, while architecting a 952-link programmatic internal linking mesh that connects 19 bilingual flagship immigration guides with zero orphan URLs.",
+      "summary": "Bdesh To Bidesh is an overseas higher education and skilled migration intelligence portal designed to provide transparent, anti-scam immigration frameworks for Bangladeshi students and diaspora professionals. Built on TanStack Start, React 19, and Nitro SSR, the platform solves key technical and information challenges in the migration sector. I spearheaded the performance engineering that resolved a 6.3s mobile LCP bottleneck down to under 2.5s using modern image preloading, while architecting a 952-link programmatic internal linking mesh that connects 19 bilingual flagship immigration guides with zero orphan URLs.",
       "challenge": {
         "description": "Bangladeshi mobile internet users face high latency and erratic 3G/4G bandwidth. Initial Lighthouse audits revealed an unacceptable 6.3s mobile Largest Contentful Paint (LCP) caused by oversized uncompressed hero images and render-blocking scripts. In addition, visa regulations change frequently across the UK, Canada, Australia, and the US; providing shallow content leads to visa rejections. The technical challenge was to deliver rich, data-dense immigration calculators and comprehensive bilingual guides while guaranteeing sub-2.5s load times on low-end mobile hardware.",
         "objectives": [
@@ -1795,7 +1795,7 @@ export const siteConfig = {
         "Published 19 verified bilingual guides providing clear, transparent immigration guidance to thousands of prospective migrants.",
         "Maintained 100% Core Web Vitals compliance and zero crawl errors across all tested routes."
       ],
-      "liveUrl": "https://bdeshtobidesh.com"
+      "liveUrl": ""
     },
     {
       "slug": "fly-sky-travels",
