@@ -286,7 +286,7 @@ export const OfficeLocation = forwardRef<HTMLElement, OfficeLocationProps>(
                   </div>
                   <div className="min-w-0 flex-1">
                     <h4 className="text-xs text-zinc-500 uppercase tracking-wider font-semibold">Consultation Hours</h4>
-                    <p className="text-zinc-300 text-sm">Mon – Sat: 9:00 AM – 8:00 PM (GMT+6)</p>
+                    <p className="text-zinc-300 text-sm">Sat – Thu: 8:00 AM – 8:00 PM (GMT+6)</p>
                     <div className="flex flex-wrap items-center gap-2 mt-1">
                       <span className="text-xs text-emerald-400 font-medium flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E] animate-pulse"></span>
