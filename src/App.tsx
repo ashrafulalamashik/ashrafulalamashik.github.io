@@ -314,17 +314,17 @@ function FloatingStats() {
       <div className="flex w-max animate-marquee">
         <div className="flex">
           {quickStats.slice(0, 6).map((stat, idx) => (
-            <div key={idx} className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 hover:border-[#22C55E]/30 transition-colors flex-shrink-0 w-[160px] sm:w-[200px] mx-2 shadow-lg shadow-[#22C55E]/5 cursor-default text-center">
+            <div key={idx} className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 hover:border-[#22C55E]/30 transition-colors flex-shrink-0 w-[132px] sm:w-[200px] mx-1.5 sm:mx-2 shadow-lg shadow-[#22C55E]/5 cursor-default text-center">
               <div className="text-[#22C55E] text-xl sm:text-2xl font-bold mb-1">{stat.value}</div>
-              <div className="text-zinc-400 text-xs sm:text-sm whitespace-nowrap">{stat.label}</div>
+              <div className="text-zinc-400 text-[11px] sm:text-sm leading-tight">{stat.label}</div>
             </div>
           ))}
         </div>
         <div className="flex">
           {quickStats.slice(0, 6).map((stat, idx) => (
-            <div key={`dup-${idx}`} className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 hover:border-[#22C55E]/30 transition-colors flex-shrink-0 w-[160px] sm:w-[200px] mx-2 shadow-lg shadow-[#22C55E]/5 cursor-default text-center">
+            <div key={`dup-${idx}`} className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 hover:border-[#22C55E]/30 transition-colors flex-shrink-0 w-[132px] sm:w-[200px] mx-1.5 sm:mx-2 shadow-lg shadow-[#22C55E]/5 cursor-default text-center">
               <div className="text-[#22C55E] text-xl sm:text-2xl font-bold mb-1">{stat.value}</div>
-              <div className="text-zinc-400 text-xs sm:text-sm whitespace-nowrap">{stat.label}</div>
+              <div className="text-zinc-400 text-[11px] sm:text-sm leading-tight">{stat.label}</div>
             </div>
           ))}
         </div>
@@ -334,17 +334,17 @@ function FloatingStats() {
       <div className="flex w-max animate-marquee-reverse">
         <div className="flex">
           {quickStats.slice(6, 12).map((stat, idx) => (
-            <div key={idx} className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 hover:border-[#22C55E]/30 transition-colors flex-shrink-0 w-[160px] sm:w-[200px] mx-2 shadow-lg shadow-[#22C55E]/5 cursor-default text-center">
+            <div key={idx} className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 hover:border-[#22C55E]/30 transition-colors flex-shrink-0 w-[132px] sm:w-[200px] mx-1.5 sm:mx-2 shadow-lg shadow-[#22C55E]/5 cursor-default text-center">
               <div className="text-[#22C55E] text-xl sm:text-2xl font-bold mb-1">{stat.value}</div>
-              <div className="text-zinc-400 text-xs sm:text-sm whitespace-nowrap">{stat.label}</div>
+              <div className="text-zinc-400 text-[11px] sm:text-sm leading-tight">{stat.label}</div>
             </div>
           ))}
         </div>
         <div className="flex">
           {quickStats.slice(6, 12).map((stat, idx) => (
-            <div key={`dup2-${idx}`} className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 hover:border-[#22C55E]/30 transition-colors flex-shrink-0 w-[160px] sm:w-[200px] mx-2 shadow-lg shadow-[#22C55E]/5 cursor-default text-center">
+            <div key={`dup2-${idx}`} className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 hover:border-[#22C55E]/30 transition-colors flex-shrink-0 w-[132px] sm:w-[200px] mx-1.5 sm:mx-2 shadow-lg shadow-[#22C55E]/5 cursor-default text-center">
               <div className="text-[#22C55E] text-xl sm:text-2xl font-bold mb-1">{stat.value}</div>
-              <div className="text-zinc-400 text-xs sm:text-sm whitespace-nowrap">{stat.label}</div>
+              <div className="text-zinc-400 text-[11px] sm:text-sm leading-tight">{stat.label}</div>
             </div>
           ))}
         </div>
@@ -727,10 +727,10 @@ function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section ref={heroRef} className="min-h-screen flex items-center justify-center relative px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-20 sm:pb-8">
+      <section ref={heroRef} className="lg:min-h-screen flex items-center justify-center relative px-4 sm:px-6 lg:px-8 pt-20 sm:pt-20 pb-10 sm:pb-8">
         <span className="watermark top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">01</span>
         <div className="max-w-6xl mx-auto w-full relative z-10">
-          <div className="grid lg:grid-cols-2 gap-5 sm:gap-8 lg:gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-4 sm:gap-8 lg:gap-16 items-center">
             {/* Left Content */}
             <div className="text-center lg:text-left order-2 lg:order-1">
               <div className="mb-3 sm:mb-4">
@@ -742,28 +742,28 @@ function Home() {
                 {personal.name.split(' ').slice(0, 2).join(' ')}<br />
                 <span className="text-[#22C55E]">{personal.name.split(' ').slice(2).join(' ')}</span>
               </h1>
-              <p className="hero-subheading text-base sm:text-xl md:text-2xl text-zinc-400 mb-5 sm:mb-8">
+              <p className="hero-subheading text-sm sm:text-xl md:text-2xl text-zinc-400 mb-4 sm:mb-8">
                 {personal.tagline}
               </p>
-              <div className="hero-cta flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
+              <div className="hero-cta flex flex-row items-center justify-center lg:justify-start gap-2 sm:gap-4">
                 <a 
                   href={personal.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="whatsapp-btn bg-[#22C55E] text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-medium flex items-center gap-2 text-sm sm:text-base shadow-lg shadow-[#22C55E]/20"
+                  className="whatsapp-btn bg-[#22C55E] text-white px-4 sm:px-8 py-2.5 sm:py-4 rounded-full font-medium flex items-center justify-center gap-2 text-[13px] sm:text-base shadow-lg shadow-[#22C55E]/20 whitespace-nowrap"
                 >
                   <MessageCircle size={18} />
                   Contact on WhatsApp
                 </a>
                 <Link 
                   to="/cv"
-                  className="cv-btn px-6 sm:px-8 py-3 sm:py-4 rounded-full font-medium flex items-center gap-2 text-sm sm:text-base bg-zinc-900/90 text-zinc-200 border border-zinc-700/80 hover:bg-zinc-800 hover:text-white hover:border-[#22C55E]/60 transition-all hover:scale-105 shadow-lg"
+                  className="cv-btn px-4 sm:px-8 py-2.5 sm:py-4 rounded-full font-medium flex items-center justify-center gap-2 text-[13px] sm:text-base whitespace-nowrap bg-zinc-900/90 text-zinc-200 border border-zinc-700/80 hover:bg-zinc-800 hover:text-white hover:border-[#22C55E]/60 transition-all hover:scale-105 shadow-lg"
                 >
                   <FileText size={18} className="text-[#22C55E]" />
                   View & Download CV
                 </Link>
               </div>
-              <div className="hero-meta mt-5 sm:mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 sm:gap-8 text-xs sm:text-sm text-zinc-500">
+              <div className="hero-meta mt-5 sm:mt-8 hidden sm:flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 sm:gap-8 text-xs sm:text-sm text-zinc-500">
                 {((hero && hero.metadata) || []).map((meta: string) => (
                   <span key={meta} className="flex items-center gap-2">
                     <span className="w-2 h-2 bg-[#22C55E] rounded-full animate-pulse"></span>
@@ -809,7 +809,7 @@ function Home() {
               <div className="hero-image-container relative">
                 <div className="absolute inset-0 bg-gradient-to-r from-[#22C55E]/30 to-[#22C55E]/10 rounded-full blur-3xl scale-110 animate-pulse-slow"></div>
                 
-                <div className="relative w-36 h-36 sm:w-64 sm:h-64 lg:w-80 lg:h-80">
+                <div className="relative w-28 h-28 sm:w-64 sm:h-64 lg:w-80 lg:h-80">
                   <div className="absolute inset-0 bg-gradient-to-br from-[#22C55E] to-[#16A34A] rounded-full p-1">
                     <div className="w-full h-full rounded-full overflow-hidden bg-zinc-900">
                       <img 
@@ -833,7 +833,7 @@ function Home() {
             </div>
           </div>
 
-          <div className="stats-section mt-8 sm:mt-12">
+          <div className="stats-section mt-6 sm:mt-12">
             <FloatingStats />
           </div>
         </div>
