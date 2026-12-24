@@ -335,7 +335,7 @@ export default function CVPage() {
                     Professional Summary
                   </h2>
                   <p className="text-slate-700 leading-normal text-left text-[11.5px]">
-                    Results-driven <strong>Full-Stack Web Developer & Technical Operations Lead</strong> with <strong>3+ years of full-time agency &amp; engineering experience (2023–Present)</strong> preceded by <strong>2+ years of freelance &amp; technical operations work (2020–2022)</strong>—totaling 5+ years in tech—architecting high-performance web platforms (Laravel 12, Next.js 16, React 19, TypeScript, PostgreSQL, Redis) and secure cloud server infrastructure. Proven track record in engineering enterprise e-commerce platforms with zero-trust concurrency control, high-concurrency civic-tech systems (600K+ records), Chrome Extensions (Manifest V3), and AI-powered workflow automations (n8n + VAPI.ai). Complementary expertise in Technical SEO optimization and leading 200+ personnel in cross-functional digital operations.
+                    Results-driven <strong>Full-Stack Web Developer & Technical Operations Lead</strong> with <strong>3+ years of full-time agency &amp; engineering experience (2023–Present)</strong> preceded by <strong>2+ years of freelance &amp; technical operations work (2020–2022)</strong>—totaling 5+ years in tech—architecting high-performance web platforms (Laravel 12, Next.js 16, React 19, TypeScript, PostgreSQL, Redis) and secure cloud server infrastructure. Proven track record in engineering enterprise e-commerce platforms with zero-trust concurrency control, high-concurrency civic-tech systems (600K+ records), Chrome Extensions (Manifest V3), and AI-powered workflow automations (n8n + VAPI.ai). Complementary expertise in Technical SEO optimization and leading cross-functional digital operations teams.
                   </p>
                 </section>
 
@@ -395,7 +395,7 @@ export default function CVPage() {
                         <li>Developed and customized responsive WordPress websites and PHP web solutions for client portfolios.</li>
                         <li>Engineered automated workflow pipelines using <strong className="text-slate-900">n8n</strong> to streamline data ingestion and client reporting.</li>
                         <li>Implemented advanced Technical SEO architectures (Schema markup, Core Web Vitals), driving <strong className="text-slate-900">+140% organic keyword growth</strong>.</li>
-                        <li>Managed and supervised <strong className="text-slate-900">200+ team professionals</strong>, enforcing quality assurance and timely delivery.</li>
+                        <li>Managed and supervised <strong className="text-slate-900">SEO team members</strong>, enforcing quality assurance and timely delivery.</li>
                       </ul>
                     </div>
 
@@ -518,7 +518,7 @@ export default function CVPage() {
 
                     <div>
                       <span className="font-bold text-slate-900">Technical SEO & Digital Operations: </span>
-                      <span>Core Web Vitals speed optimization, Schema markup, technical audits, multi-branch operations management, and team leadership (200+ professionals).</span>
+                      <span>Core Web Vitals speed optimization, Schema markup, technical audits, multi-branch operations management, and team leadership.</span>
                     </div>
                   </div>
                 </section>

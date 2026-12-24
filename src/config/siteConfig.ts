@@ -6,7 +6,7 @@ export const siteConfig = {
     "name": "Ashraful Alam Ashik",
     "shortName": "Ashik",
     "initials": "A",
-    "role": "Full-Stack Engineer & Operations Manager",
+    "role": "Full-Stack Engineer & Digital Operations Manager",
     "tagline": "Full-Stack Engineer building AI-powered systems & scalable web platforms",
     "location": "Birgram, Kharna, Shajahanpur, Bogura-5800, Bangladesh",
     "phone": "+8801737940250",
@@ -50,7 +50,7 @@ export const siteConfig = {
         "icon": "google"
       }
     ],
-    "title": "Full-Stack Engineer & Operations Manager"
+    "title": "Full-Stack Engineer & Digital Operations Manager"
   },
   "hero": {
     "typewriterTexts": [
@@ -64,20 +64,20 @@ export const siteConfig = {
     ],
     "stats": [
       {
-        "value": "50+",
-        "label": "Projects Completed"
+        "value": "14",
+        "label": "Projects & Case Studies"
       },
       {
-        "value": "30+",
-        "label": "Happy Clients"
+        "value": "4",
+        "label": "Chrome Extensions"
       },
       {
         "value": "3+ Yrs",
         "label": "Full-Time (5+ Total)"
       },
       {
-        "value": "100%",
-        "label": "Client Satisfaction"
+        "value": "Security",
+        "label": "First Approach"
       }
     ],
     "metadata": [
@@ -88,14 +88,14 @@ export const siteConfig = {
   },
   "about": {
     "paragraphs": [
-      "I'm Ashraful Alam Ashik — a Full-Stack Engineer building AI-powered systems, high-performance web platforms, and digital operations solutions from Bogura, Bangladesh. With 3+ years of full-time agency and engineering leadership (2023–Present) preceded by 2+ years of earlier freelance projects and technical operations work (2020–2022), I've grown from managing SEO for 200+ client accounts to independently architecting full-stack platforms — multi-vendor marketplaces, civic-tech portals, AI voice booking systems, custom ERPs, and browser extensions — for clients in e-commerce, healthcare, agriculture, and government sectors.",
-      "I currently serve as Operation Manager at Future Minds Academy (fuminds.com), where I oversee digital operations, process automation, SEO strategy, and website funnels — while simultaneously leading the technical development of complex web platforms and tools. My development approach is Security-First and OWASP-compliant, covering areas like HMAC-signed authentication, broken access control fixes, Redis-backed rate limiting, and secure multi-tenant architecture.",
+      "I'm Ashraful Alam Ashik — a Full-Stack Engineer building AI-powered systems, high-performance web platforms, and digital operations solutions from Bogura, Bangladesh. With 3+ years of full-time agency and engineering leadership (2023–Present) preceded by 2+ years of earlier freelance projects and technical operations work (2020–2022), I've grown from managing SEO across many client accounts to independently architecting full-stack platforms — multi-vendor marketplaces, civic-tech portals, AI voice booking systems, custom ERPs, and browser extensions — for clients in e-commerce, healthcare, agriculture, and government sectors.",
+      "I currently serve as Digital Operations Manager at Future Minds Academy (fuminds.com), where I oversee digital operations, process automation, SEO strategy, and website funnels — while simultaneously leading the technical development of complex web platforms and tools. My development approach is Security-First and OWASP-guided, covering areas like HMAC-signed authentication, broken access control fixes, Redis-backed rate limiting, and secure multi-tenant architecture.",
       "Whether it's a government-facing civic portal, a multi-vendor e-commerce marketplace, a Bengali AI voice assistant, or prompt engineering and model evaluation for global AI platforms — I build and fine-tune solutions that are fast, secure, and accurate."
     ],
     "quickStats": [
       {
-        "value": "50+",
-        "label": "Projects Delivered"
+        "value": "14",
+        "label": "Projects & Case Studies"
       },
       {
         "value": "4",
@@ -106,8 +106,8 @@ export const siteConfig = {
         "label": "Civic-Tech Portals"
       },
       {
-        "value": "100%",
-        "label": "OWASP Compliant"
+        "value": "OWASP",
+        "label": "Guided Security"
       },
       {
         "value": "3+ Yrs Pro",
@@ -118,12 +118,12 @@ export const siteConfig = {
         "label": "Web Architectures"
       },
       {
-        "value": "30+",
-        "label": "Happy Clients"
+        "value": "Agency",
+        "label": "Institution Experience"
       },
       {
-        "value": "200+",
-        "label": "Team Members Managed"
+        "value": "SEO",
+        "label": "Team Supervised"
       },
       {
         "value": "24/7",
@@ -138,21 +138,21 @@ export const siteConfig = {
         "label": "Branches Managed"
       },
       {
-        "value": "100%",
-        "label": "Client Satisfaction"
+        "value": "Security",
+        "label": "First Approach"
       }
     ],
     "aboutImgPath": "about-portrait.png"
   },
   "experience": {
     "current": {
-      "title": "Operation Manager & Lead Developer",
+      "title": "Digital Operations Manager & Lead Developer",
       "company": "Future Minds Academy",
       "period": "Nov 2025 – Present",
       "location": "Bogura, Bangladesh",
       "description": [
         "Overseeing all digital operations, content workflows, SEO strategy, and performance monitoring across multiple channels — while simultaneously leading the full-stack development of client-facing platforms under fuminds.com.",
-        "Architected and delivered Future Shop — a zero-trust multi-vendor e-commerce marketplace (Laravel 12, Next.js 16, Redis, PostgreSQL) with Redis-backed OTP lockout, pessimistic stock locking, and zero vulnerabilities in Sanctum authentication.",
+        "Architected and delivered Future Shop — a zero-trust multi-vendor e-commerce marketplace (Laravel 12, Next.js 16, Redis, PostgreSQL) with Redis-backed OTP lockout, pessimistic stock locking, and security-hardened Sanctum authentication.",
         "Built two live civic-tech platforms for a sitting Member of Parliament: জনসংযোগ ২৪/৭ (MP Civic Engagement Portal) and MP-Tracker — a 600,000+ voter-record management system — giving thousands of constituents 24/7 digital access.",
         "Implemented HMAC-SHA256 signed session tokens, broken access control fixes, and OWASP-compliant security hardening on live government-facing applications.",
         "Engineered a Bengali-language AI voice appointment system (VAPI.ai + n8n) allowing hospital patients to book appointments by phone with zero human operators.",
@@ -178,7 +178,7 @@ export const siteConfig = {
         "period": "May 2024 – Nov 2024",
         "location": "Bogura, Bangladesh",
         "description": [
-          "Supervised a 200+ person SEO team, overseeing quality control, project execution, and client satisfaction",
+          "Supervised an SEO team, overseeing quality control, project execution, and client satisfaction",
           "Implemented advanced Technical SEO strategies that measurably improved search visibility and organic traffic for diverse client portfolios",
           "Designed and customized WordPress websites with PHP-based solutions, landing pages, and custom plugin configurations",
           "Conducted comprehensive website audits, resolved critical technical issues, and delivered projects exceeding client expectations"
@@ -993,7 +993,7 @@ export const siteConfig = {
       ],
       "outcomes": [
         "100% completed Laravel API layer with unified error handling and database transaction wrapper.",
-        "Bulletproof backend authentication with zero vulnerability surface on OTP and token exchange.",
+        "Security-hardened backend authentication on OTP and token exchange.",
         "High scalability and low latency due to extensive Redis caching and Cloudflare R2 offloading.",
         "Robust client-side protection blocking price, quantity, and payload modifications through strict server checks."
       ],
